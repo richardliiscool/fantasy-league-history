@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MostTraveled } from "@/components/LineupLeaderboards";
 import { ManagerLink } from "@/components/ManagerLink";
 import { SeasonMatchupsTable } from "@/components/SeasonMatchupsTable";
 import { SeasonStandingsTable } from "@/components/SeasonStandingsTable";
 import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
+import { readSeasonLineups } from "@/lib/data/seasonLineups";
+import { getMostTraveled } from "@/lib/stats/lineupLeaders";
 import {
   getManagerActivities,
   type ManagerActivity,
@@ -62,6 +65,7 @@ export default async function SeasonPage({ params }: SeasonPageProps) {
     notFound();
   }
 
+  const lineups = await readSeasonLineups(profile.seasonYear);
   const sortedSeasons = [...historicalLeagueData.seasons].sort(
     (first, second) => first.year - second.year,
   );
@@ -218,7 +222,19 @@ export default async function SeasonPage({ params }: SeasonPageProps) {
         <SeasonMatchupsTable
           matchups={profile.matchups}
           managerActivities={managerActivities}
+          boxScoreMatchupIds={Object.keys(lineups?.matchups ?? {})}
         />
+        {lineups && (
+          <MostTraveled
+            players={getMostTraveled(lineups)}
+            managerNames={new Map(historicalLeagueData.teams
+              .filter((team) => team.seasonId === "season-2025")
+              .map((team) => [
+                team.id,
+                activityByManagerId.get(team.managerId)?.managerName ?? team.name,
+              ]))}
+          />
+        )}
       </div>
     </main>
   );

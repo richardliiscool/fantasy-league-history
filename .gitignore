@@ -49,3 +49,4 @@ __pycache__/
 /reference/workbooks/*.xlsx
 /reference/espn/raw/*.json
 /reference/sleeper/raw/*.json
+/reference/lineups/*.json

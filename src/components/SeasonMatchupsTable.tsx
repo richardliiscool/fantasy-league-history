@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   GAME_SCOPE_LABELS,
@@ -23,6 +24,7 @@ type WeekFilter = "all" | string;
 type SeasonMatchupsTableProps = {
   matchups: SeasonMatchupSummary[];
   managerActivities: ManagerActivity[];
+  boxScoreMatchupIds: string[];
 };
 
 const MATCHUP_BATCH_SIZE = 24;
@@ -38,7 +40,9 @@ const matchupScopeOptions: SegmentOption<MatchupScope>[] = [
 export function SeasonMatchupsTable({
   matchups,
   managerActivities,
+  boxScoreMatchupIds,
 }: SeasonMatchupsTableProps) {
+  const boxScoreIds = useMemo(() => new Set(boxScoreMatchupIds), [boxScoreMatchupIds]);
   const [matchupScope, setMatchupScope] = useState<MatchupScope>("all");
   const [weekFilter, setWeekFilter] = useState<WeekFilter>("all");
   const [visibleMatchupCount, setVisibleMatchupCount] =
@@ -88,7 +92,7 @@ export function SeasonMatchupsTable({
   };
 
   return (
-    <section className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
+    <section id="matchups" className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
       <div className="flex flex-col gap-4 border-b border-[#e8ebef] px-4 py-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <p className="text-sm font-semibold text-[#58606a]">
@@ -172,6 +176,16 @@ export function SeasonMatchupsTable({
                         teamName={matchup.second.teamName}
                         isActive={secondIsActive}
                       />
+                      {boxScoreIds.has(matchup.matchupId) && (
+                        <Link
+                          href={`/seasons/${matchup.seasonYear}/matchups/${matchup.matchupId}`}
+                          prefetch={false}
+                          aria-label={`Box score for Week ${matchup.weekNumber}, ${matchup.first.teamName} versus ${matchup.second.teamName}`}
+                          className="w-fit font-semibold text-[#2f6f50] underline underline-offset-4 hover:text-[#17191f]"
+                        >
+                          Box score
+                        </Link>
+                      )}
                     </div>
                   </td>
                   <td className={getMatchupCellClass(rowIsActive)}>
