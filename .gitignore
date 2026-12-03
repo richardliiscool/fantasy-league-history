@@ -50,3 +50,5 @@ __pycache__/
 /reference/espn/raw/*.json
 /reference/sleeper/raw/*.json
 /reference/lineups/*.json
+!/reference/lineups/sleeper-2025.json
+!/reference/lineups/nfl-teams-2025.json
