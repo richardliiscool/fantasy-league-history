@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ManagerLink } from "@/components/ManagerLink";
 import { GAME_SCOPE_LABELS } from "@/lib/stats/gameFilters";
@@ -485,12 +484,12 @@ function GameRecordTable({
                     />
                   </td>
                   <td className={getRecordTableCellClass(isActive)}>
-                    <Link
+                    <a
                       href={`/seasons/${row.seasonYear}`}
                       className="underline-offset-4 hover:text-[#2f6f50] hover:underline"
                     >
                       {row.seasonYear} Week {row.weekNumber}
-                    </Link>
+                    </a>
                     <span className="text-[#7a828c]">
                       {" "}
                       / {formatGameType(row.gameType)}
@@ -571,12 +570,12 @@ function MatchupRecordTable({
                     {index + 1}
                   </td>
                   <td className={getRecordTableCellClass(rowIsActive)}>
-                    <Link
+                    <a
                       href={`/seasons/${row.seasonYear}`}
                       className="underline-offset-4 hover:text-[#2f6f50] hover:underline"
                     >
                       {row.seasonYear} Week {row.weekNumber}
-                    </Link>
+                    </a>
                     <span className="text-[#7a828c]">
                       {" "}
                       / {formatGameType(row.gameType)}

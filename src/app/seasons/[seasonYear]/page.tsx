@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ManagerLink } from "@/components/ManagerLink";
 import { SeasonMatchupsTable } from "@/components/SeasonMatchupsTable";
@@ -106,18 +105,18 @@ export default async function SeasonPage({ params }: SeasonPageProps) {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
         <header className="border-b border-[#d9dee4] pb-6">
           <div className="flex flex-wrap gap-3">
-            <Link
+            <a
               href="/"
               className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
             >
               Back to League Vault
-            </Link>
-            <Link
+            </a>
+            <a
               href="/seasons"
               className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
             >
               All Seasons
-            </Link>
+            </a>
           </div>
 
           <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_0.95fr] lg:items-end">
@@ -139,20 +138,20 @@ export default async function SeasonPage({ params }: SeasonPageProps) {
               className="flex flex-wrap gap-2 lg:justify-end"
             >
               {previousSeason && (
-                <Link
+                <a
                   href={`/seasons/${previousSeason.year}`}
                   className="rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
                 >
                   {previousSeason.year}
-                </Link>
+                </a>
               )}
               {nextSeason && (
-                <Link
+                <a
                   href={`/seasons/${nextSeason.year}`}
                   className="rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
                 >
                   {nextSeason.year}
-                </Link>
+                </a>
               )}
             </nav>
           </div>

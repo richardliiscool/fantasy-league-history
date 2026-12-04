@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import type { getBenchSwapWins, getBiggestBenchRegrets } from "@/lib/stats/benchRegret";
 import type { getMostStarted, getMostTraveled, getNflTeamStarts } from "@/lib/stats/lineupLeaders";
@@ -22,13 +21,13 @@ export function BenchSwapWins({
       rows={games.map((game) => ({
         id: game.matchupId,
         cells: [
-          <Link
+          <a
             key={game.matchupId}
             href={`/seasons/${seasonYear}/matchups/${game.matchupId}`}
             className="text-[#2f6f50] underline underline-offset-4"
           >
             Week {game.swap.week}
-          </Link>,
+          </a>,
           game.opponentManagerName,
           `${game.swap.replacement} for ${game.swap.starter} (${game.swap.slot === "DEF" ? "D/ST" : game.swap.slot}, +${game.swap.gain.toFixed(2)})`,
           `${game.pointsFor.toFixed(2)} – ${game.pointsAgainst.toFixed(2)}`,
@@ -57,13 +56,13 @@ export function BiggestBenchRegrets({
       rows={upgrades.slice(0, 10).map((upgrade) => ({
         id: upgrade.matchupId,
         cells: [
-          <Link
+          <a
             key={upgrade.matchupId}
             href={`/seasons/${seasonYear}/matchups/${upgrade.matchupId}`}
             className="text-[#2f6f50] underline underline-offset-4"
           >
             Week {upgrade.week}
-          </Link>,
+          </a>,
           upgrade.slot === "DEF" ? "D/ST" : upgrade.slot,
           `${upgrade.replacement} (${upgrade.replacementPoints.toFixed(2)})`,
           `${upgrade.starter} (${upgrade.starterPoints.toFixed(2)})`,

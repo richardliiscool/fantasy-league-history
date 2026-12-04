@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   GAME_SCOPE_LABELS,
@@ -229,12 +228,12 @@ export function LeagueStandingsTable({
                 >
                   <td className="px-4 py-3 font-semibold">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Link
+                      <a
                         href={`/managers/${standing.managerId}`}
                         className={getManagerLinkClass(isActive)}
                       >
                         {standing.managerName}
-                      </Link>
+                      </a>
                       <span className={getActivityBadgeClass(isActive)}>
                         {formatActivityLabel(standing.activity)}
                       </span>

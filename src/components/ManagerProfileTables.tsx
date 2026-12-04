@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   GAME_SCOPE_LABELS,
@@ -287,12 +286,12 @@ export function ManagerProfileTables({
                 >
                   <td className="px-4 py-3 font-semibold">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Link
+                      <a
                         href={`/managers/${row.opponentManagerId}`}
                         className={getOpponentLinkClass(row.opponentIsActive)}
                       >
                         {row.opponentManagerName}
-                      </Link>
+                      </a>
                       {!row.opponentIsActive && (
                         <span className="rounded-md bg-[#eceff3] px-2 py-1 text-xs font-semibold text-[#7a828c]">
                           Inactive
@@ -428,13 +427,13 @@ export function ManagerProfileTables({
               {visibleGames.map((game) => (
                 <tr key={game.matchupId} className="border-t border-[#e8ebef]">
                   <td className="px-4 py-3 font-semibold text-[#17191f]">
-                    <Link
+                    <a
                       href={`/seasons/${game.seasonYear}/matchups/${game.matchupId}`}
                       aria-label={`Box score for ${game.seasonYear} week ${game.weekNumber} against ${game.opponentManagerName}`}
                       className="whitespace-nowrap text-[#2f6f50] underline underline-offset-4"
                     >
                       {game.seasonYear} W{game.weekNumber}
-                    </Link>
+                    </a>
                   </td>
                   <td className="px-4 py-3 text-[#424a53]">
                     {formatGameType(game.gameType)}

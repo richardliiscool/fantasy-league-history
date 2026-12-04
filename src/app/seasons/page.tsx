@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ManagerLink } from "@/components/ManagerLink";
 import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
 import { getManagerActivities } from "@/lib/stats/managerActivity";
@@ -23,12 +22,12 @@ export default function SeasonsPage() {
     <main className="min-h-screen bg-[#f4f5f7] text-[#17191f]">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
         <header className="border-b border-[#d9dee4] pb-6">
-          <Link
+          <a
             href="/"
             className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
           >
             Back to League Vault
-          </Link>
+          </a>
           <div className="mt-5">
             <p className="text-sm font-semibold uppercase text-[#58606a]">
               Season Archive
@@ -58,12 +57,12 @@ export default function SeasonsPage() {
                     {season.seasonYear} podium + last place
                   </h2>
                 </div>
-                <Link
+                <a
                   href={`/seasons/${season.seasonYear}`}
                   className="w-fit rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
                 >
                   View season
-                </Link>
+                </a>
               </div>
 
               <div className="overflow-x-auto">

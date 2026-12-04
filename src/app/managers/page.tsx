@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ManagerDirectoryDashboard } from "@/components/ManagerDirectoryDashboard";
 import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
 import { getManagerDirectoryProfile } from "@/lib/stats/managerDirectoryProfile";
@@ -43,18 +42,18 @@ export default function ManagersPage() {
         <header className="grid gap-5 border-b border-[#d9dee4] pb-6 lg:grid-cols-[1fr_0.9fr] lg:items-end">
           <div>
             <div className="flex flex-wrap gap-3">
-              <Link
+              <a
                 href="/"
                 className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
               >
                 Back to League Vault
-              </Link>
-              <Link
+              </a>
+              <a
                 href="/head-to-head/matrix"
                 className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
               >
                 Head-to-Head Matrix
-              </Link>
+              </a>
             </div>
             <div className="mt-5">
               <p className="text-sm font-semibold uppercase text-[#58606a]">

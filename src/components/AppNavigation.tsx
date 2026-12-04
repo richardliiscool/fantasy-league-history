@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 type NavItem = {
@@ -59,18 +58,18 @@ export function AppNavigation() {
   return (
     <nav className="border-b border-[#d9dee4] bg-white text-[#17191f]">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-        <Link
+        <a
           href="/"
           className="text-sm font-semibold uppercase tracking-normal text-[#2f6f50] underline-offset-4 hover:underline"
         >
           League Vault
-        </Link>
+        </a>
         <div className="flex gap-1 overflow-x-auto pb-1 lg:pb-0">
           {navItems.map((item) => {
             const isActive = item.matcher(pathname);
 
             return (
-              <Link
+              <a
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
@@ -81,7 +80,7 @@ export function AppNavigation() {
                 }`}
               >
                 {item.label}
-              </Link>
+              </a>
             );
           })}
         </div>

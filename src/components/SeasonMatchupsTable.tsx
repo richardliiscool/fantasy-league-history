@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   GAME_SCOPE_LABELS,
@@ -177,14 +176,13 @@ export function SeasonMatchupsTable({
                         isActive={secondIsActive}
                       />
                       {boxScoreIds.has(matchup.matchupId) && (
-                        <Link
+                        <a
                           href={`/seasons/${matchup.seasonYear}/matchups/${matchup.matchupId}`}
-                          prefetch={false}
                           aria-label={`Box score for Week ${matchup.weekNumber}, ${matchup.first.teamName} versus ${matchup.second.teamName}`}
                           className="w-fit font-semibold text-[#2f6f50] underline underline-offset-4 hover:text-[#17191f]"
                         >
                           Box score
-                        </Link>
+                        </a>
                       )}
                     </div>
                   </td>

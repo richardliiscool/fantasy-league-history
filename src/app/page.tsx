@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   LeagueStandingsTable,
   type LeagueStandingsByScope,
@@ -157,36 +156,36 @@ export default function Home() {
             League Vault
           </h1>
           <div className="mt-4 flex flex-wrap gap-2">
-            <Link
+            <a
               href="/managers"
               className="rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
             >
               Managers
-            </Link>
-            <Link
+            </a>
+            <a
               href="/records"
               className="rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
             >
               Records
-            </Link>
-            <Link
+            </a>
+            <a
               href="/head-to-head"
               className="rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
             >
               Head-to-Head
-            </Link>
-            <Link
+            </a>
+            <a
               href="/head-to-head/matrix"
               className="rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
             >
               H2H Matrix
-            </Link>
-            <Link
+            </a>
+            <a
               href="/seasons"
               className="rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
             >
               Seasons
-            </Link>
+            </a>
           </div>
         </header>
 
@@ -227,7 +226,7 @@ export default function Home() {
           </div>
           <div className="grid gap-2 p-2 sm:grid-cols-2 lg:grid-cols-4">
             {seasonCards.map((season) => (
-              <Link
+              <a
                 key={season.year}
                 href={`/seasons/${season.year}`}
                 className="rounded-md border border-[#e8ebef] bg-[#f8f9fb] p-3 underline-offset-4 transition hover:border-[#2f6f50] hover:bg-white hover:underline"
@@ -238,7 +237,7 @@ export default function Home() {
                 <span className="mt-1 block text-sm text-[#66707a]">
                   {season.matchups} matchups
                 </span>
-              </Link>
+              </a>
             ))}
           </div>
         </section>
@@ -292,12 +291,12 @@ export default function Home() {
                 </dd>
               </div>
             </dl>
-            <Link
+            <a
               href="/data-sources"
               className="mt-4 inline-flex rounded-md border border-[#b8c0c9] px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
             >
               View data sources
-            </Link>
+            </a>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">

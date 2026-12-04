@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import type { DataAuditProfile } from "@/lib/stats/dataAuditProfile";
 
@@ -40,12 +39,12 @@ export function DataAuditSummaryDialog({
           >
             Open audit summary
           </button>
-          <Link
+          <a
             href="/audit"
             className="rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
           >
             Full audit page
-          </Link>
+          </a>
         </div>
       </div>
 
@@ -165,12 +164,12 @@ export function DataAuditSummaryDialog({
             </div>
 
             <div className="flex flex-wrap justify-end gap-2 border-t border-[#e8ebef] px-5 py-4">
-              <Link
+              <a
                 href="/audit"
                 className="rounded-md border border-[#2f6f50] bg-[#eef5f1] px-3 py-2 text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
               >
                 Open full audit
-              </Link>
+              </a>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}

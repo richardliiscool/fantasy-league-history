@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ManagerProfileTables } from "@/components/ManagerProfileTables";
 import { ManagerSeasonBreakdownTable } from "@/components/ManagerSeasonBreakdownTable";
@@ -140,12 +139,12 @@ export default async function ManagerPage({ params }: ManagerPageProps) {
     <main className="min-h-screen bg-[#f4f5f7] text-[#17191f]">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
         <header className="border-b border-[#d9dee4] pb-6">
-          <Link
+          <a
             href="/"
             className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
           >
             Back to League Vault
-          </Link>
+          </a>
           <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_0.95fr] lg:items-end">
             <div>
               <p className="text-sm font-semibold uppercase text-[#58606a]">
@@ -166,8 +165,8 @@ export default async function ManagerPage({ params }: ManagerPageProps) {
                 {profile.seasonYears.join(", ")}
               </p>
               <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-[#2f6f50]">
-                <Link href="#matchup-history" className="underline underline-offset-4">Matchup history</Link>
-                <Link href={`/fun-stats?manager=${managerId}`} className="underline underline-offset-4">Fun stats</Link>
+                <a href="#matchup-history" className="underline underline-offset-4">Matchup history</a>
+                <a href={`/fun-stats?manager=${managerId}`} className="underline underline-offset-4">Fun stats</a>
               </div>
             </div>
 

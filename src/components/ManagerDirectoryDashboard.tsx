@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { formatPercentage } from "@/lib/formatters";
 import type { ManagerDirectoryProfile, ManagerDirectoryRow } from "@/lib/stats/managerDirectoryProfile";
@@ -223,12 +222,12 @@ export function ManagerDirectoryDashboard({
               <tr key={row.managerId} className={getDirectoryRowClass(row)}>
                 <td className="px-4 py-3 font-semibold">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Link
+                    <a
                       href={`/managers/${row.managerId}`}
                       className={getManagerLinkClass(row)}
                     >
                       {row.managerName}
-                    </Link>
+                    </a>
                     <span className={getActivityBadgeClass(row)}>
                       {formatActivityLabel(row)}
                     </span>
@@ -275,13 +274,13 @@ export function ManagerDirectoryDashboard({
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex flex-wrap gap-2">
-                    <Link
+                    <a
                       href={`/managers/${row.managerId}`}
                       className={getActionLinkClass(row)}
                     >
                       Profile
-                    </Link>
-                    <Link
+                    </a>
+                    <a
                       href={{
                         pathname: "/head-to-head",
                         query: { manager: row.managerId },
@@ -289,7 +288,7 @@ export function ManagerDirectoryDashboard({
                       className={getActionLinkClass(row)}
                     >
                       Compare
-                    </Link>
+                    </a>
                   </div>
                 </td>
               </tr>

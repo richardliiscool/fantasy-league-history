@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   BenchSwapWins,
   BiggestBenchRegrets,
@@ -77,9 +76,9 @@ export default async function FunStatsPage({
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 id="manager-stats" className="text-2xl font-semibold">{manager?.displayName} · {season.year}</h2>
                 {manager && (
-                  <Link href={`/managers/${manager.id}#matchup-history`} className="text-sm font-semibold text-[#2f6f50] underline underline-offset-4">
+                  <a href={`/managers/${manager.id}#matchup-history`} className="text-sm font-semibold text-[#2f6f50] underline underline-offset-4">
                     Matchup history
-                  </Link>
+                  </a>
                 )}
               </div>
               {!team && <p>This manager did not play in {season.year}.</p>}

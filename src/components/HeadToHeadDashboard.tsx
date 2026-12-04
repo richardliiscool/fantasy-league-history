@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { formatPercentage } from "@/lib/formatters";
 import {
@@ -409,20 +408,20 @@ function ComparisonTable({
             <tr>
               <th className="px-4 py-3 font-semibold">Stat</th>
               <th className="px-4 py-3 font-semibold">
-                <Link
+                <a
                   href={`/managers/${rivalry.firstManagerId}`}
                   className="text-[#17191f] underline-offset-4 hover:text-[#2f6f50] hover:underline"
                 >
                   {rivalry.firstManagerName}
-                </Link>
+                </a>
               </th>
               <th className="px-4 py-3 font-semibold">
-                <Link
+                <a
                   href={`/managers/${rivalry.secondManagerId}`}
                   className="text-[#17191f] underline-offset-4 hover:text-[#2f6f50] hover:underline"
                 >
                   {rivalry.secondManagerName}
-                </Link>
+                </a>
               </th>
             </tr>
           </thead>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ManagerLink } from "@/components/ManagerLink";
 import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
 import {
@@ -92,12 +91,12 @@ export default function AuditPage() {
     <main className="min-h-screen bg-[#f4f5f7] text-[#17191f]">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
         <header className="border-b border-[#d9dee4] pb-6">
-          <Link
+          <a
             href="/"
             className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
           >
             Back to League Vault
-          </Link>
+          </a>
           <div className="mt-5">
             <p className="text-sm font-semibold uppercase text-[#58606a]">
               Data Audit
@@ -223,12 +222,12 @@ function AuditIssueRow({ issue }: { issue: DataAuditIssue }) {
       </div>
       <div className="text-sm font-semibold text-[#58606a]">
         {issue.seasonYear ? (
-          <Link
+          <a
             href={`/seasons/${issue.seasonYear}`}
             className="underline-offset-4 hover:text-[#2f6f50] hover:underline"
           >
             {issue.seasonYear}
-          </Link>
+          </a>
         ) : (
           "All"
         )}
@@ -274,12 +273,12 @@ function SeasonCoverageTable({ seasons }: { seasons: SeasonAuditRow[] }) {
             {seasons.map((season) => (
               <tr key={season.seasonId} className="border-t border-[#e8ebef]">
                 <td className="px-4 py-3 font-semibold">
-                  <Link
+                  <a
                     href={`/seasons/${season.seasonYear}`}
                     className="text-[#17191f] underline-offset-4 hover:text-[#2f6f50] hover:underline"
                   >
                     {season.seasonYear}
-                  </Link>
+                  </a>
                 </td>
                 <td className="px-4 py-3 text-[#424a53]">
                   {season.teamCount}
@@ -353,12 +352,12 @@ function TiedGamesTable({
               rows.map((row) => (
                 <tr key={row.matchupId} className="border-t border-[#e8ebef]">
                   <td className="px-4 py-3 font-semibold">
-                    <Link
+                    <a
                       href={`/seasons/${row.seasonYear}`}
                       className="text-[#17191f] underline-offset-4 hover:text-[#2f6f50] hover:underline"
                     >
                       {row.seasonYear} Week {row.weekNumber}
-                    </Link>
+                    </a>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap items-center gap-2">
@@ -434,12 +433,12 @@ function ScoreOutliersTable({
             {rows.map((row) => (
               <tr key={`${row.matchupId}:${row.managerId}`} className="border-t border-[#e8ebef]">
                 <td className="px-4 py-3 font-semibold">
-                  <Link
+                  <a
                     href={`/seasons/${row.seasonYear}`}
                     className="text-[#17191f] underline-offset-4 hover:text-[#2f6f50] hover:underline"
                   >
                     {row.seasonYear} Week {row.weekNumber}
-                  </Link>
+                  </a>
                   <span className="text-[#7a828c]">
                     {" "}
                     / {formatGameType(row.gameType)}
@@ -505,12 +504,12 @@ function DuplicateScoreLinesTable({
                   className="border-t border-[#e8ebef]"
                 >
                   <td className="px-4 py-3 font-semibold">
-                    <Link
+                    <a
                       href={`/seasons/${row.seasonYear}`}
                       className="text-[#17191f] underline-offset-4 hover:text-[#2f6f50] hover:underline"
                     >
                       {row.seasonYear} Week {row.weekNumber}
-                    </Link>
+                    </a>
                     <span className="text-[#7a828c]">
                       {" "}
                       / {formatGameType(row.gameType)}

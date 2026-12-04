@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { formatPercentage } from "@/lib/formatters";
 import {
@@ -195,12 +194,12 @@ export function HeadToHeadMatrixDashboard({
                     key={manager.managerId}
                     className={getColumnHeaderClass(manager)}
                   >
-                    <Link
+                    <a
                       href={`/managers/${manager.managerId}`}
                       className={getHeaderLinkClass(manager)}
                     >
                       {formatShortManagerName(manager.managerName)}
-                    </Link>
+                    </a>
                   </th>
                 ))}
               </tr>
@@ -210,12 +209,12 @@ export function HeadToHeadMatrixDashboard({
                 <tr key={row.manager.managerId} className="border-t border-[#e8ebef]">
                   <th className={getRowHeaderClass(row.manager)}>
                     <div className="flex flex-col gap-1">
-                      <Link
+                      <a
                         href={`/managers/${row.manager.managerId}`}
                         className={getHeaderLinkClass(row.manager)}
                       >
                         {row.manager.managerName}
-                      </Link>
+                      </a>
                       {!row.manager.isActive && (
                         <span className="text-[11px] font-semibold text-[#8a939e]">
                           Inactive
@@ -306,7 +305,7 @@ function MatrixCellLink({
   const record = cell.summariesByScope[scope];
 
   return (
-    <Link
+    <a
       href={{
         pathname: "/head-to-head",
         query: {
@@ -324,7 +323,7 @@ function MatrixCellLink({
       <span className="mt-1 text-[11px] leading-4 opacity-80">
         {formatCellSecondaryValue(record, displayMode)}
       </span>
-    </Link>
+    </a>
   );
 }
 

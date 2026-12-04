@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
 import {
@@ -37,12 +36,12 @@ export default async function BoxScorePage({
   return (
     <main className="min-h-screen bg-[#f4f5f7] text-[#17191f]">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <Link
+        <a
           href={`/seasons/${seasonYear}#matchups`}
           className="text-sm font-semibold text-[#2f6f50] underline underline-offset-4"
         >
           Back to {seasonYear} matchups
-        </Link>
+        </a>
         <header className="mt-5 border-b border-[#d9dee4] pb-5">
           <p className="text-sm font-semibold capitalize text-[#58606a]">
             {seasonYear} · {weekLabel} · {matchup.gameType}
