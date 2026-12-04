@@ -39,6 +39,7 @@ function rankStarts(totals: ReturnType<typeof startTotals>, names: Record<string
 }
 
 type ManagerFlips = {
+  eligibleLossesByYear: Record<number, number>;
   years: number[];
   flips: {seasonYear: number; matchupId: string}[];
 };
@@ -53,7 +54,10 @@ export function rankBenchSwapLosses(
     if (!record?.years.some(y => y >= 2018 && (year === undefined || y === year))) return [];
     const games = record.flips.filter(game => year === undefined || game.seasonYear === year);
     const count = new Set(games.map(game => game.seasonYear + "/" + game.matchupId)).size;
-    return [{managerId:id, managerName:displayName, count}];
+    const losses = year === undefined
+      ? Object.values(record.eligibleLossesByYear).reduce((sum, losses) => sum + losses, 0)
+      : record.eligibleLossesByYear[year] ?? 0;
+    return [{managerId:id, managerName:displayName, count, losses, percentage:losses ? 100 * count / losses : null}];
   }).sort((a, b) => b.count - a.count || a.managerName.localeCompare(b.managerName));
 }
 
@@ -141,6 +145,7 @@ export function buildCareerStats(league: LeagueData, archives: Archive[]) {
     const games = getManagerProfile(league,manager.id)?.games ?? [];
     const career = startTotals();
     const regrets: (ReturnType<typeof getBiggestBenchRegrets>[number] & {seasonYear:number})[] = [];
+    const eligibleLossesByYear: Record<number, number> = {};
     const flips: ReturnType<typeof getBenchSwapWins> = [];
     const years: number[] = [];
     for (const {year,lineups,weeklyTeams} of ordered) {
@@ -168,14 +173,15 @@ export function buildCareerStats(league: LeagueData, archives: Archive[]) {
       leagueRegrets.push(...weeklyRegrets.map(swap => ({...swap, managerId:manager.id, managerName:manager.displayName})));
       const comparable = games.filter(game=>{
         const matchup=lineups.matchups[game.matchupId];
-        if (!matchup) return false;
+        if (game.seasonYear !== year || game.outcome !== "loss" || !matchup?.teams[team.id] || matchup.teams[team.id].benchAvailable === false) return false;
         const sides=Object.values(matchup.teams);
         return sides.length===2 && sides.every(t=>t.sourcePoints!=null && t.sourcePoints===t.archivedPoints);
       });
+      eligibleLossesByYear[year] = new Set(comparable.map(game => game.matchupId)).size;
       flips.push(...getBenchSwapWins(upgrades,comparable,year));
     }
     return [manager.id,{
-      years,
+      years, eligibleLossesByYear,
       ...rankStarts(career, names),
       regrets:regrets.sort((a,b)=>b.gain-a.gain || b.seasonYear-a.seasonYear || a.week-b.week).slice(0,10),
       flips:flips.sort((a,b)=>b.seasonYear-a.seasonYear || a.swap.week-b.swap.week),

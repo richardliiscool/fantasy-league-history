@@ -55,13 +55,13 @@ export function LeagueStartStats({ season }: { season: number | "all" }) {
             rows={stats.mostTraveled.map(p => ({id:p.id, cells:[p.name,p.changes,p.owners]}))}
             empty="No manager changes recorded." />
           <Leaderboard title="Losses Flipped by a Bench Swap"
-            description="One position-eligible swap must beat the opponent’s recorded score. Each loss counts once. Select a manager to see the games."
-            columns={["Manager", "Flippable losses"]}
+            description="One position-eligible swap must beat the opponent’s recorded score. The percentage uses losses with weekly bench records and matching archive and platform scores for both teams. Select a manager to see the flippable games."
+            columns={["Manager", "Flippable losses", "Evaluated losses", "% flippable"]}
             rows={stats.flipLeaders.map(row => ({
               id:row.managerId,
               cells:[
                 <a key={row.managerId} href={`/fun-stats?season=${season}&manager=${row.managerId}#bench-swap-losses`} className="text-[#2f6f50] underline underline-offset-4">{row.managerName}</a>,
-                row.count,
+                row.count, row.losses, row.percentage == null ? "—" : row.percentage.toFixed(1) + "%",
               ],
             }))}
             empty="No managers with weekly bench records." />
