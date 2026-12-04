@@ -4,21 +4,23 @@ import type { getMostStarted, getMostTraveled, getNflTeamStarts } from "@/lib/st
 
 export function BenchSwapWins({
   games,
+  winnerName,
   seasonYear,
 }: {
+  winnerName?: string;
   games: Pick<ReturnType<typeof getBenchSwapWins>[number], "matchupId" | "seasonYear" | "opponentManagerName" | "swap" | "pointsFor" | "pointsAgainst" | "revisedScore">[];
   seasonYear?: number;
 }) {
-  const title = games.length === 1
+  const title = winnerName ? `${games.length} ${games.length === 1 ? "Win" : "Wins"} an Opponent Could Have Flipped` : games.length === 1
     ? "1 Loss Flipped by a Bench Swap"
     : `${games.length} Losses Flipped by a Bench Swap`;
 
   return (
     <Leaderboard
-      sectionId="bench-swap-losses"
+      sectionId={winnerName ? "bench-swap-wins" : "bench-swap-losses"}
       title={title}
-      description="Potential wins using the best position-eligible swap per matchup. The opponent’s score stays the same."
-      columns={["Matchup", "Opponent", "Swap", "Actual score", "With swap"]}
+      description={winnerName ? `Scores show ${winnerName} first and the opponent second. Only the opponent makes a swap.` : "Potential wins using the best position-eligible swap per matchup. The opponent’s score stays the same."}
+      columns={["Matchup", "Opponent", winnerName ? "Opponent’s swap (in for out)" : "Swap", "Actual score", "With swap"]}
       rows={games.map((game) => ({
         id: game.matchupId,
         cells: [
@@ -31,11 +33,11 @@ export function BenchSwapWins({
           </a>,
           game.opponentManagerName,
           `${game.swap.replacement} for ${game.swap.starter} (${game.swap.slot === "DEF" ? "D/ST" : game.swap.slot}, +${game.swap.gain.toFixed(2)})`,
-          `${game.pointsFor.toFixed(2)} – ${game.pointsAgainst.toFixed(2)}`,
-          `${game.revisedScore.toFixed(2)} – ${game.pointsAgainst.toFixed(2)}`,
+          winnerName ? `${game.pointsAgainst.toFixed(2)} – ${game.pointsFor.toFixed(2)}` : `${game.pointsFor.toFixed(2)} – ${game.pointsAgainst.toFixed(2)}`,
+          winnerName ? `${game.pointsAgainst.toFixed(2)} – ${game.revisedScore.toFixed(2)}` : `${game.revisedScore.toFixed(2)} – ${game.pointsAgainst.toFixed(2)}`,
         ],
       }))}
-      empty="No recorded loss becomes a win with one eligible swap."
+      empty={winnerName ? "No opponent could have flipped a recorded win with one eligible swap." : "No recorded loss becomes a win with one eligible swap."}
     />
   );
 }

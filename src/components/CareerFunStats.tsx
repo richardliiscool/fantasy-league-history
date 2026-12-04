@@ -1,3 +1,4 @@
+import { getOpponentBenchSwaps } from "@/lib/stats/opponentBenchSwaps";
 import data from "@/lib/data/careerFunStats.json";
 import { BenchSwapWins, BiggestBenchRegrets, Leaderboard, MostStartedNflTeams } from "./LineupLeaderboards";
 
@@ -22,6 +23,7 @@ export function CareerFunStats({ managerId, managerName }: { managerId: string; 
       <p className="text-sm text-[#58606a]">Weekly bench records begin in 2018. In 2025, Sleeper groups bench and reserve players together.</p>
       <BiggestBenchRegrets upgrades={stats.regrets} />
       <BenchSwapWins games={stats.flips} />
+      <BenchSwapWins winnerName={managerName} games={getOpponentBenchSwaps(managerId)} />
       <Leaderboard title="Most Traveled · League-wide" description="Counts in-season changes of fantasy manager observed since 2018. The managers column counts distinct owners across those seasons."
         columns={["Player", "Manager changes", "Managers"]}
         rows={data.mostTraveled.map(p=>({id:p.id,cells:[p.name,p.changes,p.owners]}))} empty="No recorded changes." />
@@ -61,7 +63,7 @@ function FlipRanking({rows, wins = false, season, sort, otherSort}: {
             rows={leaders.map(row => ({
               id:row.managerId,
               cells:[
-                wins ? row.managerName : <a key={row.managerId} href={`/fun-stats?season=${season}&manager=${row.managerId}#bench-swap-losses`} className="text-[#2f6f50] underline underline-offset-4">{row.managerName}</a>,
+                <a key={row.managerId} href={`/fun-stats?season=${season}&manager=${row.managerId}#${wins ? "bench-swap-wins" : "bench-swap-losses"}`} className="text-[#2f6f50] underline underline-offset-4">{row.managerName}</a>,
                 row.count, row.evaluated, row.percentage == null ? "—" : row.percentage.toFixed(1) + "%",
               ],
             }))}

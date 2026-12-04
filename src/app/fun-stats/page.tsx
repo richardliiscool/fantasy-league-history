@@ -1,3 +1,4 @@
+import { getOpponentBenchSwaps } from "@/lib/stats/opponentBenchSwaps";
 import { CareerFunStats, LeagueStartStats } from "@/components/CareerFunStats";
 import {
   BenchSwapWins,
@@ -107,6 +108,7 @@ export default async function FunStatsPage({
                   {hasBench && (
                     <div className="grid items-start gap-4">
                       <BiggestBenchRegrets upgrades={upgrades} seasonYear={season.year} />
+                      <BenchSwapWins winnerName={manager.displayName} games={getOpponentBenchSwaps(manager.id, season.year)} seasonYear={season.year} />
                       <BenchSwapWins games={getBenchSwapWins(upgrades, comparableGames, season.year)} seasonYear={season.year} />
                     </div>
                   )}
