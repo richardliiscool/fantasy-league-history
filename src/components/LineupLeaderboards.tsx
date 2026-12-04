@@ -6,8 +6,8 @@ export function BenchSwapWins({
   games,
   seasonYear,
 }: {
-  games: ReturnType<typeof getBenchSwapWins>;
-  seasonYear: number;
+  games: Pick<ReturnType<typeof getBenchSwapWins>[number], "matchupId" | "seasonYear" | "opponentManagerName" | "swap" | "pointsFor" | "pointsAgainst" | "revisedScore">[];
+  seasonYear?: number;
 }) {
   const title = games.length === 1
     ? "1 Loss Flipped by a Bench Swap"
@@ -23,10 +23,10 @@ export function BenchSwapWins({
         cells: [
           <a
             key={game.matchupId}
-            href={`/seasons/${seasonYear}/matchups/${game.matchupId}`}
+            href={`/seasons/${game.seasonYear}/matchups/${game.matchupId}`}
             className="text-[#2f6f50] underline underline-offset-4"
           >
-            Week {game.swap.week}
+            {seasonYear == null && `${game.seasonYear} · `}Week {game.swap.week}
           </a>,
           game.opponentManagerName,
           `${game.swap.replacement} for ${game.swap.starter} (${game.swap.slot === "DEF" ? "D/ST" : game.swap.slot}, +${game.swap.gain.toFixed(2)})`,
@@ -43,8 +43,8 @@ export function BiggestBenchRegrets({
   upgrades,
   seasonYear,
 }: {
-  upgrades: ReturnType<typeof getBiggestBenchRegrets>;
-  seasonYear: number;
+  upgrades: (ReturnType<typeof getBiggestBenchRegrets>[number] & {seasonYear?: number})[];
+  seasonYear?: number;
 }) {
   return (
     <Leaderboard
@@ -58,10 +58,10 @@ export function BiggestBenchRegrets({
         cells: [
           <a
             key={upgrade.matchupId}
-            href={`/seasons/${seasonYear}/matchups/${upgrade.matchupId}`}
+            href={`/seasons/${upgrade.seasonYear ?? seasonYear}/matchups/${upgrade.matchupId}`}
             className="text-[#2f6f50] underline underline-offset-4"
           >
-            Week {upgrade.week}
+            {seasonYear == null && `${upgrade.seasonYear} · `}Week {upgrade.week}
           </a>,
           upgrade.slot === "DEF" ? "D/ST" : upgrade.slot,
           `${upgrade.replacement} (${upgrade.replacementPoints.toFixed(2)})`,
@@ -140,7 +140,7 @@ export function MostTraveled({
   );
 }
 
-function Leaderboard({
+export function Leaderboard({
   title,
   description,
   columns,
