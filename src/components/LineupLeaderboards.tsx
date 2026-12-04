@@ -149,6 +149,7 @@ export function Leaderboard({
   title,
   description,
   columns,
+  sortableHeaders,
   rows,
   empty,
 }: {
@@ -156,6 +157,7 @@ export function Leaderboard({
   title: string;
   description: string;
   columns: string[];
+  sortableHeaders?: Record<string, { href: string; direction?: "ascending" | "descending" }>;
   rows: { id: string; cells: ReactNode[] }[];
   empty: string;
 }) {
@@ -170,9 +172,16 @@ export function Leaderboard({
           <table className="w-full border-collapse text-left text-sm">
             <thead className="bg-[#f8f9fb] text-[#58606a]">
               <tr>
-                {columns.map((label) => (
-                  <th scope="col" key={label} className="px-4 py-2 font-semibold">{label}</th>
-                ))}
+                {columns.map(label => {
+                  const header = sortableHeaders?.[label];
+                  return (
+                    <th scope="col" key={label} aria-sort={header?.direction} className="px-4 py-2 font-semibold">
+                      {header ? <a href={header.href} className="text-[#2f6f50] underline underline-offset-4">
+                        {label} <span aria-hidden="true">{header.direction === "ascending" ? "↑" : header.direction === "descending" ? "↓" : "↕"}</span>
+                      </a> : label}
+                    </th>
+                  );
+                })}
               </tr>
             </thead>
             <tbody>
