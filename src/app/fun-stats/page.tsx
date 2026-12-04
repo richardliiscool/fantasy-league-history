@@ -19,9 +19,10 @@ const selectClass = "min-h-10 rounded-md border border-[#d9dee4] bg-white px-3 p
 export default async function FunStatsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ season?: string | string[]; manager?: string | string[]; sort?: string | string[] }>;
+  searchParams: Promise<{ season?: string | string[]; manager?: string | string[]; sort?: string | string[]; winSort?: string | string[] }>;
 }) {
   const query = await searchParams;
+  const winSort = query.winSort === "rate" || query.winSort === "rate-asc" || query.winSort === "count-asc" ? query.winSort : "count";
   const sort = query.sort === "rate" || query.sort === "rate-asc" || query.sort === "count-asc" ? query.sort : "count";
   const allManagers = query.manager === "all";
   const allSeasons = query.season === "all";
@@ -55,6 +56,7 @@ export default async function FunStatsPage({
         <header className="flex flex-wrap items-end justify-between gap-5 border-b border-[#d9dee4] pb-5">
           <h1 className="text-4xl font-semibold sm:text-5xl">Fun Stats</h1>
           <form className="flex flex-wrap items-end gap-3">
+            {allManagers && winSort !== "count" && <input type="hidden" name="winSort" value={winSort} />}
             {allManagers && sort !== "count" && <input type="hidden" name="sort" value={sort} />}
             <label className="grid gap-1.5 text-sm font-semibold">
               Season
@@ -76,7 +78,7 @@ export default async function FunStatsPage({
           </form>
         </header>
 
-        {allManagers && <LeagueStartStats sort={sort} season={allSeasons ? "all" : season.year} />}
+        {allManagers && <LeagueStartStats winSort={winSort} sort={sort} season={allSeasons ? "all" : season.year} />}
         {!allManagers && allSeasons && manager && <CareerFunStats managerId={manager.id} managerName={manager.displayName} />}
         {!allManagers && !allSeasons && !lineups && <p>Lineups are unavailable for {season.year}.</p>}
         {lineups && (

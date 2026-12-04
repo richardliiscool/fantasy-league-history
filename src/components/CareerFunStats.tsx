@@ -29,13 +29,17 @@ export function CareerFunStats({ managerId, managerName }: { managerId: string; 
   );
 }
 
-export function LeagueStartStats({ season, sort }: { season: number | "all"; sort: "count" | "count-asc" | "rate" | "rate-asc" }) {
-  const seasons: Partial<Record<number, typeof data.leagueStarts.all>> = data.leagueStarts.seasons;
-  const stats = season === "all" ? data.leagueStarts.all : seasons[season];
-  if (!stats) return <p>No archived starts for this season.</p>;
+type Sort = "count" | "count-asc" | "rate" | "rate-asc";
+type RankingRow = {managerId:string; managerName:string; count:number; evaluated:number; percentage:number|null};
+
+function FlipRanking({rows, wins = false, season, sort, otherSort}: {
+  rows:RankingRow[]; wins?:boolean; season:number|"all"; sort:Sort; otherSort:Sort;
+}) {
+  const sectionId = wins ? "win-flip-leaders" : "flip-leaders";
+  const countLabel = wins ? "Flippable wins" : "Flippable losses";
   const byRate = sort.startsWith("rate");
   const ascending = sort.endsWith("-asc");
-  const flipLeaders = [...stats.flipLeaders].sort((a, b) => {
+  const leaders = [...rows].sort((a, b) => {
     const left = byRate ? a.percentage : a.count;
     const right = byRate ? b.percentage : b.count;
     if (left == null && right != null) return 1;
@@ -47,8 +51,28 @@ export function LeagueStartStats({ season, sort }: { season: number | "all"; sor
     const active = byRate === (key === "rate");
     const direction = ascending ? "ascending" as const : "descending" as const;
     const next = active && !ascending ? key + "-asc" : key;
-    return { direction: active ? direction : undefined, href: `/fun-stats?season=${season}&manager=all&sort=${next}#flip-leaders` };
+    return { direction: active ? direction : undefined, href: `/fun-stats?season=${season}&manager=all&sort=${wins ? otherSort : next}&winSort=${wins ? next : otherSort}#${sectionId}` };
   }
+  return (
+    <Leaderboard sectionId={sectionId} title={wins ? "Wins an Opponent Could Have Flipped" : "Losses Flipped by a Bench Swap"}
+            sortableHeaders={{[countLabel]: sortHeader("count"), "% flippable": sortHeader("rate")}}
+            description={wins ? "Wins where the losing opponent could have finished ahead with one position-eligible bench swap. The percentage uses wins with evaluable opponent lineups and verified scores." : "One position-eligible swap must beat the opponent’s recorded score. The percentage uses losses with weekly bench records and matching archive and platform scores for both teams. Select a manager to see the flippable games."}
+            columns={["Manager", countLabel, wins ? "Evaluated wins" : "Evaluated losses", "% flippable"]}
+            rows={leaders.map(row => ({
+              id:row.managerId,
+              cells:[
+                wins ? row.managerName : <a key={row.managerId} href={`/fun-stats?season=${season}&manager=${row.managerId}#bench-swap-losses`} className="text-[#2f6f50] underline underline-offset-4">{row.managerName}</a>,
+                row.count, row.evaluated, row.percentage == null ? "—" : row.percentage.toFixed(1) + "%",
+              ],
+            }))}
+            empty="No managers with weekly bench records." />
+  );
+}
+
+export function LeagueStartStats({ season, sort, winSort }: { season: number | "all"; sort: Sort; winSort: Sort }) {
+  const seasons: Partial<Record<number, typeof data.leagueStarts.all>> = data.leagueStarts.seasons;
+  const stats = season === "all" ? data.leagueStarts.all : seasons[season];
+  if (!stats) return <p>No archived starts for this season.</p>;
   return (
     <section className="grid gap-4" aria-labelledby="league-starts">
       <h2 id="league-starts" className="text-2xl font-semibold">All managers · {season === "all" ? "All seasons" : season}</h2>
@@ -70,18 +94,8 @@ export function LeagueStartStats({ season, sort }: { season: number | "all"; sor
             columns={["Player", "Manager changes", "Managers"]}
             rows={stats.mostTraveled.map(p => ({id:p.id, cells:[p.name,p.changes,p.owners]}))}
             empty="No manager changes recorded." />
-          <Leaderboard sectionId="flip-leaders" title="Losses Flipped by a Bench Swap"
-            sortableHeaders={{"Flippable losses": sortHeader("count"), "% flippable": sortHeader("rate")}}
-            description="One position-eligible swap must beat the opponent’s recorded score. The percentage uses losses with weekly bench records and matching archive and platform scores for both teams. Select a manager to see the flippable games."
-            columns={["Manager", "Flippable losses", "Evaluated losses", "% flippable"]}
-            rows={flipLeaders.map(row => ({
-              id:row.managerId,
-              cells:[
-                <a key={row.managerId} href={`/fun-stats?season=${season}&manager=${row.managerId}#bench-swap-losses`} className="text-[#2f6f50] underline underline-offset-4">{row.managerName}</a>,
-                row.count, row.losses, row.percentage == null ? "—" : row.percentage.toFixed(1) + "%",
-              ],
-            }))}
-            empty="No managers with weekly bench records." />
+          <FlipRanking season={season} rows={stats.flipLeaders.map(row => ({...row,evaluated:row.losses}))} sort={sort} otherSort={winSort} />
+          <FlipRanking wins season={season} rows={stats.winLeaders.map(row => ({...row,evaluated:row.wins}))} sort={winSort} otherSort={sort} />
           <BiggestBenchRegrets upgrades={stats.regrets} seasonYear={season === "all" ? undefined : season} showManager />
         </>
       ) : <p className="text-sm text-[#58606a]">Move and bench-swap rankings begin in 2018, when weekly bench records become available.</p>}
