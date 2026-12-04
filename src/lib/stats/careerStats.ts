@@ -21,6 +21,23 @@ function playerKey(id: string, player: Player) {
 }
 
 type Archive = { year: number; lineups: SeasonLineups; weeklyTeams: WeeklyNflTeams };
+function startTotals() {
+  return {
+    teams: new Map<string, number>(),
+    players: new Map<string, {name: string; position: string | null; starts: number}>(),
+  };
+}
+
+function rankStarts(totals: ReturnType<typeof startTotals>, names: Record<string, string>) {
+  const byStarts = (a: {starts: number; name: string}, b: {starts: number; name: string}) =>
+    b.starts - a.starts || a.name.localeCompare(b.name);
+  return {
+    nflTeams: Array.from(totals.teams, ([team, starts]) => ({team, starts, name: names[team] ?? team}))
+      .sort(byStarts).slice(0, 10),
+    players: Array.from(totals.players, ([id, player]) => ({id, ...player})).sort(byStarts).slice(0, 10),
+  };
+}
+
 export function buildCareerStats(league: LeagueData, archives: Archive[]) {
   const ordered = [...archives].sort((a,b) => a.year - b.year);
   const names = Object.assign({}, ...ordered.map(a => a.weeklyTeams.teamNames)) as Record<string,string>;
@@ -85,10 +102,12 @@ export function buildCareerStats(league: LeagueData, archives: Archive[]) {
   const mostTraveled = Array.from(travelers, ([id, p]) => ({id,name:p.name,changes:p.changes,owners:p.managers.size}))
     .filter(p=>p.changes>0).sort((a,b)=>b.changes-a.changes || b.owners-a.owners || a.name.localeCompare(b.name)).slice(0,10);
 
+  const allYears = startTotals();
+  const seasons = new Map(ordered.map(({year}) => [year, startTotals()]));
+
   const managers = Object.fromEntries(league.managers.map(manager => {
     const games = getManagerProfile(league,manager.id)?.games ?? [];
-    const teams = new Map<string,number>();
-    const players = new Map<string,{name:string; position:string|null; starts:number}>();
+    const career = startTotals();
     const regrets: (ReturnType<typeof getBiggestBenchRegrets>[number] & {seasonYear:number})[] = [];
     const flips: ReturnType<typeof getBenchSwapWins> = [];
     const years: number[] = [];
@@ -96,15 +115,19 @@ export function buildCareerStats(league: LeagueData, archives: Archive[]) {
       const team = league.teams.find(t=>t.managerId===manager.id && t.seasonId==="season-"+year);
       if (!team) continue;
       years.push(year);
+      const scopes = [career, seasons.get(year)!, allYears];
       for (const row of getNflTeamStarts(lineups,weeklyTeams,team.id)) {
         const key = franchise(row.team);
-        teams.set(key,(teams.get(key) ?? 0)+row.starts);
+        for (const {teams} of scopes) teams.set(key, (teams.get(key) ?? 0) + row.starts);
       }
       for (const row of getMostStarted(lineups,team.id)) {
         const player = lineups.players[row.playerId];
         if (!player) continue;
         const key = identity(row.playerId,player);
-        players.set(key,{name:row.name,position:player.listedPosition,starts:(players.get(key)?.starts ?? 0)+row.starts});
+        for (const {players} of scopes) {
+          const starts = (players.get(key)?.starts ?? 0) + row.starts;
+          players.set(key, { name: row.name, position: player.listedPosition, starts });
+        }
       }
       if (year < 2018) continue;
       const upgrades = getBiggestBenchRegrets(lineups,team.id);
@@ -119,12 +142,14 @@ export function buildCareerStats(league: LeagueData, archives: Archive[]) {
     }
     return [manager.id,{
       years,
-      nflTeams:Array.from(teams,([team,starts])=>({team,name:names[team] ?? team,starts}))
-        .sort((a,b)=>b.starts-a.starts || a.name.localeCompare(b.name)).slice(0,10),
-      players:Array.from(players,([id,p])=>({id,...p})).sort((a,b)=>b.starts-a.starts || a.name.localeCompare(b.name)).slice(0,10),
+      ...rankStarts(career, names),
       regrets:regrets.sort((a,b)=>b.gain-a.gain || b.seasonYear-a.seasonYear || a.week-b.week).slice(0,10),
       flips:flips.sort((a,b)=>b.seasonYear-a.seasonYear || a.swap.week-b.swap.week),
     }] as const;
   }));
-  return {managers,mostTraveled};
+  const leagueStarts = {
+    all: rankStarts(allYears, names),
+    seasons: Object.fromEntries(Array.from(seasons, ([year, totals]) => [year, rankStarts(totals, names)])),
+  };
+  return {managers, mostTraveled, leagueStarts};
 }

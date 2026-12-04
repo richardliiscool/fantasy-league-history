@@ -1,4 +1,4 @@
-import { CareerFunStats } from "@/components/CareerFunStats";
+import { CareerFunStats, LeagueStartStats } from "@/components/CareerFunStats";
 import {
   BenchSwapWins,
   BiggestBenchRegrets,
@@ -22,6 +22,7 @@ export default async function FunStatsPage({
   searchParams: Promise<{ season?: string | string[]; manager?: string | string[] }>;
 }) {
   const query = await searchParams;
+  const allManagers = query.manager === "all";
   const allSeasons = query.season === "all";
   const seasons = [...league.seasons].sort((a, b) => b.year - a.year);
   const season = seasons.find(({ year }) => String(year) === query.season)
@@ -32,8 +33,8 @@ export default async function FunStatsPage({
   const managers = [...league.managers].sort((a, b) => a.displayName.localeCompare(b.displayName));
   const managerOptions = managers.filter((manager) => seasonTeams.some((team) => team.managerId === manager.id));
   const manager = managers.find(({ id }) => id === query.manager) ?? managerOptions[0];
-  const team = seasonTeams.find(({ managerId }) => managerId === manager?.id);
-  const [lineups, nflTeams] = allSeasons ? [null, null] : await Promise.all([
+  const team = !allManagers && seasonTeams.find(({ managerId }) => managerId === manager?.id);
+  const [lineups, nflTeams] = allSeasons || allManagers ? [null, null] : await Promise.all([
     readSeasonLineups(season.year),
     readWeeklyNflTeams(season.year),
   ]);
@@ -62,7 +63,8 @@ export default async function FunStatsPage({
             </label>
             <label className="grid gap-1.5 text-sm font-semibold">
               Manager
-              <select name="manager" className={selectClass} defaultValue={manager?.id}>
+              <select name="manager" className={selectClass} defaultValue={allManagers ? "all" : manager?.id}>
+                <option value="all">All managers</option>
                 {managers.map(({ id, displayName }) => <option key={id} value={id}>{displayName}</option>)}
               </select>
             </label>
@@ -72,8 +74,9 @@ export default async function FunStatsPage({
           </form>
         </header>
 
-        {allSeasons && manager && <CareerFunStats managerId={manager.id} managerName={manager.displayName} />}
-        {!allSeasons && !lineups && <p>Lineups are unavailable for {season.year}.</p>}
+        {allManagers && <LeagueStartStats season={allSeasons ? "all" : season.year} />}
+        {!allManagers && allSeasons && manager && <CareerFunStats managerId={manager.id} managerName={manager.displayName} />}
+        {!allManagers && !allSeasons && !lineups && <p>Lineups are unavailable for {season.year}.</p>}
         {lineups && (
           <>
             <section aria-labelledby="manager-stats" className="grid gap-4">

@@ -28,3 +28,21 @@ export function CareerFunStats({ managerId, managerName }: { managerId: string; 
     </section>
   );
 }
+
+export function LeagueStartStats({ season }: { season: number | "all" }) {
+  const seasons: Partial<Record<number, typeof data.leagueStarts.all>> = data.leagueStarts.seasons;
+  const stats = season === "all" ? data.leagueStarts.all : seasons[season];
+  if (!stats) return <p>No archived starts for this season.</p>;
+  return (
+    <section className="grid gap-4" aria-labelledby="league-starts">
+      <h2 id="league-starts" className="text-2xl font-semibold">All managers · {season === "all" ? "All seasons" : season}</h2>
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <MostStartedNflTeams teams={stats.nflTeams} />
+        <Leaderboard title="Most Started Players" description="Top 10 by recorded starts across every manager’s weekly lineup, including D/ST."
+          columns={["Player", "Pos", "Starts"]}
+          rows={stats.players.map(player => ({id: player.id, cells: [player.name, player.position, player.starts]}))}
+          empty="No player starts recorded." />
+      </div>
+    </section>
+  );
+}
