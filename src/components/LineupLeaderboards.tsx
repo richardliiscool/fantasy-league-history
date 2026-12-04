@@ -15,6 +15,7 @@ export function BenchSwapWins({
 
   return (
     <Leaderboard
+      sectionId="bench-swap-losses"
       title={title}
       description="Potential wins using the best position-eligible swap per matchup. The opponent’s score stays the same."
       columns={["Matchup", "Opponent", "Swap", "Actual score", "With swap"]}
@@ -144,12 +145,14 @@ export function MostTraveled({
 }
 
 export function Leaderboard({
+  sectionId,
   title,
   description,
   columns,
   rows,
   empty,
 }: {
+  sectionId?: string;
   title: string;
   description: string;
   columns: string[];
@@ -157,7 +160,7 @@ export function Leaderboard({
   empty: string;
 }) {
   return (
-    <section aria-label={title} className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
+    <section id={sectionId} aria-label={title} className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
       <div className="px-4 py-4">
         <h2 className="text-2xl font-semibold">{title}</h2>
         <p className="mt-1 text-sm text-[#58606a]">{description}</p>

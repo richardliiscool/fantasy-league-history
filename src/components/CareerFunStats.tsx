@@ -46,7 +46,7 @@ export function LeagueStartStats({ season }: { season: number | "all" }) {
       {season === "all" || season >= 2018 ? (
         <>
           {(season === "all" || season === 2025) && <p className="text-sm text-[#58606a]">
-            {season === "all" && "Moves and bench regrets cover 2018–2025. "}
+            {season === "all" && "Moves and bench-swap rankings cover 2018–2025. "}
             {(season === "all" || season === 2025) && "Sleeper groups bench and reserve players together in 2025."}
           </p>}
           <Leaderboard title="Most Traveled · League-wide"
@@ -54,9 +54,20 @@ export function LeagueStartStats({ season }: { season: number | "all" }) {
             columns={["Player", "Manager changes", "Managers"]}
             rows={stats.mostTraveled.map(p => ({id:p.id, cells:[p.name,p.changes,p.owners]}))}
             empty="No manager changes recorded." />
+          <Leaderboard title="Losses Flipped by a Bench Swap"
+            description="One position-eligible swap must beat the opponent’s recorded score. Each loss counts once. Select a manager to see the games."
+            columns={["Manager", "Flippable losses"]}
+            rows={stats.flipLeaders.map(row => ({
+              id:row.managerId,
+              cells:[
+                <a key={row.managerId} href={`/fun-stats?season=${season}&manager=${row.managerId}#bench-swap-losses`} className="text-[#2f6f50] underline underline-offset-4">{row.managerName}</a>,
+                row.count,
+              ],
+            }))}
+            empty="No managers with weekly bench records." />
           <BiggestBenchRegrets upgrades={stats.regrets} seasonYear={season === "all" ? undefined : season} showManager />
         </>
-      ) : <p className="text-sm text-[#58606a]">Most Traveled and Biggest Bench Regrets begin in 2018, when weekly bench records become available.</p>}
+      ) : <p className="text-sm text-[#58606a]">Move and bench-swap rankings begin in 2018, when weekly bench records become available.</p>}
     </section>
   );
 }

@@ -38,6 +38,25 @@ function rankStarts(totals: ReturnType<typeof startTotals>, names: Record<string
   };
 }
 
+type ManagerFlips = {
+  years: number[];
+  flips: {seasonYear: number; matchupId: string}[];
+};
+
+export function rankBenchSwapLosses(
+  managers: LeagueData["managers"],
+  records: Record<string, ManagerFlips>,
+  year?: number,
+) {
+  return managers.flatMap(({id, displayName}) => {
+    const record = records[id];
+    if (!record?.years.some(y => y >= 2018 && (year === undefined || y === year))) return [];
+    const games = record.flips.filter(game => year === undefined || game.seasonYear === year);
+    const count = new Set(games.map(game => game.seasonYear + "/" + game.matchupId)).size;
+    return [{managerId:id, managerName:displayName, count}];
+  }).sort((a, b) => b.count - a.count || a.managerName.localeCompare(b.managerName));
+}
+
 export function buildCareerStats(league: LeagueData, archives: Archive[]) {
   const ordered = [...archives].sort((a,b) => a.year - b.year);
   const names = Object.assign({}, ...ordered.map(a => a.weeklyTeams.teamNames)) as Record<string,string>;
@@ -163,10 +182,11 @@ export function buildCareerStats(league: LeagueData, archives: Archive[]) {
     }] as const;
   }));
   const leagueStarts = {
-    all: {...rankStarts(allYears, names), regrets:topRegrets([...leagueRegrets]), mostTraveled},
+    all: {...rankStarts(allYears, names), regrets:topRegrets([...leagueRegrets]), flipLeaders:rankBenchSwapLosses(league.managers, managers), mostTraveled},
     seasons: Object.fromEntries(Array.from(seasons, ([year, totals]) => [year, {
       ...rankStarts(totals, names), regrets:topRegrets(leagueRegrets.filter(row=>row.seasonYear===year)),
       mostTraveled:movesByYear.get(year) ?? [],
+      flipLeaders:rankBenchSwapLosses(league.managers, managers, year),
     }])),
   };
   return {managers, mostTraveled, leagueStarts};
