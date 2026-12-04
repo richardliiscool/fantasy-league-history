@@ -130,7 +130,7 @@ export function MostTraveled({
   return (
     <Leaderboard
       title={`Most Traveled · ${seasonYear}`}
-      description="Fantasy-team changes observed across recorded weekly lineups. Moves between snapshots can be missed."
+      description="Fantasy-team changes observed across recorded weekly lineups. Kickers and team defenses are excluded. Moves between snapshots can be missed."
       columns={["Player", "Changes", "Unique teams", "Roster history"]}
       rows={players.slice(0, 10).map((player) => ({
         id: player.playerId,

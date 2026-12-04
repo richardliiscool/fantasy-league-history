@@ -24,7 +24,7 @@ export function CareerFunStats({ managerId, managerName }: { managerId: string; 
       <BiggestBenchRegrets upgrades={stats.regrets} />
       <BenchSwapWins games={stats.flips} />
       <BenchSwapWins winnerName={managerName} games={getOpponentBenchSwaps(managerId)} />
-      <Leaderboard title="Most Traveled · League-wide" description="Counts in-season changes of fantasy manager observed since 2018. The managers column counts distinct owners across those seasons."
+      <Leaderboard title="Most Traveled · League-wide" description="Counts in-season changes of fantasy manager observed since 2018. Excludes kickers and team defenses. The managers column counts distinct owners across those seasons."
         columns={["Player", "Manager changes", "Managers"]}
         rows={data.mostTraveled.map(p=>({id:p.id,cells:[p.name,p.changes,p.owners]}))} empty="No recorded changes." />
     </section>
@@ -92,7 +92,7 @@ export function LeagueStartStats({ season, sort, winSort }: { season: number | "
             {(season === "all" || season === 2025) && "Sleeper groups bench and reserve players together in 2025."}
           </p>}
           <Leaderboard title="Most Traveled · League-wide"
-            description="Ranks players by observed changes of fantasy manager within a season. Offseason redrafts are excluded."
+            description="Ranks players by observed changes of fantasy manager within a season. Excludes kickers, team defenses, and offseason redrafts."
             columns={["Player", "Manager changes", "Managers"]}
             rows={stats.mostTraveled.map(p => ({id:p.id, cells:[p.name,p.changes,p.owners]}))}
             empty="No manager changes recorded." />
