@@ -39,9 +39,11 @@ type GameLogSortKey =
   | "margin";
 
 type ManagerProfileTablesProps = {
-  headToHead: ManagerHeadToHeadSummary[];
+  headToHead?: ManagerHeadToHeadSummary[];
   games: ManagerGameSummary[];
 };
+
+const noOpponentRecords: ManagerHeadToHeadSummary[] = [];
 
 const GAME_LOG_BATCH_SIZE = 10;
 
@@ -65,7 +67,7 @@ const opponentStatusOptions: SegmentOption<OpponentStatusFilter>[] = [
 ];
 
 export function ManagerProfileTables({
-  headToHead,
+  headToHead = noOpponentRecords,
   games,
 }: ManagerProfileTablesProps) {
   const [opponentStatus, setOpponentStatus] =
@@ -75,6 +77,13 @@ export function ManagerProfileTables({
     useState<OpponentStatusFilter>("all");
   const [gameOpponentId, setGameOpponentId] =
     useState<GameOpponentFilter>("all");
+  const [gameSeason, setGameSeason] = useState("all");
+  const gameSeasonOptions = [
+    { value: "all", label: "All seasons" },
+    ...Array.from(new Set(games.map((game) => game.seasonYear)))
+      .sort((first, second) => second - first)
+      .map((year) => ({ value: String(year), label: String(year) })),
+  ];
   const [headToHeadSortKey, setHeadToHeadSortKey] =
     useState<HeadToHeadSortKey>("games");
   const [headToHeadSortDirection, setHeadToHeadSortDirection] =
@@ -105,6 +114,7 @@ export function ManagerProfileTables({
     () => {
       const filteredRows = games.filter(
         (game) =>
+          (gameSeason === "all" || String(game.seasonYear) === gameSeason) &&
           matchesGameScope(game, gameScope) &&
           matchesOpponentStatus(game.opponentIsActive, gameOpponentStatus) &&
           matchesGameOpponent(game, gameOpponentId),
@@ -118,6 +128,7 @@ export function ManagerProfileTables({
       gameOpponentId,
       gameOpponentStatus,
       gameScope,
+      gameSeason,
       gameSortDirection,
       gameSortKey,
       games,
@@ -186,7 +197,8 @@ export function ManagerProfileTables({
   };
 
   return (
-    <section className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
+    <section className={headToHead.length ? "grid gap-4 lg:grid-cols-[0.9fr_1.1fr]" : undefined}>
+      {headToHead.length > 0 && (
       <div className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
         <div className="flex flex-col gap-4 border-b border-[#e8ebef] px-4 py-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -309,13 +321,13 @@ export function ManagerProfileTables({
           </table>
         </div>
       </div>
+      )}
 
-      <div className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
+      <div id="matchup-history" className="scroll-mt-4 overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
         <div className="flex flex-col gap-4 border-b border-[#e8ebef] px-4 py-4 xl:flex-row xl:items-end xl:justify-between">
           <div>
-            <p className="text-sm font-semibold text-[#58606a]">Game Log</p>
-            <h2 className="mt-1 text-2xl font-semibold text-[#17191f]">
-              Filtered results
+            <h2 className="text-2xl font-semibold text-[#17191f]">
+              Matchup history
             </h2>
             <p className="mt-2 text-sm text-[#66707a]">
               Showing {visibleGames.length} of {filteredGames.length} games
@@ -327,6 +339,15 @@ export function ManagerProfileTables({
               value={gameScope}
               options={gameScopeOptions}
               onChange={handleGameScopeChange}
+            />
+            <SelectControl
+              label="Season"
+              value={gameSeason}
+              options={gameSeasonOptions}
+              onChange={(season) => {
+                setGameSeason(season);
+                setVisibleGameCount(GAME_LOG_BATCH_SIZE);
+              }}
             />
             <SelectControl
               label="Opponent"
@@ -407,7 +428,13 @@ export function ManagerProfileTables({
               {visibleGames.map((game) => (
                 <tr key={game.matchupId} className="border-t border-[#e8ebef]">
                   <td className="px-4 py-3 font-semibold text-[#17191f]">
-                    {game.seasonYear} W{game.weekNumber}
+                    <Link
+                      href={`/seasons/${game.seasonYear}/matchups/${game.matchupId}`}
+                      aria-label={`Box score for ${game.seasonYear} week ${game.weekNumber} against ${game.opponentManagerName}`}
+                      className="whitespace-nowrap text-[#2f6f50] underline underline-offset-4"
+                    >
+                      {game.seasonYear} W{game.weekNumber}
+                    </Link>
                   </td>
                   <td className="px-4 py-3 text-[#424a53]">
                     {formatGameType(game.gameType)}
@@ -423,10 +450,10 @@ export function ManagerProfileTables({
                     </div>
                   </td>
                   <td className="px-4 py-3 text-[#424a53]">
-                    {formatScore(game.pointsFor)}
+                    {game.pointsFor.toFixed(2)}
                   </td>
                   <td className="px-4 py-3 text-[#424a53]">
-                    {formatScore(game.pointsAgainst)}
+                    {game.pointsAgainst.toFixed(2)}
                   </td>
                   <td className="px-4 py-3 text-[#424a53]">
                     {formatSignedMargin(game.margin)}

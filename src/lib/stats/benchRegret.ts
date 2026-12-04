@@ -23,7 +23,7 @@ export function getBiggestBenchRegrets(
   for (const { teams } of Object.values(archive.matchups)) {
     for (const lineup of Object.values(teams)) {
       for (const { playerId, slot } of lineup.starters) {
-        if (!playerId || slot === "FLEX") continue;
+        if (!playerId || !slot || slot === "FLEX") continue;
         const positions = observedPositions.get(playerId) ?? new Set<string>();
         positions.add(slot);
         observedPositions.set(playerId, positions);
@@ -38,14 +38,14 @@ export function getBiggestBenchRegrets(
 
     let best: BenchUpgrade | undefined;
     for (const candidate of lineup.nonStarters) {
-      if (candidate.points === null || candidate.points <= 0) continue;
+      if (candidate.slot === "IR" || candidate.points === null || candidate.points <= 0) continue;
 
       const player = archive.players[candidate.playerId];
       const positions = Array.from(observedPositions.get(candidate.playerId) ?? []);
       if (player?.listedPosition) positions.push(player.listedPosition);
 
       for (const starter of lineup.starters) {
-        if (!starter.playerId || starter.points === null) continue;
+        if (!starter.playerId || !starter.slot || starter.points === null) continue;
         const eligible = starter.slot === "FLEX"
           ? positions.some((position) => flexPositions.has(position))
           : positions.includes(starter.slot);
@@ -80,11 +80,12 @@ type BenchSwapGame = Pick<
 export function getBenchSwapWins(
   upgrades: readonly BenchUpgrade[],
   games: readonly BenchSwapGame[],
+  seasonYear = 2025,
 ) {
   const upgradesByMatchup = new Map(upgrades.map((upgrade) => [upgrade.matchupId, upgrade]));
 
   return games.flatMap((game) => {
-    if (game.seasonYear !== 2025 || game.outcome !== "loss") return [];
+    if (game.seasonYear !== seasonYear || game.outcome !== "loss") return [];
 
     const swap = upgradesByMatchup.get(game.matchupId);
     if (!swap) return [];

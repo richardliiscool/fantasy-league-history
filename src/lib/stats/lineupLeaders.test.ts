@@ -47,3 +47,11 @@ describe("lineup leaders", () => {
     ]);
   });
 });
+
+describe("Most Traveled position eligibility", () => {
+  it.each(["K", "DEF"])("excludes a %s even when they changed teams twice", position => {
+    const lineups = { ...archive, players: { p: { name: "Player", listedPosition: position } } };
+    expect(getMostTraveled(lineups)).toEqual([]);
+    expect(getMostStarted(lineups, "a")[0].starts).toBe(1);
+  });
+});

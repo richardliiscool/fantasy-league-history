@@ -60,6 +60,8 @@ export function getMostTraveled(archive: SeasonLineups) {
     for (const [teamId, lineup] of Object.entries(teams)) {
       for (const { playerId } of [...lineup.starters, ...lineup.nonStarters]) {
         if (!playerId) continue;
+        const position = archive.players[playerId]?.listedPosition;
+        if (position === "K" || position === "DEF") continue;
         const history = histories.get(playerId) ?? new Map<number, Set<string>>();
         const observedTeams = history.get(week) ?? new Set<string>();
         observedTeams.add(teamId);

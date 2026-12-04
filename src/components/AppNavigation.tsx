@@ -16,6 +16,11 @@ const navItems: NavItem[] = [
     matcher: (pathname) => pathname === "/managers" || pathname.startsWith("/managers/"),
   },
   {
+    href: "/matchups",
+    label: "Matchups",
+    matcher: (pathname) => pathname === "/matchups",
+  },
+  {
     href: "/records",
     label: "Records",
     matcher: (pathname) => pathname === "/records",
@@ -25,6 +30,11 @@ const navItems: NavItem[] = [
     label: "Seasons",
     matcher: (pathname) =>
       pathname === "/seasons" || pathname.startsWith("/seasons/"),
+  },
+  {
+    href: "/fun-stats",
+    label: "Fun Stats",
+    matcher: (pathname) => pathname === "/fun-stats",
   },
   {
     href: "/data-sources",

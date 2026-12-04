@@ -2,6 +2,8 @@
 
 A Next.js + TypeScript app for tracking historical fantasy football league records.
 
+[Open League Vault](https://league-vault-fantasy-history.miniaturekelp17.chatgpt.site) · [Watch the feature reveal](media/league-vault-reveal.mp4) · [Published site source](https://github.com/richardliiscool/fantasy-league-history/tree/chatgpt-sites)
+
 ## MVP Architecture
 
 The first version is intentionally simple:

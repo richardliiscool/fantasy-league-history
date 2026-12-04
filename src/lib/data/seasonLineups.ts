@@ -1,36 +1,71 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { cache } from "react";
+import { historicalLeagueData } from "./historicalLeagueData";
+import { normalizeEspnLineups, type EspnSeasonArchive } from "./espnSeasonLineups";
 
 export type LineupPlayer = {
   playerId: string | null;
   points: number | null;
+  reconstructedPoints?: number | null;
+  scoringStats?: Record<string, [number, number]> | null;
+  slot?: string | null;
 };
 
 export type TeamLineup = {
-  starters: (LineupPlayer & { slot: string; slotIndex: number })[];
+  starters: (LineupPlayer & { slot: string | null; slotIndex: number })[];
   nonStarters: (LineupPlayer & { playerId: string })[];
+  benchAvailable?: boolean;
+  archivedPoints?: number | null;
+  sourcePoints?: number | null;
+  starterTotal?: number | null;
+  verification?: string;
 };
 
 export type SeasonLineups = {
   players: Record<string, { name: string | null; listedPosition: string | null }>;
-  matchups: Record<string, { week: number; teams: Record<string, TeamLineup> }>;
+  matchups: Record<string, {
+    week: number;
+    gameType?: string;
+    teams: Record<string, TeamLineup>;
+  }>;
+  roundsByMatchup?: Record<string, { weeks: number[]; teams: Record<string, TeamLineup> }>;
 };
+
+export function getBoxScoreMatchupIds(lineups: SeasonLineups | null) {
+  return [...new Set([...Object.keys(lineups?.matchups ?? {}), ...Object.keys(lineups?.roundsByMatchup ?? {})])];
+}
 
 export type WeeklyNflTeams = {
   teamNames: Record<string, string>;
-  players: Record<string, Record<number, { team: string } | null>>;
+  players: Record<string, Record<number, { team: string; source?: string } | null>>;
 };
 
+const readEspnLineups = cache(async (year: number) => {
+  const archive = await readLineupFile<EspnSeasonArchive>(
+    "espn", "raw", `espn-${year}-season-lineups.json`,
+  );
+  if (!archive) return null;
+  const matchups = historicalLeagueData.matchups.filter((matchup) => matchup.seasonId === `season-${year}`);
+  return normalizeEspnLineups(archive, matchups);
+});
+
 export function readSeasonLineups(year: number) {
-  return year === 2025 ? readLineupFile<SeasonLineups>("sleeper-2025.json") : null;
+  if (year === 2025) return readLineupFile<SeasonLineups>("lineups", "sleeper-2025.json");
+  return Number.isInteger(year) && year >= 2015 && year <= 2024
+    ? readEspnLineups(year).then((data) => data?.lineups ?? null)
+    : null;
 }
 
 export function readWeeklyNflTeams(year: number) {
-  return year === 2025 ? readLineupFile<WeeklyNflTeams>("nfl-teams-2025.json") : null;
+  if (year === 2025) return readLineupFile<WeeklyNflTeams>("lineups", "nfl-teams-2025.json");
+  return Number.isInteger(year) && year >= 2015 && year <= 2024
+    ? readEspnLineups(year).then((data) => data?.weeklyNflTeams ?? null)
+    : null;
 }
 
-async function readLineupFile<T>(filename: string): Promise<T | null> {
-  const path = join(process.cwd(), "reference", "lineups", filename);
+async function readLineupFile<T>(...segments: string[]): Promise<T | null> {
+  const path = join(process.cwd(), "reference", ...segments);
   try {
     return JSON.parse(await readFile(path, "utf8")) as T;
   } catch (error) {

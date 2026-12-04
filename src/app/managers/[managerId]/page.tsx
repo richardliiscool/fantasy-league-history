@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BenchSwapWins, BiggestBenchRegrets, MostStarted, MostStartedNflTeams } from "@/components/LineupLeaderboards";
 import { ManagerProfileTables } from "@/components/ManagerProfileTables";
 import { ManagerSeasonBreakdownTable } from "@/components/ManagerSeasonBreakdownTable";
 import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
-import { readSeasonLineups, readWeeklyNflTeams } from "@/lib/data/seasonLineups";
 import { formatPercentage } from "@/lib/formatters";
-import { getBenchSwapWins, getBiggestBenchRegrets } from "@/lib/stats/benchRegret";
-import { getMostStarted, getNflTeamStarts } from "@/lib/stats/lineupLeaders";
 import {
   getManagerProfile,
   type ManagerRecordSummary,
@@ -49,18 +45,6 @@ export default async function ManagerPage({ params }: ManagerPageProps) {
     notFound();
   }
 
-  const [lineups, weeklyNflTeams] = await Promise.all([
-    readSeasonLineups(2025),
-    readWeeklyNflTeams(2025),
-  ]);
-  const seasonTeam = historicalLeagueData.teams.find(
-    (team) => team.seasonId === "season-2025" && team.managerId === managerId,
-  );
-  const mostStarted = lineups && seasonTeam ? getMostStarted(lineups, seasonTeam.id) : [];
-  const benchUpgrades = lineups && seasonTeam ? getBiggestBenchRegrets(lineups, seasonTeam.id) : [];
-  const nflTeamStarts = lineups && weeklyNflTeams && seasonTeam
-    ? getNflTeamStarts(lineups, weeklyNflTeams, seasonTeam.id)
-    : [];
   const careerCards = [
     {
       label: "Official Record",
@@ -181,6 +165,10 @@ export default async function ManagerPage({ params }: ManagerPageProps) {
                 {profile.seasonsPlayed} seasons played:{" "}
                 {profile.seasonYears.join(", ")}
               </p>
+              <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-[#2f6f50]">
+                <Link href="#matchup-history" className="underline underline-offset-4">Matchup history</Link>
+                <Link href={`/fun-stats?manager=${managerId}`} className="underline underline-offset-4">Fun stats</Link>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2 rounded-lg border border-[#d9dee4] bg-white p-2 shadow-sm sm:grid-cols-4">
@@ -257,20 +245,6 @@ export default async function ManagerPage({ params }: ManagerPageProps) {
         </section>
 
         <ManagerSeasonBreakdownTable seasons={profile.seasonSplits} />
-
-        {lineups && (
-          <div className="grid items-start gap-4 lg:grid-cols-2">
-            <MostStarted players={mostStarted} />
-            {weeklyNflTeams && <MostStartedNflTeams teams={nflTeamStarts} />}
-          </div>
-        )}
-
-        {lineups && seasonTeam && (
-          <>
-            <BenchSwapWins games={getBenchSwapWins(benchUpgrades, profile.games)} />
-            <BiggestBenchRegrets upgrades={benchUpgrades} />
-          </>
-        )}
 
         <ManagerProfileTables
           headToHead={profile.headToHead}

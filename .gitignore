@@ -52,3 +52,4 @@ __pycache__/
 /reference/lineups/*.json
 !/reference/lineups/sleeper-2025.json
 !/reference/lineups/nfl-teams-2025.json
+/work/
