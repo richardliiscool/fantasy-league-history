@@ -74,6 +74,15 @@ export function buildCareerStats(league: LeagueData, archives: Archive[]) {
     return teams?.size === 1 ? key + ":" + [...teams][0] : id;
   }
 
+  const movesByYear = new Map<number, {id:string; name:string; changes:number; owners:number}[]>();
+  type LeagueRegret = ReturnType<typeof getBiggestBenchRegrets>[number] & {
+    seasonYear: number; managerId: string; managerName: string;
+  };
+  const leagueRegrets: LeagueRegret[] = [];
+  function topRegrets(rows: LeagueRegret[]) {
+    return rows.sort((a,b) => b.gain-a.gain || b.seasonYear-a.seasonYear || a.week-b.week ||
+      a.matchupId.localeCompare(b.matchupId) || a.managerId.localeCompare(b.managerId)).slice(0,10);
+  }
   const travelers = new Map<string, {name: string; changes: number; managers: Set<string>}>();
   for (const {year,lineups} of ordered.filter(a => a.year >= 2018)) {
     const teams = new Map(league.teams.filter(t => t.seasonId === "season-"+year).map(t => [t.id,t.managerId]));
@@ -94,7 +103,11 @@ export function buildCareerStats(league: LeagueData, archives: Archive[]) {
         }
       }
     }
-    for (const row of getMostTraveled(lineups)) {
+    const moves = getMostTraveled(lineups);
+    movesByYear.set(year, moves.slice(0,10).map(row => ({
+      id:row.playerId, name:row.name, changes:row.changes, owners:row.distinctTeams,
+    })));
+    for (const row of moves) {
       const entry = travelers.get(identity(row.playerId,lineups.players[row.playerId]));
       if (entry) entry.changes += row.changes;
     }
@@ -131,7 +144,9 @@ export function buildCareerStats(league: LeagueData, archives: Archive[]) {
       }
       if (year < 2018) continue;
       const upgrades = getBiggestBenchRegrets(lineups,team.id);
-      regrets.push(...upgrades.map(swap=>({...swap,seasonYear:year})));
+      const weeklyRegrets = upgrades.map(swap => ({...swap, seasonYear:year}));
+      regrets.push(...weeklyRegrets);
+      leagueRegrets.push(...weeklyRegrets.map(swap => ({...swap, managerId:manager.id, managerName:manager.displayName})));
       const comparable = games.filter(game=>{
         const matchup=lineups.matchups[game.matchupId];
         if (!matchup) return false;
@@ -148,8 +163,11 @@ export function buildCareerStats(league: LeagueData, archives: Archive[]) {
     }] as const;
   }));
   const leagueStarts = {
-    all: rankStarts(allYears, names),
-    seasons: Object.fromEntries(Array.from(seasons, ([year, totals]) => [year, rankStarts(totals, names)])),
+    all: {...rankStarts(allYears, names), regrets:topRegrets([...leagueRegrets]), mostTraveled},
+    seasons: Object.fromEntries(Array.from(seasons, ([year, totals]) => [year, {
+      ...rankStarts(totals, names), regrets:topRegrets(leagueRegrets.filter(row=>row.seasonYear===year)),
+      mostTraveled:movesByYear.get(year) ?? [],
+    }])),
   };
   return {managers, mostTraveled, leagueStarts};
 }

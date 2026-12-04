@@ -43,6 +43,20 @@ export function LeagueStartStats({ season }: { season: number | "all" }) {
           rows={stats.players.map(player => ({id: player.id, cells: [player.name, player.position, player.starts]}))}
           empty="No player starts recorded." />
       </div>
+      {season === "all" || season >= 2018 ? (
+        <>
+          {(season === "all" || season === 2025) && <p className="text-sm text-[#58606a]">
+            {season === "all" && "Moves and bench regrets cover 2018–2025. "}
+            {(season === "all" || season === 2025) && "Sleeper groups bench and reserve players together in 2025."}
+          </p>}
+          <Leaderboard title="Most Traveled · League-wide"
+            description="Ranks players by observed changes of fantasy manager within a season. Offseason redrafts are excluded."
+            columns={["Player", "Manager changes", "Managers"]}
+            rows={stats.mostTraveled.map(p => ({id:p.id, cells:[p.name,p.changes,p.owners]}))}
+            empty="No manager changes recorded." />
+          <BiggestBenchRegrets upgrades={stats.regrets} seasonYear={season === "all" ? undefined : season} showManager />
+        </>
+      ) : <p className="text-sm text-[#58606a]">Most Traveled and Biggest Bench Regrets begin in 2018, when weekly bench records become available.</p>}
     </section>
   );
 }

@@ -42,19 +42,21 @@ export function BenchSwapWins({
 export function BiggestBenchRegrets({
   upgrades,
   seasonYear,
+  showManager = false,
 }: {
-  upgrades: (ReturnType<typeof getBiggestBenchRegrets>[number] & {seasonYear?: number})[];
+  upgrades: (ReturnType<typeof getBiggestBenchRegrets>[number] & {seasonYear?: number; managerId?: string; managerName?: string})[];
   seasonYear?: number;
+  showManager?: boolean;
 }) {
   return (
     <Leaderboard
       title="Biggest Bench Regrets"
       description={seasonYear === 2025
-        ? "Best position-eligible swap per matchup. Sleeper groups bench and reserves together. Lineup-lock status is unavailable."
-        : "Best position-eligible swap per matchup from recorded bench scores. Lineup-lock status is unavailable."}
-      columns={["Matchup", "Slot", "Potential replacement", "Actual starter", "Point gain"]}
+        ? "Best position-eligible swap per lineup. Sleeper groups bench and reserves together. Lineup-lock status is unavailable."
+        : "Best position-eligible swap per lineup from recorded bench scores. Lineup-lock status is unavailable."}
+      columns={["Matchup", ...(showManager ? ["Manager"] : []), "Slot", "Potential replacement", "Actual starter", "Point gain"]}
       rows={upgrades.slice(0, 10).map((upgrade) => ({
-        id: upgrade.matchupId,
+        id: [upgrade.managerId, upgrade.matchupId].join("/"),
         cells: [
           <a
             key={upgrade.matchupId}
@@ -63,6 +65,7 @@ export function BiggestBenchRegrets({
           >
             {seasonYear == null && `${upgrade.seasonYear} · `}Week {upgrade.week}
           </a>,
+          ...(showManager ? [upgrade.managerName] : []),
           upgrade.slot === "DEF" ? "D/ST" : upgrade.slot,
           `${upgrade.replacement} (${upgrade.replacementPoints.toFixed(2)})`,
           `${upgrade.starter} (${upgrade.starterPoints.toFixed(2)})`,
