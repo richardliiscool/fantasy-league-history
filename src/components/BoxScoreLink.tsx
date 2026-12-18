@@ -17,6 +17,7 @@ export function BoxScoreOrigin({ href, sync = false, children }: {
     const here = window.location;
     if (url.pathname === here.pathname && url.search !== here.search) {
       window.history.replaceState(null, "", url.pathname + url.search + here.hash);
+      window.dispatchEvent(new Event("vault:filters"));
     }
   }, [href, sync]);
   return <Origin.Provider value={href}>{children}</Origin.Provider>;

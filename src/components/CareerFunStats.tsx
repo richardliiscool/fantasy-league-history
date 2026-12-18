@@ -10,7 +10,7 @@ export function CareerFunStats({ managerId, managerName }: { managerId: string; 
       <header>
         <h2 id="manager-stats" className="text-2xl font-semibold">{managerName} · All seasons</h2>
         <p className="mt-1 text-sm text-[#58606a]">
-          {stats.years.length} {stats.years.length === 1 ? "season" : "seasons"} of recorded starts · {stats.years.join(", ")}
+          {stats.years.length} {stats.years.length === 1 ? "season" : "seasons"} of recorded starts · {stats.years.join(", ")}. Starts count available lineups. Some early lineups are incomplete.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <a href={"/managers/" + managerId} className="vault-action">Profile</a>
@@ -19,7 +19,7 @@ export function CareerFunStats({ managerId, managerName }: { managerId: string; 
       </header>
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <MostStartedNflTeams teams={stats.nflTeams} />
-        <Leaderboard title="Most Started Players" description="Counts one start per player per week across this manager’s seasons."
+        <Leaderboard sectionId="player-starts" title="Most Started Players" description="Counts one start per player per week across this manager’s seasons."
           columns={["Player", "Pos", "Starts"]}
           rows={stats.players.map(p => ({id:p.id, cells:[p.name,p.position,p.starts]}))} empty="No recorded starts." />
       </div>

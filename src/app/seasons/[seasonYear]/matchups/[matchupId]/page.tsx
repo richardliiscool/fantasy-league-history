@@ -1,4 +1,5 @@
 import { boxScoreReturn, type Query } from "@/lib/navigation";
+import { comparisonUrl } from "@/lib/navigation";
 import { notFound } from "next/navigation";
 import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
 import { gameLogAudit } from "@/lib/data/gameLogAudit";
@@ -42,12 +43,12 @@ export default async function BoxScorePage({
   return (
     <main className="min-h-screen bg-[#f4f5f7] text-[#17191f]">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <a
-          href={back.href}
-          className="vault-action"
-        >
-          Back to {back.label}
-        </a>
+        <nav className="section-tabs" data-box-week={matchup.weekNumber} aria-label="Box score views">
+          <a href={back.href} className="vault-action">Back to {back.label}</a>
+          <a href={"/seasons/" + seasonYear + "#standings"}>{seasonYear} standings</a>
+          <a href={"/matchups?season=" + seasonYear + "&week=" + matchup.weekNumber}>Week {matchup.weekNumber} games</a>
+          <a href={comparisonUrl(matchup.first.managerId, matchup.second.managerId)}>Head-to-Head</a>
+        </nav>
         <header className="mt-5 border-b border-[#d9dee4] pb-5">
           <p className="text-sm font-semibold capitalize text-[#58606a]">
             {seasonYear} · {weekLabel} · {matchup.gameType}

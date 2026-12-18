@@ -35,7 +35,7 @@ const badgeByFinish: Record<1 | 2 | 3 | 12, SeasonFinishBadge> = {
   12: "💩",
 };
 
-const getFinishBadge = (finish: number): SeasonFinishBadge | null => {
+export const getFinishBadge = (finish: number): SeasonFinishBadge | null => {
   if (finish === 1 || finish === 2 || finish === 3 || finish === 12) {
     return badgeByFinish[finish];
   }

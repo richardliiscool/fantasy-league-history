@@ -1,5 +1,8 @@
 "use client";
 
+import { Trophy } from "./ClubhouseArt";
+import { awardFor } from "@/lib/stats/clubhouse";
+
 import { useMemo, useState } from "react";
 import { formatPercentage } from "@/lib/formatters";
 import type { ManagerActivity } from "@/lib/stats/managerActivity";
@@ -200,7 +203,8 @@ export function SeasonStandingsTable({
                   className={getStandingRowClass(standing, isActive)}
                 >
                   <td className="px-4 py-3">
-                    <span className="inline-flex min-w-12 justify-center rounded-md bg-[#f8f9fb] px-2 py-1 text-sm font-semibold text-[#17191f]">
+                    <span className="inline-flex min-w-12 items-center justify-center gap-1 rounded-md bg-[#f8f9fb] px-2 py-1 text-sm font-semibold text-[#17191f]">
+                      <FinishTrophy finish={standing.finish} />
                       {formatFinish(
                         standing.finish,
                         finishCounts.get(standing.finish) ?? 0,
@@ -402,4 +406,9 @@ function formatRecord(
 
 function formatScore(score: number) {
   return score.toFixed(1);
+}
+
+function FinishTrophy({ finish }: { finish: number }) {
+  const award = awardFor(finish);
+  return award && <Trophy award={award} />;
 }

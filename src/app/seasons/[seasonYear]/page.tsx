@@ -1,16 +1,13 @@
+import { ChampionshipBar, TrophyRoom } from "@/components/Clubhouse";
 import { SectionTabs } from "@/components/SectionTabs";
 import { BoxScoreLink } from "@/components/BoxScoreLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ManagerLink } from "@/components/ManagerLink";
 import { SeasonMatchupsTable } from "@/components/SeasonMatchupsTable";
 import { SeasonStandingsTable } from "@/components/SeasonStandingsTable";
 import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
 import type { Query } from "@/lib/navigation";
-import {
-  getManagerActivities,
-  type ManagerActivity,
-} from "@/lib/stats/managerActivity";
+import { getManagerActivities } from "@/lib/stats/managerActivity";
 import {
   getSeasonProfile,
   type SeasonGameRecord,
@@ -57,9 +54,6 @@ export default async function SeasonPage({ params, searchParams }: SeasonPagePro
 
   const profile = getSeasonProfile(historicalLeagueData, parsedSeasonYear);
   const managerActivities = getManagerActivities(historicalLeagueData);
-  const activityByManagerId = new Map(
-    managerActivities.map((activity) => [activity.managerId, activity]),
-  );
 
   if (!profile) {
     notFound();
@@ -74,8 +68,6 @@ export default async function SeasonPage({ params, searchParams }: SeasonPagePro
   );
   const previousSeason = sortedSeasons[seasonIndex - 1] ?? null;
   const nextSeason = sortedSeasons[seasonIndex + 1] ?? null;
-  const championshipLabel =
-    profile.champions.length > 1 ? "Championship Tie" : "Champion";
   const recordCards = [
     {
       label: "Highest Score",
@@ -136,51 +128,16 @@ export default async function SeasonPage({ params, searchParams }: SeasonPagePro
             </nav>
           </div>
           <div className="mt-3">
-            <SectionTabs label="Season views" active="Standings" items={[
-              ["All seasons", "/seasons"], ["Standings", "#standings"], ["Game log", "#matchups"],
+            <SectionTabs label="Season views" active="Trophy room" items={[
+              ["All seasons", "/seasons"], ["Trophy room", "#trophies"], ["Standings", "#standings"], ["Game log", "#matchups"],
               ["Records", "#season-records"], ["Championships", "/matchups?view=championships"],
             ]} />
           </div>
         </header>
 
-        <section id="standings" className="grid gap-4 xl:grid-cols-[0.78fr_1.42fr]">
-          <article className="rounded-lg border border-[#c5d8cc] bg-[#eef5f1] p-5 shadow-sm">
-            <p className="text-sm font-semibold text-[#58606a]">
-              {championshipLabel}
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold leading-tight text-[#17191f]">
-              {profile.champions.length > 0
-                ? profile.champions.map((champion, index) => (
-                    <span key={champion.managerId}>
-                      {index > 0 && " + "}
-                      <ManagerLink
-                        managerId={champion.managerId}
-                        managerName={champion.managerName}
-                        isActive={getManagerIsActive(
-                          activityByManagerId,
-                          champion.managerId,
-                        )}
-                        linkClassName="text-3xl"
-                      />
-                    </span>
-                  ))
-                : "Not recorded"}
-            </h2>
-            <p className="mt-3 text-sm leading-5 text-[#66707a]">
-              {formatChampionshipDetail(profile.championshipMatchup)}
-            </p>
-            <p className="mt-4 text-sm font-semibold leading-5 text-[#17191f]">
-              {formatMatchupScoreLine(profile.championshipMatchup)}
-            </p>
-            {profile.championshipMatchup && (
-              <div className="mt-4">
-                <BoxScoreLink year={profile.seasonYear} id={profile.championshipMatchup.matchupId} from={"/seasons/" + seasonYear}>
-                  Championship box score
-                </BoxScoreLink>
-              </div>
-            )}
-          </article>
-
+        <TrophyRoom profile={profile} />
+        <section id="standings" className="grid gap-4">
+          <ChampionshipBar profile={profile} />
           <SeasonStandingsTable
             finalStandings={profile.finalStandings}
             managerActivities={managerActivities}
@@ -218,13 +175,6 @@ export default async function SeasonPage({ params, searchParams }: SeasonPagePro
       </div>
     </main>
   );
-}
-
-function getManagerIsActive(
-  activityByManagerId: Map<string, ManagerActivity>,
-  managerId: string,
-) {
-  return activityByManagerId.get(managerId)?.isActive ?? false;
 }
 
 function formatScore(score: number | null | undefined) {
@@ -265,16 +215,6 @@ function formatGameRecordDetail(record: SeasonGameRecord | null) {
 
 function formatGameRecordScoreLine(record: SeasonGameRecord | null) {
   return record ? formatMatchupScoreLine(record.matchup) : "";
-}
-
-function formatChampionshipDetail(matchup: SeasonMatchupSummary | null) {
-  if (!matchup) {
-    return "No championship placement game recorded";
-  }
-
-  return matchup.winner
-    ? `Week ${matchup.weekNumber} title game`
-    : `Week ${matchup.weekNumber} title game tied`;
 }
 
 function formatMatchupScoreLine(matchup: SeasonMatchupSummary | null) {
