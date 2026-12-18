@@ -1,3 +1,4 @@
+import { featuredUniforms } from "../data/jerseyNumbers";
 import type { ManagerProfile } from "./managerProfile";
 import type { SeasonFinalStandingRow } from "./seasonProfile";
 import { getFinishBadge } from "./seasonsIndexProfile";
@@ -25,33 +26,8 @@ export function trophyRoom(standings: SeasonFinalStandingRow[]) {
 
 export type PlayerStart = { id: string; name: string; position: string | null; starts: number };
 
-type Starts = {
-  players: PlayerStart[];
-  nflTeams: { name: string; team: string; starts: number }[];
-};
-
-// A player's signature franchise is a design choice, independent of the
-// team in any particular box score. Keys are the career archive's player IDs.
-const signatureTeams: Readonly<Record<string, string>> = {
-  "WR:keenanallen": "LAC",
-  "K:justintucker": "BAL",
-  "QB:jalenhurts": "PHI",
-  "WR:davanteadams": "GB",
-  "RB:joemixon": "CIN",
-  "RB:christianmccaffrey": "SF",
-  "K:harrisonbutker": "KC",
-  "WR:amaricooper": "DAL",
-  "WR:courtlandsutton": "DEN",
-  "TE:traviskelce": "KC",
-  "WR:juliojones": "ATL",
-  "QB:patrickmahomes": "KC",
-  "WR:goldentate": "DET",
-  "K:brandonmcmanus": "DEN",
-  "QB:dakprescott": "DAL",
-  "WR:demaryiusthomas": "DEN",
-  "RB:markingram": "NO",
-  "QB:jordanlove": "GB",
-};
+export type NflTeamStart = { name: string; team: string; starts: number };
+type Starts = { players: PlayerStart[]; nflTeams: NflTeamStart[] };
 
 // The career leaderboards already resolve player identities and team relocations.
 function leaders<T extends { starts: number }>(rows: T[]) {
@@ -64,9 +40,15 @@ export function playerBanner(rows: Starts["players"] = []) {
   // Keep every tied leader on the card. The existing jersey prefers a
   // player over a D/ST, then follows the career leaderboard's order.
   const player = players.find(p => p.position !== "DEF") ?? players[0];
-  const signatureTeam = player?.position === "DEF" ? player.id.split(":")[1] :
-    player && signatureTeams[player.id];
-  return { players, player, signatureTeam };
+  const uniform = player && featuredUniforms[player.id];
+  const signatureTeam = player?.position === "DEF" ? player.id.split(":")[1] : uniform?.team;
+  return { players, player, signatureTeam, jerseyNumber: uniform?.number };
+}
+
+export function teamBanner(rows: NflTeamStart[] = []) {
+  const teams = leaders(rows);
+  // On a tie, match the pennant while keeping every leader in the caption.
+  return { teams, bannerTeam: teams[0]?.team };
 }
 
 export function clubhouse(profile: ManagerProfile, starts?: Starts) {
@@ -79,6 +61,6 @@ export function clubhouse(profile: ManagerProfile, starts?: Starts) {
   return {
     timeline, trophies,
     ...playerBanner(starts?.players),
-    teams: leaders(starts?.nflTeams ?? []),
+    ...teamBanner(starts?.nflTeams),
   };
 }

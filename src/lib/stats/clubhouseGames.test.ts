@@ -59,6 +59,22 @@ describe("Clubhouse features", () => {
     expect(game.game.points).toBe(66.76);
   });
 
+  it("uses the NFL team leader across Clubhouse and the game-week numbers in swaps", () => {
+    expect(book.managers.find(m => m.id === josh)?.bannerTeam).toBe("NE");
+    const swaps = book.managers.flatMap(m => m.swaps);
+    for (const swap of swaps) {
+      for (const number of [swap.starterNumber, swap.replacementNumber]) {
+        if (swap.slot === "DEF") expect(number).toBeUndefined();
+        else expect(Number.isInteger(number) && number >= 0 && number <= 99).toBe(true);
+      }
+    }
+    const game = (id: string) => swaps.find(s => s.game.id === id)!;
+    expect(game("matchup-2019-w05-01")).toMatchObject({ starter: "Emmanuel Sanders", starterNumber: 10 });
+    expect(game("matchup-2019-w08-04")).toMatchObject({ replacement: "Emmanuel Sanders", replacementNumber: 17 });
+    expect(game("matchup-2023-w09-01")).toMatchObject({ starter: "D'Andre Swift", starterNumber: 0 });
+    expect(game("matchup-2022-w16-03")).toMatchObject({ starterNumber: 26, replacementNumber: 3 });
+  });
+
   it("awards the eight career badges from wins, finishes, margins and streaks", () => {
     const badges = achievements(book, richard);
     expect(badges[0]).toMatchObject({ progress: "103 wins", earned: true });

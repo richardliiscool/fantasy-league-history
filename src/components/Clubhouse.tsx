@@ -16,7 +16,8 @@ function place(finish: number | null) {
 
 export function ManagerClubhouse({ profile }: { profile: ManagerProfile }) {
   const { managerId, managerName, career, seasonsPlayed, isActive, lastSeasonYear } = profile;
-  const { timeline, trophies, players, player, signatureTeam, teams } = clubhouse(profile, data.managers[managerId as keyof typeof data.managers]);
+  const { timeline, trophies, players, player, signatureTeam, jerseyNumber, teams, bannerTeam } =
+    clubhouse(profile, data.managers[managerId as keyof typeof data.managers]);
   const initials = managerName.split(" ").map(part => part[0]).slice(0, 2).join("");
   const stats = "/fun-stats?season=all&manager=" + managerId;
   const team = teams[0];
@@ -29,7 +30,7 @@ export function ManagerClubhouse({ profile }: { profile: ManagerProfile }) {
     [career.averagePointsAgainst.toFixed(1), "Avg PA", points.format(career.pointsAgainst) + " total"],
   ];
   return (
-    <div className="club-profile" style={bannerStyle(signatureTeam)}>
+    <div className="club-profile" style={bannerStyle(bannerTeam)}>
       <div className="club-field">
         <div className="club-identity">
           <Helmet initials={initials} />
@@ -49,17 +50,17 @@ export function ManagerClubhouse({ profile }: { profile: ManagerProfile }) {
       </div>
       {(player || team) && <section className="club-banners" aria-label="Career starts in available lineups">
         {player && (
-          <a className="club-banner" href={stats + "#player-starts"}>
+          <a className="club-banner" style={bannerStyle(signatureTeam)} href={stats + "#player-starts"}>
             <div>
               <span className="club-label">{players.length > 1 ? "Tied for most starts" : player.position === "DEF" ? "Most-started defense" : "Most-started player"}</span>
               <strong>{players.map(p => p.name + (p.position === "DEF" ? " D/ST" : "")).join(" & ")}</strong>
               <span>{player.starts} starts{players.length > 1 ? " each" : ""} · View players</span>
             </div>
-            <Jersey name={player.name} position={player.position ?? "★"} team={signatureTeam} />
+            <Jersey name={player.name} jerseyNumber={jerseyNumber} defense={player.position === "DEF"} team={signatureTeam} />
           </a>
         )}
         {team && (
-          <a className="club-banner club-nfl" style={bannerStyle(team.team)} href={stats + "#starts"}>
+          <a className="club-banner club-nfl" href={stats + "#starts"}>
             <div>
               <span className="club-label">Most starts by NFL team</span>
               <strong>{teams.map(t => t.name).join(" & ")}</strong>

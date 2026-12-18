@@ -101,14 +101,16 @@ export function Helmet({ initials, away = false }: { initials: string; away?: bo
   );
 }
 
-export function Jersey({ name, position, team, bench = false }: {
-  name: string; position: string; team?: string; bench?: boolean;
+export function Jersey({ name, jerseyNumber, defense = false, team, bench = false }: {
+  name: string; jerseyNumber?: number; defense?: boolean; team?: string; bench?: boolean;
 }) {
   const shirt = "M52 7Q69 17 88 7L119 18 137 47 112 61 105 53 107 116Q68 121 33 116L35 53 28 61 3 47 21 18Z";
   const [base, accent, edge] = teamColors(team);
-  const surname = name.split(" ").at(-1)!.toUpperCase();
+  const surname = name.replace(/ (Jr\.?|Sr\.?|II|III|IV|D\/ST)$/i, "").split(" ").at(-1)!.toUpperCase();
+  const marking = defense ? "D/ST" : jerseyNumber ?? "★";
   return (
-    <svg viewBox="0 0 140 125" className="club-banner-art" aria-hidden="true">
+    <svg viewBox="0 0 140 125" className="club-banner-art" role="img"
+      aria-label={[name, team, jerseyNumber != null ? "number " + jerseyNumber : "jersey"].filter(Boolean).join(" ")}>
       <path d={shirt} fill={team ? base : bench ? "url(#lv-road)" : "url(#lv-shirt)"} stroke={team ? edge : "#133728"} strokeWidth="2" strokeLinejoin="round"/>
       {team && <path d={shirt} fill="url(#lv-kit-light)" />}
       <path d={shirt} fill="url(#lv-weave)"/>
@@ -117,7 +119,8 @@ export function Jersey({ name, position, team, bench = false }: {
       <path d="M35 53L39 23 45 117 33 116ZM105 53L101 23 95 117 107 116Z" fill={team ? edge : "#071f1d"} opacity=".29"/>
       <g fill={team ? "#fff" : "#fff8df"} fontFamily="Arial,sans-serif" fontWeight="900" textAnchor="middle">
       <text x="70" y="37" fontSize={Math.min(12, 90 / surname.length)} letter-spacing="1">{surname}</text>
-      <text x="70" y="82" fontSize={position.length > 2 ? 26 : 33} letter-spacing="-1" stroke={team ? edge : "#fff8df"} strokeWidth={team ? 2.5 : 1} paintOrder="stroke">{position}</text>
+      <text x="70" y={defense ? 74 : 81} fontFamily="Arial Black,Arial,sans-serif" fontSize={defense ? 21 : 45}
+        letterSpacing="-1" stroke={team ? edge : "#092837"} strokeWidth="3" paintOrder="stroke">{marking}</text>
       {team && <text x="70" y="105" fontSize="10" letterSpacing="1.6">{team}</text>}</g>
       <path d="M49 93H91" stroke={team ? accent : "#e5be6c"} strokeWidth="2"/></svg>
   );

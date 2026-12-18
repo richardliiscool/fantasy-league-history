@@ -41,7 +41,7 @@ export function Rivalries(props: ScreenProps) {
         </Picker>
       </Heading>
       <div id="fv-content">
-        <div className="pitch poster" style={bannerStyle(manager.signatureTeam, opponent.signatureTeam)}>
+        <div className="pitch poster" style={bannerStyle(manager.bannerTeam, opponent.bannerTeam)}>
           <div className="marquee">
             {first ? first === last ? first : first + "–" + last : scope} &nbsp; ★ &nbsp;
             {games.length} {games.length === 1 ? "meeting" : "meetings"}{ties > 0 && " · " + ties + " tied"}
@@ -79,10 +79,12 @@ export function Rivalries(props: ScreenProps) {
   );
 }
 
-function SwapCard({ name, slot, score, active }: { name: string; slot: string; score: number; active: boolean }) {
+function SwapCard({ name, slot, score, active, jerseyNumber }: {
+  name: string; slot: string; score: number; active: boolean; jerseyNumber?: number;
+}) {
   return (
     <div className="swap-card" data-live={active ? "" : undefined}>
-      <Jersey name={name} position={slot} bench={!active} />
+      <Jersey name={name} jerseyNumber={jerseyNumber} defense={slot === "DEF"} bench={!active} />
       <div>
         <span className="caps">{active ? "Starter" : "Bench"} · {slot}</span>
         <h3>{name}</h3><strong>{points(score)}</strong><span className="sub">points</span>
@@ -120,9 +122,11 @@ export function BenchRegrets(props: ScreenProps) {
           <section className="panel">
             <div className="row"><h2>One swap away</h2><span className="sub">{kind(g)} · {week(g)}</span></div>
             <div className="swap">
-              <SwapCard name={choice.starter} slot={choice.slot} score={choice.starterPoints} active={!flipped} />
+              <SwapCard name={choice.starter} jerseyNumber={choice.starterNumber}
+                slot={choice.slot} score={choice.starterPoints} active={!flipped} />
               <div className="move"><FeatureIcon index={1} size={31} /></div>
-              <SwapCard name={choice.replacement} slot={choice.slot} score={choice.replacementPoints} active={flipped} />
+              <SwapCard name={choice.replacement} jerseyNumber={choice.replacementNumber}
+                slot={choice.slot} score={choice.replacementPoints} active={flipped} />
             </div>
             <div className="choice">
               <button className="primary" onClick={() => update({ simulate: flipped ? undefined : "1", swap: g.id })}>
