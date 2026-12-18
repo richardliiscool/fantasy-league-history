@@ -6,7 +6,10 @@ type Correction = {
   week: number;
   espnGameId: number;
   original: [Score, Score];
-  change: { swapPoints: true } | { side: 0 | 1; teamId: string };
+  change:
+    | { swapPoints: true }
+    | { side: 0 | 1; teamId: string }
+    | { side: 0 | 1; points: number };
 };
 
 // Approved exceptions only. Match the original game in full so a new import
@@ -19,6 +22,14 @@ const corrections: Correction[] = [
       { teamId: "team-2021-nick-bello", points: 88.46 },
     ],
     change: { swapPoints: true },
+  },
+  {
+    matchupId: "matchup-2021-w01-05", row: 585, week: 1, espnGameId: 5,
+    original: [
+      { teamId: "team-2021-tony-zheng", points: 112.94 },
+      { teamId: "team-2021-thomas-du", points: 84.44 },
+    ],
+    change: { side: 0, points: 122.94 },
   },
   {
     matchupId: "matchup-2021-w02-04", row: 590, week: 2, espnGameId: 9,
@@ -44,6 +55,14 @@ const corrections: Correction[] = [
     ],
     change: { side: 0, teamId: "team-2021-billy-kim" },
   },
+  {
+    matchupId: "matchup-2021-w14-05", row: 663, week: 14, espnGameId: 83,
+    original: [
+      { teamId: "team-2021-albert-feeny", points: 115.72 },
+      { teamId: "team-2021-nick-bello", points: 85.04 },
+    ],
+    change: { side: 0, points: 115.74 },
+  },
 ];
 
 export function applyGameLogCorrections(data: LeagueData) {
@@ -60,17 +79,22 @@ export function applyGameLogCorrections(data: LeagueData) {
 
     const [first, second] = game.scores;
     const scores: Matchup["scores"] = [{ ...first }, { ...second }];
+    let reason: string;
     if ("swapPoints" in change) {
       scores[0].points = second.points;
       scores[1].points = first.points;
-    } else {
+      reason = "Scores reversed";
+    } else if ("teamId" in change) {
       scores[change.side].teamId = change.teamId;
+      reason = "Manager corrected";
+    } else {
+      scores[change.side].points = change.points;
+      reason = "Score corrected";
     }
     matchups[index] = { ...game, scores };
     return {
-      matchupId, week, espnGameId, source: game.source,
+      matchupId, week, espnGameId, reason, source: game.source,
       original: game.scores, corrected: scores,
-      reason: "swapPoints" in change ? "Scores reversed" : "Manager corrected",
     };
   });
   return { historicalLeagueData: { ...data, matchups }, gameLogCorrections };

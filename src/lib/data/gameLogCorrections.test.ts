@@ -6,23 +6,42 @@ import { getManagerProfile } from "../stats/managerProfile";
 import { buildGameResults, isRecordEligibleGame } from "../stats/leagueStats";
 import funStats from "./careerFunStats.json";
 
-it("retains the source rows and corrects exactly the four approved games", () => {
+it("retains both sides of the original and corrected Game Log entries", () => {
   const lines = gameLogCorrections.map(({ source, week, espnGameId, original, corrected }) => [
     source.rowNumber, week, espnGameId,
     ...[original, corrected].map(pair => pair.map(s => [s.teamId.slice(10), s.points])),
   ]);
   expect(lines).toEqual([
     [584, 1, 4, [["chad-howard", 111.96], ["nick-bello", 88.46]], [["chad-howard", 88.46], ["nick-bello", 111.96]]],
+    [585, 1, 5, [["tony-zheng", 112.94], ["thomas-du", 84.44]], [["tony-zheng", 122.94], ["thomas-du", 84.44]]],
     [590, 2, 9, [["chad-howard", 94.62], ["ld-lu", 96.12]], [["nick-bello", 94.62], ["ld-lu", 96.12]]],
     [593, 3, 16, [["richard-li", 113.24], ["chad-howard", 106.42]], [["richard-li", 113.24], ["nick-bello", 106.42]]],
     [659, 14, 82, [["mario-padilla", 93.06], ["richard-li", 152.64]], [["billy-kim", 93.06], ["richard-li", 152.64]]],
+    [663, 14, 83, [["albert-feeny", 115.72], ["nick-bello", 85.04]], [["albert-feeny", 115.74], ["nick-bello", 85.04]]],
   ]);
   expect(() => applyGameLogCorrections(league)).toThrow("row 584");
-  const score = (row: number, team: string) => league.matchups
-    .find(m => m.seasonId === "season-2021" && m.source?.rowNumber === row)!
-    .scores.find(s => s.teamId === "team-2021-" + team)!.points;
-  expect(score(585, "tony-zheng")).toBe(112.94);
-  expect(score(663, "albert-feeny")).toBe(115.72);
+});
+
+it("counts the verified ESPN points on both sides without changing either winner", () => {
+  const regular = getSeasonProfile(league, 2021)!.standingsByScope.regular;
+  expect(regular[8]).toMatchObject({ managerName: "Tony Zheng", wins: 5, losses: 9, pointsFor: 1488.12 });
+  expect(regular[0]).toMatchObject({ managerName: "Albert Feeny", wins: 11, losses: 3, pointsFor: 1517.24 });
+  expect(regular.find(r => r.managerName === "Thomas Du")?.pointsAgainst).toBe(1417.54);
+  expect(regular.find(r => r.managerName === "Nick Bello")?.pointsAgainst).toBe(1512.50);
+  const scores = [...regular].sort((a, b) => b.pointsFor - a.pointsFor);
+  expect(scores.slice(7, 9).map(r => r.managerName)).toEqual(["Tony Zheng", "Mao Zhong"]);
+  expect(getManagerProfile(league, "manager-tony-zheng")!.career)
+    .toMatchObject({ pointsFor: 18597.12, wins: 89, losses: 70 });
+  expect(getManagerProfile(league, "manager-albert-feeny")!.career)
+    .toMatchObject({ pointsFor: 18123.88, wins: 80, losses: 78 });
+});
+
+it("includes the two newly eligible losses in Fun Stats without counting either as flippable", () => {
+  const { flipLeaders, winLeaders } = funStats.leagueStarts.seasons["2021"];
+  expect(flipLeaders.find(m => m.managerName === "Thomas Du")).toMatchObject({ losses: 6, count: 1 });
+  expect(flipLeaders.find(m => m.managerName === "Nick Bello")).toMatchObject({ losses: 10, count: 3 });
+  expect(winLeaders.find(m => m.managerName === "Tony Zheng")).toMatchObject({ wins: 6, count: 0 });
+  expect(winLeaders.find(m => m.managerName === "Albert Feeny")).toMatchObject({ wins: 12, count: 5 });
 });
 
 it("gives every manager one game per regular week and keeps the 2021 final placements", () => {

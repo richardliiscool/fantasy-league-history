@@ -39,7 +39,7 @@ Financial tracking is intentionally out of scope for this app.
 
 The real historical data is generated into `src/lib/data/historicalLeagueData.ts`. That generated file is app-shaped data and should not be edited by hand.
 
-The generated module keeps the workbook rows intact and calls `src/lib/data/gameLogCorrections.ts` before exposing the official results. The four approved 2021 corrections cover Game Log rows 584, 590, 593 and 659. The audit shows both versions. If an original row changes, review the corresponding rule against the ESPN archive before rebuilding. Run `node scripts/generate-career-stats.mjs` after updating historical results or lineups. Refresh the affected normalized lineup and weekly NFL team assets in the Sites checkout from the same data.
+The generated module keeps the workbook rows intact and calls `src/lib/data/gameLogCorrections.ts` before exposing the official results. The 2021 audit shows both versions of Game Log rows 584, 585, 590, 593, 659 and 663. Rows 585 and 663 use the ESPN starter totals for Tony Zheng and Albert Feeny. If an original row changes, review the corresponding rule against the ESPN archive before rebuilding. Run `node scripts/generate-career-stats.mjs` after updating historical results or lineups. Refresh the affected normalized lineup and weekly NFL team assets in the Sites checkout from the same data.
 
 The raw `.xlsx` archive files in `reference/workbooks` are ignored by Git so they stay local unless explicitly approved for sharing.
 
