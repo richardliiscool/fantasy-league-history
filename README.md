@@ -39,7 +39,9 @@ Financial tracking is intentionally out of scope for this app.
 
 The real historical data is generated into `src/lib/data/historicalLeagueData.ts`. That generated file is app-shaped data and should not be edited by hand.
 
-The generated module keeps the workbook rows intact and calls `src/lib/data/gameLogCorrections.ts` before exposing the official results. The 2021 audit shows both versions of Game Log rows 584, 585, 590, 593, 659 and 663. Rows 585 and 663 use the ESPN starter totals for Tony Zheng and Albert Feeny. If an original row changes, review the corresponding rule against the ESPN archive before rebuilding. Run `node scripts/generate-career-stats.mjs` after updating historical results or lineups. Refresh the affected normalized lineup and weekly NFL team assets in the Sites checkout from the same data.
+The generated module keeps the workbook rows intact and calls `src/lib/data/gameLogCorrections.ts` before exposing the official results. Game Log row 67 uses ESPN’s 2015 Week 11 total of 107.44 for Tony Zheng. Only part of that lineup survives. The six 2021 corrections cover rows 584, 585, 590, 593, 659 and 663.
+
+The [Game Log audit](https://league-vault-fantasy-history.miniaturekelp17.chatgpt.site/audit#ownership) compares each original entry with ESPN. For row 777, `src/lib/data/gameLogAudit.ts` displays ESPN’s 78.60 for LD Lu and 103.66 for Josh Charest separately. The league recorded a 103.66 tie and two champions after the Bills–Bengals cancellation. If an original row changes, review the corresponding rule against the ESPN archive before rebuilding. Run `node scripts/generate-career-stats.mjs` after updating historical results or lineups. Refresh the affected normalized lineup and weekly NFL team assets in the Sites checkout from the same data.
 
 The raw `.xlsx` archive files in `reference/workbooks` are ignored by Git so they stay local unless explicitly approved for sharing.
 

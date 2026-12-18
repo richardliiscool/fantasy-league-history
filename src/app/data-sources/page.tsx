@@ -167,9 +167,9 @@ export default function DataSourcesPage() {
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[#66707a]">
             ESPN supplies lineups for 2015–2024 and Sleeper for 2025. Weekly bench records begin in 2018.
-            The audit shows {gameLogCorrections.length} corrections to the 2021 Game Log based on ESPN lineups.
-            Standings, records and Fun Stats include these corrections.{" "}
-            <Link href="/audit#ownership" className="font-semibold text-[#235f44] underline">Compare the original and corrected results</Link>
+            League records include {gameLogCorrections.length} Game Log corrections from 2015 and 2021.
+            The 2022 championship remains a tie under the league’s ruling.{" "}
+            <Link href="/audit#ownership" className="font-semibold text-[#235f44] underline">Compare the Game Log with ESPN</Link>
           </p>
         </section>
       </div>

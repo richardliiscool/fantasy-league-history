@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readSeasonLineups, readWeeklyNflTeams } from "./seasonLineups";
 import { historicalLeagueData } from "./historicalLeagueData";
+import { gameLogAudit } from "./gameLogAudit";
 
 describe("historical lineup archives", () => {
   it("keeps Sleeper's existing matchup and weekly NFL team identifiers", async () => {
@@ -18,10 +19,24 @@ describe("historical lineup archives", () => {
     expect(teams).toHaveLength(2);
     expect(teams[0].starters[0].slot).toBeNull();
     expect(teams[0].benchAvailable).toBe(false);
+    expect(lineups?.matchups["matchup-2015-w11-04"].teams["team-2015-tony-zheng"])
+      .toMatchObject({ archivedPoints: 107.44, sourcePoints: 107.44, starterTotal: 78.34 });
     expect(lineups?.matchups["matchup-2015-w14-01"]).toBeUndefined();
     const round = lineups?.roundsByMatchup?.["matchup-2015-w14-01"];
     expect(round?.weeks).toEqual([14, 15]);
     expect(Object.values(round?.teams ?? {}).map((team) => team.sourcePoints)).toContain(194.84);
+  });
+
+  it("matches each audit comparison to ESPN while using the league's official total", async () => {
+    for (const entry of gameLogAudit) {
+      const lineups = await readSeasonLineups(entry.year);
+      const official = entry.officialSource === "espn" ? entry.espn : entry.original;
+      expect(historicalLeagueData.matchups.find(g => g.id === entry.matchupId)?.scores).toEqual(official);
+      for (const [i, score] of entry.espn.entries()) {
+        expect(lineups?.matchups[entry.matchupId].teams[score.teamId])
+          .toMatchObject({ archivedPoints: official[i].points, sourcePoints: score.points });
+      }
+    }
   });
 
   it("reconciles all 2021 game scores with the ESPN totals and individual starter points", async () => {

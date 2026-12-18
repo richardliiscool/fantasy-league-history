@@ -1,7 +1,8 @@
 import { boxScoreReturn, type Query } from "@/lib/navigation";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { gameLogCorrections, historicalLeagueData } from "@/lib/data/historicalLeagueData";
+import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
+import { gameLogAudit } from "@/lib/data/gameLogAudit";
 import {
   readSeasonLineups,
   readWeeklyNflTeams,
@@ -28,7 +29,7 @@ export default async function BoxScorePage({
   const matchup = getSeasonProfile(historicalLeagueData, Number(seasonYear))
     ?.matchups.find((game) => game.matchupId === matchupId);
   if (!matchup) notFound();
-  const correction = gameLogCorrections.find(item => item.matchupId === matchupId);
+  const review = gameLogAudit.find(item => item.matchupId === matchupId);
 
   const [archive, nflTeams] = await Promise.all([
     readSeasonLineups(Number(seasonYear)),
@@ -54,11 +55,11 @@ export default async function BoxScorePage({
           </p>
           <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Matchup box score</h1>
         </header>
-        {correction && (
+        {review && (
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[#c7dfd2] bg-[#eef5f1] px-4 py-3 text-sm">
-            <span>{correction.reason} using ESPN game {correction.espnGameId}.</span>
-            <Link className="font-semibold text-[#235f44] underline" href={"/audit#row-" + correction.source.rowNumber}>
-              View original Game Log row {correction.source.rowNumber}
+            <span>{review.note ?? `${review.reason} using ESPN game ${review.espnGameId}.`}</span>
+            <Link className="font-semibold text-[#235f44] underline" href={"/audit#row-" + review.source.rowNumber}>
+              View original Game Log row {review.source.rowNumber}
             </Link>
           </div>
         )}

@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ManagerLink } from "@/components/ManagerLink";
 import { gameLogCorrections, historicalLeagueData } from "@/lib/data/historicalLeagueData";
+import { gameLogAudit } from "@/lib/data/gameLogAudit";
 import {
   getDataAuditProfile,
   type DataAuditIssue,
@@ -39,7 +40,7 @@ const leagueContextNotes = [
     season: "2021",
     title: "Extra NFL game added",
     detail:
-      "The NFL added an extra regular-season game, and the fantasy schedule expanded with it.",
+      "The NFL added an extra regular-season game, and the fantasy schedule expanded with it. ESPN confirmed Nick Bello’s Week 1 win and the scores for Tony Zheng and Albert Feeny. The original Game Log listed Chad Howard twice in Weeks 2 and 3 and Mario Padilla twice in Week 14.",
   },
   {
     season: "2023",
@@ -120,32 +121,44 @@ export default function AuditPage() {
 
         <section id="ownership" className="vault-panel scroll-mt-20">
           <div className="p-4">
-            <h2 className="text-xl font-semibold">2021 Game Log corrections</h2>
+            <h2 className="text-xl font-semibold">Game Log and ESPN scores</h2>
             <p className="mt-1 text-sm leading-6 text-[#52635d]">
-              ESPN starter totals confirm Nick Bello’s Week 1 win, Tony Zheng’s Week 1 score and Albert Feeny’s
-              Week 14 score. The workbook also listed Chad Howard twice in Weeks 2 and 3 and Mario Padilla twice
-              in Week 14. Standings, records and Fun Stats use the corrected results.
+              Standings, records and Fun Stats include {gameLogCorrections.length} corrections from ESPN.
+              The league kept the 2022 championship tie. Green highlights the official result.
             </p>
+            <nav aria-label="Game Log seasons" className="mt-3 flex flex-wrap gap-2">
+              {gameLogAudit.map((entry, i) => entry.year !== gameLogAudit[i - 1]?.year && (
+                <a key={entry.year} className="vault-action" href={"#row-" + entry.source.rowNumber}>
+                  {entry.year}
+                </a>
+              ))}
+            </nav>
           </div>
-          {gameLogCorrections.map(entry => (
+          {gameLogAudit.map(entry => (
             <article key={entry.matchupId} id={"row-" + entry.source.rowNumber}
-              className="grid scroll-mt-20 items-center gap-4 border-t border-[#d9dee4] p-4 text-sm sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto]">
+              className="grid scroll-mt-20 items-center gap-x-4 gap-y-2 border-t border-[#d9dee4] p-4 text-sm sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto]">
               <div className="sm:col-span-2 lg:col-span-1">
-                <h3 className="font-semibold">Week {entry.week} · {entry.reason}</h3>
+                <h3 className="font-semibold">{entry.year} Week {entry.week} · {entry.reason}</h3>
                 <p className="mt-1 text-xs text-[#58606a]">{entry.source.workbook} · {entry.source.sheet} row {entry.source.rowNumber}</p>
               </div>
-              <div className="px-3">
-                <p className="mb-1 text-xs font-semibold text-[#58606a]">Original workbook</p>
-                <ScorePair scores={entry.original} />
-              </div>
-              <div className="rounded-md bg-[#eef5f1] px-3 py-2">
-                <p className="mb-1 text-xs font-semibold text-[#235f44]">Corrected · ESPN game {entry.espnGameId}</p>
-                <ScorePair scores={entry.corrected} />
-              </div>
+              {(["workbook", "espn"] as const).map(source => {
+                const official = entry.officialSource === source;
+                const label = source === "workbook" ? "Original workbook"
+                  : entry.espnGameId === null ? "ESPN" : `ESPN game ${entry.espnGameId}`;
+                return (
+                  <div key={source} className={`rounded-md px-3 py-2 ${official ? "bg-[#eef5f1]" : ""}`}>
+                    <p className={`mb-1 font-semibold ${official ? "text-[#235f44]" : "text-[#58606a]"}`}>
+                      {label}{official && " · Official"}
+                    </p>
+                    <ScorePair scores={source === "workbook" ? entry.original : entry.espn} />
+                  </div>
+                );
+              })}
               <div>
-                <BoxScoreLink year={2021} id={entry.matchupId} from={"/audit#row-" + entry.source.rowNumber}
-                  label={`Box score for 2021 week ${entry.week}, Game Log row ${entry.source.rowNumber}`} />
+                <BoxScoreLink year={entry.year} id={entry.matchupId} from={"/audit#row-" + entry.source.rowNumber}
+                  label={`Box score for ${entry.year} week ${entry.week}, Game Log row ${entry.source.rowNumber}`} />
               </div>
+              {entry.note && <p className="col-span-full leading-6 text-[#52635d]">{entry.note}</p>}
             </article>
           ))}
         </section>
