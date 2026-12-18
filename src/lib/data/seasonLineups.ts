@@ -7,7 +7,7 @@ export function getBoxScoreMatchupIds(lineups: SeasonLineups | null) {
 }
 
 async function readArchive<T>(year: number, category: string): Promise<T | null> {
-  if (!Number.isInteger(year) || year < 2015 || year > 2025) return null;
+  if (!Number.isInteger(year) || year < 2015 || year > 2026) return null;
   const assets = (env as { ASSETS: { fetch(request: Request): Promise<Response> } }).ASSETS;
   const response = await assets.fetch(new Request(`https://league-vault.invalid/lineup-data/${category}-${year}.json`));
   if (!response.ok) throw new Error(`Lineup archive ${category} for ${year} returned ${response.status}`);

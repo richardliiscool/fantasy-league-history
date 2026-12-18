@@ -56,22 +56,22 @@ describe("head-to-head matrix profile", () => {
     );
 
     expect(richardVsLd.summariesByScope.official).toMatchObject({
-      games: 17,
-      wins: 8,
+      games: 18,
+      wins: 9,
       losses: 9,
       ties: 0,
-      winPercentage: 0.471,
-      pointsFor: 1867.64,
-      pointsAgainst: 1967.42,
+      winPercentage: 0.5,
+      pointsFor: 2023.60,
+      pointsAgainst: 2069.84,
     });
     expect(ldVsRichard.summariesByScope.official).toMatchObject({
-      games: 17,
+      games: 18,
       wins: 9,
-      losses: 8,
+      losses: 9,
       ties: 0,
-      winPercentage: 0.529,
-      pointsFor: 1967.42,
-      pointsAgainst: 1867.64,
+      winPercentage: 0.5,
+      pointsFor: 2069.84,
+      pointsAgainst: 2023.60,
     });
   });
 

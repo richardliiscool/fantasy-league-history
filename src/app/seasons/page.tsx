@@ -1,3 +1,4 @@
+import { PlayoffBracket } from "@/components/PlayoffBracket";
 import { Trophy } from "@/components/ClubhouseArt";
 import { SectionTabs } from "@/components/SectionTabs";
 import type { Metadata } from "next";
@@ -32,7 +33,9 @@ export default function SeasonsPage() {
         </header>
 
         <section className="grid gap-4">
-          {profile.seasons.map((season) => (
+          {profile.seasons.map((season) => season.ongoing ? (
+            <PlayoffBracket key={season.seasonId} profile={season.ongoing} />
+          ) : (
             <article
               key={season.seasonId}
               className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm"

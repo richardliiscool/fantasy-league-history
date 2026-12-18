@@ -1,3 +1,4 @@
+import { PlayoffBracket } from "@/components/PlayoffBracket";
 import { ChampionshipBar, TrophyRoom } from "@/components/Clubhouse";
 import { SectionTabs } from "@/components/SectionTabs";
 import { BoxScoreLink } from "@/components/BoxScoreLink";
@@ -244,7 +245,7 @@ export default function Home() {
               <div className="flex items-center justify-between border-t border-[#e8ebef] pt-3">
                 <dt className="text-sm text-[#58606a]">Committed data</dt>
                 <dd className="text-sm font-semibold text-[#17191f]">
-                  2015-2025
+                  {seasonRange}
                 </dd>
               </div>
               <div className="flex items-center justify-between border-t border-[#e8ebef] pt-3">
@@ -308,6 +309,7 @@ function LatestSeasonSection({
   profile: SeasonProfile;
   activityByManagerId: Map<string, ManagerActivity>;
 }) {
+  if (profile.playoffs) return <div id="latest"><PlayoffBracket profile={profile} /></div>;
   return (
     <section id="latest" className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
       <div className="flex flex-col gap-2 border-b border-[#e8ebef] px-4 py-4">

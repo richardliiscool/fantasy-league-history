@@ -1,7 +1,12 @@
+import currentNumbers from "./sleeperNumbers.json";
+
 // Display metadata only. These numbers are independent of fantasy scores and lineup slots.
 // Source: https://github.com/nflverse/nflverse-data/releases/tag/weekly_rosters
 // Career cards use the number most associated with the selected franchise.
 export const featuredUniforms: Readonly<Record<string, { team: string; number: number }>> = {
+  "WR:ajbrown": { team: "PHI", number: 11 },
+  "WR:amonrastbrown": { team: "DET", number: 14 },
+  "K:jakebates": { team: "DET", number: 39 },
   "WR:keenanallen": { team: "LAC", number: 13 },
   "K:justintucker": { team: "BAL", number: 9 },
   "QB:jalenhurts": { team: "PHI", number: 1 },
@@ -26,6 +31,7 @@ export const featuredUniforms: Readonly<Record<string, { team: string; number: n
 // using ESPN, GSIS or Sleeper player ID. Keep the matchup and display name together
 // so a midseason trade or a different swap cannot silently reuse another number.
 export const matchupNumbers: Readonly<Record<string, Readonly<Record<string, number>>>> = {
+  ...currentNumbers,
   "matchup-2018-w01-01": { "Jamison Crowder": 80, "Austin Ekeler": 30 },
   "matchup-2018-w01-02": { "Corey Davis": 84, "Kenny Stills": 10 },
   "matchup-2018-w01-06": { "Jamaal Williams": 30, "Adrian Peterson": 26 },

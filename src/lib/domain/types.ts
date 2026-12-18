@@ -13,11 +13,27 @@ export type Manager = {
   displayName: string;
 };
 
+export type BracketSide = { managerId?: EntityId; from?: number };
+export type PlayoffBracket = {
+  qualifiers: EntityId[];
+  placements: { id: number; place: number; week: number; first: BracketSide; second: BracketSide }[];
+  games: {
+    id: number;
+    week: number;
+    round: number;
+    first: BracketSide;
+    second: BracketSide;
+    winner?: EntityId;
+  }[];
+};
+
 export type Season = {
   id: EntityId;
   year: number;
   label: string;
   championManagerId?: EntityId;
+  /** Published regular season, with final placements still pending. */
+  playoffs?: PlayoffBracket;
 };
 
 export type FantasyTeam = {

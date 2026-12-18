@@ -96,13 +96,15 @@ function JumpMenu({ index, pages, closeMenu }: { index: NavigationIndex; pages: 
   const weeks = weekQuery ? index.seasons.filter(s => (!weekQuery[1] || weekQuery[1] === s.year) && s.weeks.includes(weekQuery[2]))
     .map(s => ({ name: s.year + " · Week " + weekQuery[2], href: "/matchups?season=" + s.year + "&week=" + weekQuery[2], hints: term })) : [];
   const managers = index.managers.map(m => ({ name: m.displayName, href: "/managers/" + m.id }));
-  const seasons = index.seasons.map(s => ({ name: s.year + " season", href: "/seasons/" + s.year, hints: "standings trophy room" }));
+  const seasons = index.seasons.map(s => ({ name: s.year + " season", href: "/seasons/" + s.year, hints: s.bracket ? "regular standings" : "standings trophy room" }));
   const resume = [...managers, ...seasons].filter(item => item.href === links.profile || item.href === links.standings);
   const week = new URLSearchParams(links.weekly.split("?")[1]).get("week");
   if (week && week !== "all") resume.push({ name: "Week " + week, href: links.weekly });
   const groups: [string, Destination[]][] = [
     ["Continue", term ? [] : resume],
-    ["Weeks", weeks], ["Managers", managers], ["Seasons", seasons],
+    ["Weeks", weeks], ["Managers", managers], ["Seasons", [...seasons, ...index.seasons.filter(s => s.bracket).map(s => ({
+      name: s.year + " playoff bracket", hints: "playoffs in progress", href: "/seasons/" + s.year + "#bracket",
+    }))]],
     ["Clubhouse", featureViews.map(([key, label]) => ({
       name: key === "badges" ? "Achievement badges" : key === "rivalries" ? "Rivalry poster" : label,
       hints: label, href: links.clubhouse + (links.clubhouse.includes("?") ? "&" : "?") + "view=" + key,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  historicalImportSummary,
-  historicalLeagueData,
+  archiveSummary as historicalImportSummary,
+  archivedLeagueData as historicalLeagueData,
 } from "./historicalLeagueData";
 import {
   buildGameResults,
@@ -20,7 +20,7 @@ const countBy = <T extends string | number>(items: T[]) =>
     return counts;
   }, {});
 
-describe("historical workbook data", () => {
+describe("2015–2025 historical archive", () => {
   it("preserves the expected workbook import shape", () => {
     expect(historicalImportSummary).toMatchObject({
       sourceWorkbook: "Fantasy History.xlsx",

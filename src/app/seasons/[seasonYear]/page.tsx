@@ -1,3 +1,4 @@
+import { PlayoffBracket } from "@/components/PlayoffBracket";
 import { ChampionshipBar, TrophyRoom } from "@/components/Clubhouse";
 import { SectionTabs } from "@/components/SectionTabs";
 import { BoxScoreLink } from "@/components/BoxScoreLink";
@@ -128,7 +129,10 @@ export default async function SeasonPage({ params, searchParams }: SeasonPagePro
             </nav>
           </div>
           <div className="mt-3">
-            <SectionTabs label="Season views" active="Trophy room" items={[
+            <SectionTabs label="Season views" active={profile.playoffs ? "Playoff bracket" : "Trophy room"} items={profile.playoffs ? [
+              ["All seasons", "/seasons"], ["Playoff bracket", "#bracket"], ["Standings", "#standings"],
+              ["Game log", "#matchups"], ["Records", "#season-records"], ["Fun Stats", "/fun-stats?season=" + profile.seasonYear],
+            ] : [
               ["All seasons", "/seasons"], ["Trophy room", "#trophies"], ["Standings", "#standings"], ["Game log", "#matchups"],
               ["Records", "#season-records"], ["Championships", "/matchups?view=championships"],
               ["Season Wrapped", "/clubhouse?view=wrapped&season=" + profile.seasonYear + "&manager=" + profile.champions[0]?.managerId],
@@ -136,6 +140,7 @@ export default async function SeasonPage({ params, searchParams }: SeasonPagePro
           </div>
         </header>
 
+        {profile.playoffs ? <PlayoffBracket profile={profile} detail /> : <>
         <TrophyRoom profile={profile} />
         <section id="standings" className="grid gap-4">
           <ChampionshipBar profile={profile} />
@@ -144,6 +149,7 @@ export default async function SeasonPage({ params, searchParams }: SeasonPagePro
             managerActivities={managerActivities}
           />
         </section>
+        </>}
 
         <section id="season-records" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {recordCards.map((record) => (

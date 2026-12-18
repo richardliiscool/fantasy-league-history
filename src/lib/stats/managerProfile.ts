@@ -415,7 +415,7 @@ export const getManagerProfile = (
       seasonYear,
       finalFinish:
         finalFinishBySeasonAndManager.get(`${seasonYear}:${managerId}`) ?? null,
-      madePlayoffs: playoff.games > 0,
+      madePlayoffs: playoff.games > 0 || !!season?.playoffs?.qualifiers.includes(managerId),
       regular,
       playoff,
       consolation,
