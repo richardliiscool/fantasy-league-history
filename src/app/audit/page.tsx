@@ -121,9 +121,9 @@ export default function AuditPage() {
           <div className="p-4">
             <h2 className="text-xl font-semibold">2021 Game Log corrections</h2>
             <p className="mt-1 text-sm leading-6 text-[#52635d]">
-              ESPN starter totals confirm Nick Bello won Week 1. The workbook listed Chad Howard twice in
-              Weeks 2 and 3 and Mario Padilla twice in Week 14. The corrected results give each manager
-              14 regular-season games. Standings, records and Fun Stats use these results.
+              ESPN starter totals confirm Nick Bello’s Week 1 win, Tony Zheng’s Week 1 score and Albert Feeny’s
+              Week 14 score. The workbook also listed Chad Howard twice in Weeks 2 and 3 and Mario Padilla twice
+              in Week 14. Standings, records and Fun Stats use the corrected results.
             </p>
           </div>
           {gameLogCorrections.map(entry => (
@@ -142,8 +142,8 @@ export default function AuditPage() {
                 <ScorePair scores={entry.corrected} />
               </div>
               <div>
-                <BoxScoreLink year={2021} id={entry.matchupId} from="/audit#ownership"
-                  label={"Box score for 2021 week " + entry.week} />
+                <BoxScoreLink year={2021} id={entry.matchupId} from={"/audit#row-" + entry.source.rowNumber}
+                  label={`Box score for 2021 week ${entry.week}, Game Log row ${entry.source.rowNumber}`} />
               </div>
             </article>
           ))}
