@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readSeasonLineups, readWeeklyNflTeams } from "./seasonLineups";
+import { gameLogCorrections } from "./historicalLeagueData";
 
 describe("historical lineup archives", () => {
   it("keeps Sleeper's existing matchup and weekly NFL team identifiers", async () => {
@@ -23,10 +24,19 @@ describe("historical lineup archives", () => {
     expect(Object.values(round?.teams ?? {}).map((team) => team.sourcePoints)).toContain(194.84);
   });
 
-  it("keeps a matched 2021 participant without attaching a conflicting ESPN team", async () => {
+  it("matches both ESPN starting lineups to each corrected score", async () => {
     const lineups = await readSeasonLineups(2021);
-    const teams = lineups?.matchups["matchup-2021-w02-04"]?.teams ?? {};
-    expect(Object.keys(teams)).toHaveLength(1);
-    expect(teams["team-2021-nick-bello"]).toBeUndefined();
+    expect(Object.values(lineups!.matchups)).toHaveLength(101);
+    for (const game of Object.values(lineups!.matchups)) {
+      expect(Object.keys(game.teams)).toHaveLength(2);
+    }
+    for (const { matchupId, corrected } of gameLogCorrections) {
+      for (const { teamId, points } of corrected) {
+        const team = lineups!.matchups[matchupId].teams[teamId];
+        expect(team).toMatchObject({ archivedPoints: points, sourcePoints: points, starterTotal: points });
+        expect(team.starters.reduce((total, p) => total + Math.round(p.points! * 100), 0))
+          .toBe(Math.round(points * 100));
+      }
+    }
   });
 });
