@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Fantasy League History",
+  title: "League Vault | Fantasy League History",
   description: "Historical records dashboard for a fantasy football league.",
 };
 

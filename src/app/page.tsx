@@ -1,3 +1,5 @@
+import { SectionTabs } from "@/components/SectionTabs";
+import { BoxScoreLink } from "@/components/BoxScoreLink";
 import {
   LeagueStandingsTable,
   type LeagueStandingsByScope,
@@ -110,9 +112,9 @@ export default function Home() {
       tone: "bg-[#fff4d6]",
     },
     {
-      label: "Raw Matchups",
+      label: "Matchups",
       value: summary.matchupCount,
-      detail: "from generated app data",
+      detail: "includes consolation games",
       tone: "bg-[#e7f6f8]",
     },
     {
@@ -125,21 +127,25 @@ export default function Home() {
   const recordCards = [
     {
       label: "Highest Score",
+      game: records.highestScore,
       value: formatScore(records.highestScore),
       detail: formatScoreRecord(records.highestScore),
     },
     {
       label: "Lowest Score",
+      game: records.lowestScore,
       value: formatScore(records.lowestScore),
       detail: formatScoreRecord(records.lowestScore),
     },
     {
       label: "Biggest Margin",
+      game: biggestMarginRecord,
       value: formatMatchupMargin(biggestMarginRecord),
       detail: formatMatchupRecord(biggestMarginRecord),
     },
     {
       label: "Closest Game",
+      game: closestGameRecord,
       value: formatMatchupMargin(closestGameRecord),
       detail: formatMatchupRecord(closestGameRecord),
     },
@@ -148,45 +154,12 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#f4f5f7] text-[#17191f]">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
-        <header className="border-b border-[#d9dee4] pb-6">
-          <p className="text-sm font-semibold uppercase text-[#2f6f50]">
-            Fantasy League History
-          </p>
-          <h1 className="mt-2 max-w-3xl text-4xl font-semibold leading-tight text-[#111614] sm:text-5xl">
-            League Vault
-          </h1>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <a
-              href="/managers"
-              className="rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
-            >
-              Managers
-            </a>
-            <a
-              href="/records"
-              className="rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
-            >
-              Records
-            </a>
-            <a
-              href="/head-to-head"
-              className="rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
-            >
-              Head-to-Head
-            </a>
-            <a
-              href="/head-to-head/matrix"
-              className="rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
-            >
-              H2H Matrix
-            </a>
-            <a
-              href="/seasons"
-              className="rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
-            >
-              Seasons
-            </a>
-          </div>
+        <header className="vault-heading">
+          <h1>League overview</h1>
+          <SectionTabs label="League overview" active="Latest season" items={[
+            ["Latest season", "#latest"], ["All-time standings", "#all-time"],
+            ["Season archive", "#archive"], ["Highlights", "#highlights"],
+          ]} />
         </header>
 
         {latestSeasonProfile && (
@@ -215,7 +188,7 @@ export default function Home() {
           ))}
         </section>
 
-        <section className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
+        <section id="archive" className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
           <div className="flex flex-col gap-2 border-b border-[#e8ebef] px-4 py-4">
             <p className="text-sm font-semibold text-[#58606a]">
               Season Archive
@@ -242,7 +215,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="grid gap-4 lg:grid-cols-[0.72fr_1fr]">
+        <section id="highlights" className="grid gap-4 lg:grid-cols-[0.72fr_1fr]">
           <div className="rounded-lg border border-[#d9dee4] bg-white p-4 shadow-sm">
             <div className="flex items-center justify-between gap-4">
               <div>
@@ -314,12 +287,13 @@ export default function Home() {
                 <p className="mt-2 min-h-10 text-sm leading-5 text-[#66707a]">
                   {record.detail}
                 </p>
+                {record.game && <BoxScoreLink year={record.game.seasonYear} id={record.game.matchupId} from="/#highlights" />}
               </article>
             ))}
           </div>
         </section>
 
-        <LeagueStandingsTable standingsByScope={standingsByScope} />
+        <div id="all-time"><LeagueStandingsTable standingsByScope={standingsByScope} /></div>
       </div>
     </main>
   );
@@ -333,7 +307,7 @@ function LatestSeasonSection({
   activityByManagerId: Map<string, ManagerActivity>;
 }) {
   return (
-    <section className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
+    <section id="latest" className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
       <div className="flex flex-col gap-2 border-b border-[#e8ebef] px-4 py-4">
         <p className="text-sm font-semibold text-[#58606a]">
           Most Recent Season
@@ -353,6 +327,15 @@ function LatestSeasonSection({
           <p className="mt-2 text-sm leading-5 text-[#66707a]">
             {formatChampionshipDetail(profile)}
           </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {profile.championshipMatchup && (
+              <BoxScoreLink year={profile.seasonYear} id={profile.championshipMatchup.matchupId} from="/">
+                Championship box score
+              </BoxScoreLink>
+            )}
+            <a href={"/seasons/" + profile.seasonYear} className="vault-action">Season standings</a>
+            <a href={"/matchups?season=" + profile.seasonYear} className="vault-action">Weekly games</a>
+          </div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] border-collapse text-left text-sm">
@@ -507,7 +490,7 @@ function formatMatchupRecord(record: MatchupRecordRow | null) {
 }
 
 function formatScoreValue(score: number) {
-  return score.toFixed(1);
+  return score.toFixed(2);
 }
 
 function formatMarginValue(margin: number) {

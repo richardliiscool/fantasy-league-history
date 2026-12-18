@@ -1,3 +1,4 @@
+import { BoxScoreLink } from "./BoxScoreLink";
 import type { ReactNode } from "react";
 import type { getBenchSwapWins, getBiggestBenchRegrets } from "@/lib/stats/benchRegret";
 import type { getMostStarted, getMostTraveled, getNflTeamStarts } from "@/lib/stats/lineupLeaders";
@@ -24,13 +25,9 @@ export function BenchSwapWins({
       rows={games.map((game) => ({
         id: game.matchupId,
         cells: [
-          <a
-            key={game.matchupId}
-            href={`/seasons/${game.seasonYear}/matchups/${game.matchupId}`}
-            className="text-[#2f6f50] underline underline-offset-4"
-          >
-            {seasonYear == null && `${game.seasonYear} · `}Week {game.swap.week}
-          </a>,
+          <BoxScoreLink key={game.matchupId} year={game.seasonYear} id={game.matchupId}>
+            {seasonYear == null && game.seasonYear + " · "}Week {game.swap.week} · Box score
+          </BoxScoreLink>,
           game.opponentManagerName,
           `${game.swap.replacement} for ${game.swap.starter} (${game.swap.slot === "DEF" ? "D/ST" : game.swap.slot}, +${game.swap.gain.toFixed(2)})`,
           winnerName ? `${game.pointsAgainst.toFixed(2)} – ${game.pointsFor.toFixed(2)}` : `${game.pointsFor.toFixed(2)} – ${game.pointsAgainst.toFixed(2)}`,
@@ -53,6 +50,7 @@ export function BiggestBenchRegrets({
 }) {
   return (
     <Leaderboard
+      sectionId="regrets"
       title="Biggest Bench Regrets"
       description={seasonYear === 2025
         ? "Best position-eligible swap per lineup. Sleeper groups bench and reserves together. Lineup-lock status is unavailable."
@@ -61,13 +59,9 @@ export function BiggestBenchRegrets({
       rows={upgrades.slice(0, 10).map((upgrade) => ({
         id: [upgrade.managerId, upgrade.matchupId].join("/"),
         cells: [
-          <a
-            key={upgrade.matchupId}
-            href={`/seasons/${upgrade.seasonYear ?? seasonYear}/matchups/${upgrade.matchupId}`}
-            className="text-[#2f6f50] underline underline-offset-4"
-          >
-            {seasonYear == null && `${upgrade.seasonYear} · `}Week {upgrade.week}
-          </a>,
+          <BoxScoreLink key={upgrade.matchupId} year={upgrade.seasonYear ?? seasonYear!} id={upgrade.matchupId}>
+            {seasonYear == null && upgrade.seasonYear + " · "}Week {upgrade.week} · Box score
+          </BoxScoreLink>,
           ...(showManager ? [upgrade.managerName] : []),
           upgrade.slot === "DEF" ? "D/ST" : upgrade.slot,
           `${upgrade.replacement} (${upgrade.replacementPoints.toFixed(2)})`,
@@ -87,6 +81,7 @@ export function MostStartedNflTeams({
 }) {
   return (
     <Leaderboard
+      sectionId="starts"
       title="Most Started NFL Teams"
       description="Counts each starter toward their NFL team that week, including D/ST. Starts with an unknown NFL team are excluded."
       columns={["NFL team", "Starts"]}
@@ -129,6 +124,7 @@ export function MostTraveled({
 }) {
   return (
     <Leaderboard
+      sectionId="moves"
       title={`Most Traveled · ${seasonYear}`}
       description="Fantasy-team changes observed across recorded weekly lineups. Kickers and team defenses are excluded. Moves between snapshots can be missed."
       columns={["Player", "Changes", "Unique teams", "Roster history"]}

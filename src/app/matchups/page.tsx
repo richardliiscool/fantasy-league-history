@@ -1,50 +1,65 @@
 import { ManagerProfileTables } from "@/components/ManagerProfileTables";
-import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
+import { MatchupRows } from "@/components/MatchupRows";
+import { BoxScoreOrigin } from "@/components/BoxScoreLink";
+import { SeasonMatchupsTable } from "@/components/SeasonMatchupsTable";
+import { SectionTabs } from "@/components/SectionTabs";
+import { historicalLeagueData as league } from "@/lib/data/historicalLeagueData";
+import type { Query } from "@/lib/navigation";
+import { getChampionships } from "@/lib/stats/championships";
+import { getManagerActivities } from "@/lib/stats/managerActivity";
 import { getManagerProfile } from "@/lib/stats/managerProfile";
+import { getSeasonProfile } from "@/lib/stats/seasonProfile";
 
-export const metadata = { title: "Matchups | Fantasy League History" };
+export const metadata = { title: "Matchups | League Vault" };
 
-export default async function MatchupsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ manager?: string | string[] }>;
-}) {
-  const { manager } = await searchParams;
-  const managers = [...historicalLeagueData.managers].sort((a, b) =>
-    a.displayName.localeCompare(b.displayName),
-  );
-  const selected = managers.find(({ id }) => id === manager);
-  const profile = selected ? getManagerProfile(historicalLeagueData, selected.id) : null;
+export default async function MatchupsPage({ searchParams }: { searchParams: Promise<Query> }) {
+  const query = await searchParams;
+  const years = league.seasons.map(s => s.year).sort((a, b) => b - a);
+  const year = years.find(y => String(y) === query.season) ?? years[0];
+  const managers = [...league.managers].sort((a, b) => a.displayName.localeCompare(b.displayName));
+  const selected = managers.find(m => m.id === query.manager);
+  const championships = query.view === "championships";
+  const byManager = !championships && (selected || query.view === "manager");
+  const managerId = selected?.id ?? getSeasonProfile(league, years[0])?.champions[0]?.managerId ?? managers[0].id;
+  const manager = byManager ? getManagerProfile(league, managerId) : null;
+  const activities = getManagerActivities(league);
 
   return (
-    <main className="min-h-screen bg-[#f4f5f7] text-[#17191f]">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
-        <header className="flex flex-wrap items-end justify-between gap-5 border-b border-[#d9dee4] pb-5">
-          <h1 className="text-4xl font-semibold sm:text-5xl">Matchups</h1>
-          <form className="flex flex-wrap items-end gap-3">
-            <label className="grid gap-1.5 text-sm font-semibold">
+    <main className="mx-auto grid w-full max-w-7xl gap-5 px-4 py-6 sm:px-6 lg:px-8">
+      <header className="vault-heading">
+        <h1>Matchups</h1>
+        <SectionTabs label="Browse matchups"
+          active={championships ? "Championships" : manager ? "By manager" : "By week"}
+          items={[
+            ["By week", "/matchups"],
+            ["By manager", "/matchups?view=manager"],
+            ["Championships", "/matchups?view=championships"],
+          ]} />
+      </header>
+      {championships ? (
+        <BoxScoreOrigin href="/matchups?view=championships">
+          <MatchupRows championships games={getChampionships(league)}
+            activeIds={activities.filter(m => m.isActive).map(m => m.managerId)} />
+        </BoxScoreOrigin>
+      ) : manager ? (
+        <>
+          <form className="vault-controls">
+            <label className="grid gap-1 text-sm font-semibold">
               Manager
-              <select
-                name="manager"
-                defaultValue={selected?.id ?? ""}
-                required
-                className="min-h-10 rounded-md border border-[#d9dee4] bg-white px-3 py-2 text-sm"
-              >
-                <option value="" disabled>Select a manager</option>
-                {managers.map(({ id, displayName }) => <option key={id} value={id}>{displayName}</option>)}
+              <select key={managerId} name="manager" defaultValue={managerId}>
+                {managers.map(m => <option key={m.id} value={m.id}>{m.displayName}</option>)}
               </select>
             </label>
-            <button className="min-h-10 rounded-md bg-[#2f6f50] px-4 py-2 text-sm font-semibold text-white hover:bg-[#234e3d]">
-              View matchups
-            </button>
+            <button className="rounded-md bg-[#235f44] px-4 py-3 text-sm font-semibold text-white">View matchups</button>
+            <a className="vault-action" href={"/managers/" + managerId}>Profile</a>
+            <a className="vault-action" href={"/fun-stats?season=all&manager=" + managerId}>Fun Stats</a>
           </form>
-        </header>
-        {profile ? (
-          <ManagerProfileTables key={profile.managerId} games={profile.games} />
-        ) : (
-          <p className="text-sm text-[#58606a]">Choose a manager to find their games and box scores.</p>
-        )}
-      </div>
+          <ManagerProfileTables key={managerId} managerId={managerId} query={query} games={manager.games} />
+        </>
+      ) : (
+        <SeasonMatchupsTable key={year} seasons={years} query={query} managerActivities={activities}
+          matchups={getSeasonProfile(league, year)!.matchups} />
+      )}
     </main>
   );
 }

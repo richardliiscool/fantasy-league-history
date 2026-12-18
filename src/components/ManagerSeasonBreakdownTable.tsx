@@ -153,7 +153,7 @@ export function ManagerSeasonBreakdownTable({
                 <td className="px-4 py-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold text-[#17191f]">
-                      {season.seasonYear}
+                      <a href={"/seasons/" + season.seasonYear} className="font-semibold text-[#235f44] hover:underline">{season.seasonYear}</a>
                     </span>
                     {season.madePlayoffs ? (
                       <span className="rounded-md bg-[#dceee5] px-2 py-1 text-xs font-semibold text-[#2f6f50]">

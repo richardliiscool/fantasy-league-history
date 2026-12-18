@@ -1,10 +1,12 @@
+import { SectionTabs } from "@/components/SectionTabs";
+import { BoxScoreLink } from "@/components/BoxScoreLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ManagerLink } from "@/components/ManagerLink";
 import { SeasonMatchupsTable } from "@/components/SeasonMatchupsTable";
 import { SeasonStandingsTable } from "@/components/SeasonStandingsTable";
 import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
-import { getBoxScoreMatchupIds, readSeasonLineups } from "@/lib/data/seasonLineups";
+import type { Query } from "@/lib/navigation";
 import {
   getManagerActivities,
   type ManagerActivity,
@@ -17,6 +19,7 @@ import {
 } from "@/lib/stats/seasonProfile";
 
 type SeasonPageProps = {
+  searchParams: Promise<Query>;
   params: Promise<{
     seasonYear: string;
   }>;
@@ -44,7 +47,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function SeasonPage({ params }: SeasonPageProps) {
+export default async function SeasonPage({ params, searchParams }: SeasonPageProps) {
   const { seasonYear } = await params;
   const parsedSeasonYear = Number(seasonYear);
 
@@ -62,7 +65,7 @@ export default async function SeasonPage({ params }: SeasonPageProps) {
     notFound();
   }
 
-  const lineups = await readSeasonLineups(profile.seasonYear);
+  const query = await searchParams;
   const sortedSeasons = [...historicalLeagueData.seasons].sort(
     (first, second) => first.year - second.year,
   );
@@ -76,24 +79,28 @@ export default async function SeasonPage({ params }: SeasonPageProps) {
   const recordCards = [
     {
       label: "Highest Score",
+      game: profile.records.highestScore?.matchup,
       value: formatScore(profile.records.highestScore?.points),
       detail: formatFeaturedRecordDetail(profile.records.highestScore),
       scoreLine: formatFeaturedScoreLine(profile.records.highestScore),
     },
     {
       label: "Lowest Score",
+      game: profile.records.lowestScore?.matchup,
       value: formatScore(profile.records.lowestScore?.points),
       detail: formatFeaturedRecordDetail(profile.records.lowestScore),
       scoreLine: formatFeaturedScoreLine(profile.records.lowestScore),
     },
     {
       label: "Biggest Margin",
+      game: profile.records.biggestMargin?.matchup,
       value: formatMargin(profile.records.biggestMargin),
       detail: formatGameRecordDetail(profile.records.biggestMargin),
       scoreLine: formatGameRecordScoreLine(profile.records.biggestMargin),
     },
     {
       label: "Closest Game",
+      game: profile.records.closestGame?.matchup,
       value: formatMargin(profile.records.closestGame),
       detail: formatGameRecordDetail(profile.records.closestGame),
       scoreLine: formatGameRecordScoreLine(profile.records.closestGame),
@@ -104,35 +111,8 @@ export default async function SeasonPage({ params }: SeasonPageProps) {
     <main className="min-h-screen bg-[#f4f5f7] text-[#17191f]">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
         <header className="border-b border-[#d9dee4] pb-6">
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="/"
-              className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
-            >
-              Back to League Vault
-            </a>
-            <a
-              href="/seasons"
-              className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
-            >
-              All Seasons
-            </a>
-          </div>
-
-          <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_0.95fr] lg:items-end">
-            <div>
-              <p className="text-sm font-semibold uppercase text-[#58606a]">
-                Season Archive
-              </p>
-              <h1 className="mt-2 text-4xl font-semibold leading-tight text-[#111614] sm:text-5xl">
-                {profile.seasonYear} Season
-              </h1>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#66707a]">
-                A year-specific archive with the final finish order, record
-                games, and weekly matchup log from the historical workbook.
-              </p>
-            </div>
-
+          <div className="vault-heading">
+            <h1>{profile.seasonYear} Season</h1>
             <nav
               aria-label="Season navigation"
               className="flex flex-wrap gap-2 lg:justify-end"
@@ -155,9 +135,15 @@ export default async function SeasonPage({ params }: SeasonPageProps) {
               )}
             </nav>
           </div>
+          <div className="mt-3">
+            <SectionTabs label="Season views" active="Standings" items={[
+              ["All seasons", "/seasons"], ["Standings", "#standings"], ["Game log", "#matchups"],
+              ["Records", "#season-records"], ["Championships", "/matchups?view=championships"],
+            ]} />
+          </div>
         </header>
 
-        <section className="grid gap-4 xl:grid-cols-[0.78fr_1.42fr]">
+        <section id="standings" className="grid gap-4 xl:grid-cols-[0.78fr_1.42fr]">
           <article className="rounded-lg border border-[#c5d8cc] bg-[#eef5f1] p-5 shadow-sm">
             <p className="text-sm font-semibold text-[#58606a]">
               {championshipLabel}
@@ -186,6 +172,13 @@ export default async function SeasonPage({ params }: SeasonPageProps) {
             <p className="mt-4 text-sm font-semibold leading-5 text-[#17191f]">
               {formatMatchupScoreLine(profile.championshipMatchup)}
             </p>
+            {profile.championshipMatchup && (
+              <div className="mt-4">
+                <BoxScoreLink year={profile.seasonYear} id={profile.championshipMatchup.matchupId} from={"/seasons/" + seasonYear}>
+                  Championship box score
+                </BoxScoreLink>
+              </div>
+            )}
           </article>
 
           <SeasonStandingsTable
@@ -194,7 +187,7 @@ export default async function SeasonPage({ params }: SeasonPageProps) {
           />
         </section>
 
-        <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <section id="season-records" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {recordCards.map((record) => (
             <article
               key={record.label}
@@ -212,6 +205,7 @@ export default async function SeasonPage({ params }: SeasonPageProps) {
               <p className="mt-2 text-sm font-semibold leading-5 text-[#17191f]">
                 {record.scoreLine}
               </p>
+              {record.game && <BoxScoreLink year={record.game.seasonYear} id={record.game.matchupId} from={"/seasons/" + seasonYear + "#season-records"} />}
             </article>
           ))}
         </section>
@@ -219,7 +213,7 @@ export default async function SeasonPage({ params }: SeasonPageProps) {
         <SeasonMatchupsTable
           matchups={profile.matchups}
           managerActivities={managerActivities}
-          boxScoreMatchupIds={getBoxScoreMatchupIds(lineups)}
+          query={query}
         />
       </div>
     </main>

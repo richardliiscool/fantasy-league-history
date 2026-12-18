@@ -1,5 +1,6 @@
 "use client";
 
+import { comparisonUrl } from "@/lib/navigation";
 import { useMemo, useState } from "react";
 import { formatPercentage } from "@/lib/formatters";
 import type { ManagerDirectoryProfile, ManagerDirectoryRow } from "@/lib/stats/managerDirectoryProfile";
@@ -97,6 +98,7 @@ export function ManagerDirectoryDashboard({
                   onSort={handleSort}
                 />
               </th>
+              <th className="px-4 py-3 font-semibold">Actions</th>
               <th className="px-4 py-3">
                 <SortableHeader
                   label="Last"
@@ -214,7 +216,6 @@ export function ManagerDirectoryDashboard({
                   onSort={handleSort}
                 />
               </th>
-              <th className="px-4 py-3 font-semibold">Links</th>
             </tr>
           </thead>
           <tbody>
@@ -231,6 +232,22 @@ export function ManagerDirectoryDashboard({
                     <span className={getActivityBadgeClass(row)}>
                       {formatActivityLabel(row)}
                     </span>
+                  </div>
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex gap-2">
+                    <a
+                      href={`/managers/${row.managerId}`}
+                      className={getActionLinkClass(row)}
+                    >
+                      Profile
+                    </a>
+                    <a
+                      href={comparisonUrl(row.managerId)}
+                      className={getActionLinkClass(row)}
+                    >
+                      Compare
+                    </a>
                   </div>
                 </td>
                 <td className={getDirectoryCellClass(row)}>
@@ -271,25 +288,6 @@ export function ManagerDirectoryDashboard({
                 </td>
                 <td className={getDirectoryCellClass(row)}>
                   {row.trophyTally.totalPodiums}
-                </td>
-                <td className="px-4 py-3">
-                  <div className="flex flex-wrap gap-2">
-                    <a
-                      href={`/managers/${row.managerId}`}
-                      className={getActionLinkClass(row)}
-                    >
-                      Profile
-                    </a>
-                    <a
-                      href={{
-                        pathname: "/head-to-head",
-                        query: { manager: row.managerId },
-                      }}
-                      className={getActionLinkClass(row)}
-                    >
-                      Compare
-                    </a>
-                  </div>
                 </td>
               </tr>
             ))}
