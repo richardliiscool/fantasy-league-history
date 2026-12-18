@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import { applyGameLogCorrections } from "./gameLogCorrections";
+import { gameLogAudit } from "./gameLogAudit";
 import { gameLogCorrections, historicalLeagueData as league } from "./historicalLeagueData";
 import { getSeasonProfile } from "../stats/seasonProfile";
 import { getManagerProfile } from "../stats/managerProfile";
@@ -12,6 +13,7 @@ it("retains both sides of the original and corrected Game Log entries", () => {
     ...[original, corrected].map(pair => pair.map(s => [s.teamId.slice(10), s.points])),
   ]);
   expect(lines).toEqual([
+    [67, 11, 61, [["mao-zhong", 91.06], ["tony-zheng", 107.40]], [["mao-zhong", 91.06], ["tony-zheng", 107.44]]],
     [584, 1, 4, [["chad-howard", 111.96], ["nick-bello", 88.46]], [["chad-howard", 88.46], ["nick-bello", 111.96]]],
     [585, 1, 5, [["tony-zheng", 112.94], ["thomas-du", 84.44]], [["tony-zheng", 122.94], ["thomas-du", 84.44]]],
     [590, 2, 9, [["chad-howard", 94.62], ["ld-lu", 96.12]], [["nick-bello", 94.62], ["ld-lu", 96.12]]],
@@ -19,7 +21,40 @@ it("retains both sides of the original and corrected Game Log entries", () => {
     [659, 14, 82, [["mario-padilla", 93.06], ["richard-li", 152.64]], [["billy-kim", 93.06], ["richard-li", 152.64]]],
     [663, 14, 83, [["albert-feeny", 115.72], ["nick-bello", 85.04]], [["albert-feeny", 115.74], ["nick-bello", 85.04]]],
   ]);
-  expect(() => applyGameLogCorrections(league)).toThrow("row 584");
+  expect(() => applyGameLogCorrections(league)).toThrow("row 67");
+  const restored = league.matchups.map(game => game.id === "matchup-2015-w11-04"
+    ? { ...game, scores: gameLogCorrections[0].original } : game);
+  expect(() => applyGameLogCorrections({ ...league, matchups: restored })).toThrow("row 584");
+});
+
+it("credits Tony's 2015 win and Mao's points against without moving their finishes", () => {
+  const season = getSeasonProfile(league, 2015)!;
+  const regular = season.standingsByScope.regular;
+  expect(regular[6]).toMatchObject({ managerName: "Tony Zheng", wins: 7, losses: 6, pointsFor: 1513.80 });
+  expect(regular[7]).toMatchObject({ managerName: "Mao Zhong", wins: 6, losses: 7, pointsAgainst: 1524.40 });
+  expect(season.finalStandings[4].managerName).toBe("Tony Zheng");
+  expect(season.finalStandings[9].managerName).toBe("Mao Zhong");
+  expect(getManagerProfile(league, "manager-mao-zhong")!.career.pointsAgainst).toBe(17553.18);
+  expect(buildGameResults(league).find(g => g.matchupId === "matchup-2015-w11-04" && g.managerName === "Tony Zheng"))
+    .toMatchObject({ pointsFor: 107.44, pointsAgainst: 91.06, margin: 16.38, outcome: "win" });
+});
+
+it("keeps ESPN's 2022 title game scores in the audit only", () => {
+  const final = getSeasonProfile(league, 2022)!;
+  expect(gameLogAudit.filter(row => row.officialSource === "workbook")).toEqual([
+    expect.objectContaining({
+      matchupId: "matchup-2022-w17-01", year: 2022, week: 17,
+      source: expect.objectContaining({ rowNumber: 777 }),
+      original: [{ teamId: "team-2022-ld-lu", points: 103.66 }, { teamId: "team-2022-josh-charest", points: 103.66 }],
+      espn: [{ teamId: "team-2022-ld-lu", points: 78.60 }, { teamId: "team-2022-josh-charest", points: 103.66 }],
+    }),
+  ]);
+  expect(final.champions.map(t => t.managerName)).toEqual(["LD Lu", "Josh Charest"]);
+  expect(final.championshipMatchup).toMatchObject({ winner: null, margin: 0 });
+  expect(final.standingsByScope.official.find(t => t.managerName === "LD Lu"))
+    .toMatchObject({ wins: 9, losses: 7, ties: 1, pointsFor: 1822.94 });
+  expect(final.standingsByScope.official.find(t => t.managerName === "Josh Charest"))
+    .toMatchObject({ wins: 11, losses: 5, ties: 1, pointsAgainst: 1682.52 });
 });
 
 it("counts the verified ESPN points on both sides without changing either winner", () => {
@@ -31,7 +66,7 @@ it("counts the verified ESPN points on both sides without changing either winner
   const scores = [...regular].sort((a, b) => b.pointsFor - a.pointsFor);
   expect(scores.slice(7, 9).map(r => r.managerName)).toEqual(["Tony Zheng", "Mao Zhong"]);
   expect(getManagerProfile(league, "manager-tony-zheng")!.career)
-    .toMatchObject({ pointsFor: 18597.12, wins: 89, losses: 70 });
+    .toMatchObject({ pointsFor: 18597.16, wins: 89, losses: 70 });
   expect(getManagerProfile(league, "manager-albert-feeny")!.career)
     .toMatchObject({ pointsFor: 18123.88, wins: 80, losses: 78 });
 });
