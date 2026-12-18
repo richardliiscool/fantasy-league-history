@@ -1,7 +1,6 @@
-import { getRecoveredLineup } from "@/lib/data/recoveredLineups";
 import { boxScoreReturn, type Query } from "@/lib/navigation";
 import { notFound } from "next/navigation";
-import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
+import { gameLogCorrections, historicalLeagueData } from "@/lib/data/historicalLeagueData";
 import {
   readSeasonLineups,
   readWeeklyNflTeams,
@@ -28,6 +27,7 @@ export default async function BoxScorePage({
   const matchup = getSeasonProfile(historicalLeagueData, Number(seasonYear))
     ?.matchups.find((game) => game.matchupId === matchupId);
   if (!matchup) notFound();
+  const correction = gameLogCorrections.find(item => item.matchupId === matchupId);
 
   const [archive, nflTeams] = await Promise.all([
     readSeasonLineups(Number(seasonYear)),
@@ -53,12 +53,19 @@ export default async function BoxScorePage({
           </p>
           <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Matchup box score</h1>
         </header>
+        {correction && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[#c7dfd2] bg-[#eef5f1] px-4 py-3 text-sm">
+            <span>{correction.reason} using ESPN game {correction.espnGameId}.</span>
+            <a className="font-semibold text-[#235f44] underline" href={"/audit#row-" + correction.source.rowNumber}>
+              View original Game Log row {correction.source.rowNumber}
+            </a>
+          </div>
+        )}
         <div className="mt-5 grid items-start gap-4 lg:grid-cols-2">
           {[matchup.first, matchup.second].map((team) => (
             <TeamBoxScore
               key={team.teamId}
               team={team}
-              matchupId={matchupId}
               lineup={boxScore?.teams[team.teamId]}
               players={archive?.players ?? {}}
               nflTeams={round ? null : nflTeams}
@@ -79,7 +86,6 @@ export default async function BoxScorePage({
 
 function TeamBoxScore({
   team,
-  matchupId,
   lineup,
   players,
   nflTeams,
@@ -87,14 +93,12 @@ function TeamBoxScore({
   isRound,
 }: {
   team: SeasonMatchupParticipant;
-  matchupId: string;
   lineup: TeamLineup | undefined;
   players: SeasonLineups["players"];
   nflTeams: WeeklyNflTeams | null;
   week: number;
   isRound: boolean;
 }) {
-  const recovered = !lineup && getRecoveredLineup(matchupId, team.teamId, team.points);
   return (
     <section className="min-w-0 overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
       <header className="flex items-start justify-between gap-4 border-b border-[#d9dee4] bg-[#eef5f1] p-4">
@@ -127,35 +131,6 @@ function TeamBoxScore({
               Archived starter sum {lineup.starterTotal.toFixed(2)}. Platform total {lineup.sourcePoints.toFixed(2)}.
             </p>
           )}
-        </>
-      ) : recovered ? (
-        <>
-          <div className="border-b border-[#ead7ad] bg-[#fff6df] p-4 text-sm leading-6 text-[#674600]">
-            <h3 className="font-semibold">ESPN lineup · {recovered.espnManager} · {recovered.espnTeam}</h3>
-            The official game log credits {team.managerName}. ESPN lists {recovered.espnManager} for this roster.
-            The starters total {recovered.points.toFixed(2)}. These players are excluded from Fun Stats.
-          </div>
-          {[true, false].map(starting => (
-            <div className="overflow-x-auto" key={String(starting)}>
-              <table className="w-full text-left text-sm">
-                <caption className="p-3 text-left font-semibold">{starting ? "Starters" : "Bench and reserves"}</caption>
-                <thead className="bg-[#f8f9fb]">
-                  <tr>{["Slot", "Player", "Pos", "NFL", "Pts"].map(name =>
-                    <th key={name} className="px-2 py-3 last:text-right">{name}</th>)}</tr>
-                </thead>
-                <tbody>
-                  {recovered.players.filter(([slot]) => starting === (slot !== "Bench" && slot !== "IR"))
-                    .map(([slot, name, pos, nfl, pts]) => (
-                      <tr key={name} className="border-t border-[#e8ebef]">
-                        <td className="p-2">{slot}</td><td className="p-2">{name}</td>
-                        <td className="p-2">{pos}</td><td className="p-2">{nfl}</td>
-                        <td className="p-2 text-right tabular-nums">{Number(pts).toFixed(2)}</td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
-          ))}
         </>
       ) : (
         <p className="p-4 text-sm text-[#58606a]">Lineup unavailable.</p>

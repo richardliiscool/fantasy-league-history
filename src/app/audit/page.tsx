@@ -1,9 +1,9 @@
 import { BoxScoreLink } from "@/components/BoxScoreLink";
-import { recoveredLineups } from "@/lib/data/recoveredLineups";
+import type { Score } from "@/lib/domain/types";
 import { SectionTabs } from "@/components/SectionTabs";
 import type { Metadata } from "next";
 import { ManagerLink } from "@/components/ManagerLink";
-import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
+import { gameLogCorrections, historicalLeagueData } from "@/lib/data/historicalLeagueData";
 import {
   getDataAuditProfile,
   type DataAuditIssue,
@@ -44,7 +44,7 @@ const leagueContextNotes = [
     season: "2023",
     title: "Roster format changed",
     detail:
-      "An additional FLEX roster spot was added. This season is not imported yet.",
+      "An additional FLEX roster spot was added.",
   },
   {
     season: "2025 onward",
@@ -53,6 +53,23 @@ const leagueContextNotes = [
       "The league moved from ESPN to Sleeper. Seasons from 2025 onward should come from Sleeper rather than the ESPN workbook path.",
   },
 ];
+
+function ScorePair({ scores }: { scores: Score[] }) {
+  return (
+    <div className="grid gap-1">
+      {scores.map(({ teamId, points }) => {
+        const team = historicalLeagueData.teams.find(t => t.id === teamId);
+        const manager = historicalLeagueData.managers.find(m => m.id === team?.managerId);
+        return (
+          <div key={teamId} className="flex items-baseline justify-between gap-2">
+            <span>{manager?.displayName ?? teamId}</span>
+            <span className="font-semibold tabular-nums">{points.toFixed(2)}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function AuditPage() {
   const profile = getDataAuditProfile(historicalLeagueData);
@@ -100,21 +117,35 @@ export default function AuditPage() {
           ]} />
         </header>
 
-        <section id="ownership" className="vault-panel">
+        <section id="ownership" className="vault-panel scroll-mt-20">
           <div className="p-4">
-            <h2 className="text-xl font-semibold">2021 · Recovered ESPN lineups</h2>
-            <p className="mt-1 text-sm text-[#52635d]">
-              Each roster matches the opponent and both scores. Ownership differs between sources.
-              Official results are unchanged and these rosters are excluded from Fun Stats.
+            <h2 className="text-xl font-semibold">2021 Game Log corrections</h2>
+            <p className="mt-1 text-sm leading-6 text-[#52635d]">
+              ESPN starter totals confirm Nick Bello won Week 1. The workbook listed Chad Howard twice in
+              Weeks 2 and 3 and Mario Padilla twice in Week 14. The corrected results give each manager
+              14 regular-season games. Standings, records and Fun Stats use these results.
             </p>
           </div>
-          {recoveredLineups.map(r => (
-            <div key={r.matchupId} className="flex flex-wrap items-center gap-3 border-t border-[#d9dee4] p-4 text-sm">
-              <strong>Week {r.week} · {r.points.toFixed(2)}</strong>
-              <span>Game log · {r.officialManager}</span>
-              <span>ESPN · {r.espnManager} ({r.espnTeam})</span>
-              <div className="ml-auto"><BoxScoreLink year={2021} id={r.matchupId} from="/audit#ownership" /></div>
-            </div>
+          {gameLogCorrections.map(entry => (
+            <article key={entry.matchupId} id={"row-" + entry.source.rowNumber}
+              className="grid scroll-mt-20 items-center gap-4 border-t border-[#d9dee4] p-4 text-sm sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto]">
+              <div className="sm:col-span-2 lg:col-span-1">
+                <h3 className="font-semibold">Week {entry.week} · {entry.reason}</h3>
+                <p className="mt-1 text-xs text-[#58606a]">{entry.source.workbook} · {entry.source.sheet} row {entry.source.rowNumber}</p>
+              </div>
+              <div className="px-3">
+                <p className="mb-1 text-xs font-semibold text-[#58606a]">Original workbook</p>
+                <ScorePair scores={entry.original} />
+              </div>
+              <div className="rounded-md bg-[#eef5f1] px-3 py-2">
+                <p className="mb-1 text-xs font-semibold text-[#235f44]">Corrected · ESPN game {entry.espnGameId}</p>
+                <ScorePair scores={entry.corrected} />
+              </div>
+              <div>
+                <BoxScoreLink year={2021} id={entry.matchupId} from="/audit#ownership"
+                  label={"Box score for 2021 week " + entry.week} />
+              </div>
+            </article>
           ))}
         </section>
 

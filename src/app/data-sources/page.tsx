@@ -165,8 +165,8 @@ export default function DataSourcesPage() {
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[#66707a]">
             ESPN supplies lineups for 2015–2024 and Sleeper for 2025. Weekly bench records begin in 2018.
-            Three 2021 ESPN rosters have different owners in the game log. The audit lists these exceptions.
-            Their players are shown only in box scores and are excluded from Fun Stats.
+            Four 2021 results were corrected using ESPN lineups. Standings, records and Fun Stats include the corrections.{" "}
+            <a href="/audit#ownership" className="font-semibold text-[#235f44] underline">Compare the original and corrected results</a>
           </p>
         </section>
       </div>
