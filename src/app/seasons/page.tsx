@@ -1,3 +1,4 @@
+import { Trophy } from "@/components/ClubhouseArt";
 import { SectionTabs } from "@/components/SectionTabs";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -26,7 +27,7 @@ export default function SeasonsPage() {
         <header className="vault-heading">
           <h1>Seasons</h1>
           <SectionTabs label="Season views" active="All seasons" items={[
-            ["All seasons", "/seasons"], ["Standings", "/seasons/" + profile.seasons[0].seasonYear],
+            ["All seasons", "/seasons"], ["Standings", "/seasons/" + profile.seasons[0].seasonYear, "standings"],
             ["Game log", "/matchups"], ["Championships", "/matchups?view=championships"],
           ]} />
         </header>
@@ -83,13 +84,10 @@ export default function SeasonsPage() {
                           }`}
                         >
                           <td className="px-4 py-3">
-                            <span
-                              className={getFinishBadgeClass(row.badge)}
-                              aria-label={getFinishBadgeAccessibleLabel(row.badge)}
-                              title={getFinishBadgeAccessibleLabel(row.badge)}
-                            >
-                              {row.badge}
-                            </span>
+                            <Link className="club-finish" href={"/seasons/" + season.seasonYear + "#trophies"}>
+                              <Trophy award={row.badge === "💩" ? "Last" : row.badge} />
+                              {getFinishBadgeAccessibleLabel(row.badge)}
+                            </Link>
                           </td>
                           <td className="px-4 py-3">
                             <ManagerLink
@@ -122,25 +120,6 @@ export default function SeasonsPage() {
       </div>
     </main>
   );
-}
-
-function getFinishBadgeClass(badge: SeasonFinishBadge) {
-  const baseClass =
-    "inline-flex min-w-20 justify-center rounded-md border px-2 py-1 text-xs font-semibold";
-
-  if (badge === "Gold") {
-    return `${baseClass} border-[#c79a28] bg-[#fff1bf] text-[#4f3700]`;
-  }
-
-  if (badge === "Silver") {
-    return `${baseClass} border-[#a9b2bd] bg-[#eef1f4] text-[#424a53]`;
-  }
-
-  if (badge === "Bronze") {
-    return `${baseClass} border-[#b98258] bg-[#f8e4d7] text-[#5d2d18]`;
-  }
-
-  return `${baseClass} border-[#d9dee4] bg-white text-[#17191f]`;
 }
 
 function getFinishBadgeAccessibleLabel(badge: SeasonFinishBadge) {

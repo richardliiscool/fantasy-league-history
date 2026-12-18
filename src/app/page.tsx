@@ -1,3 +1,4 @@
+import { ChampionshipBar, TrophyRoom } from "@/components/Clubhouse";
 import { SectionTabs } from "@/components/SectionTabs";
 import { BoxScoreLink } from "@/components/BoxScoreLink";
 import Link from "next/link";
@@ -317,27 +318,9 @@ function LatestSeasonSection({
           {profile.seasonYear} final results
         </h2>
       </div>
-      <div className="grid gap-4 p-4 lg:grid-cols-[0.42fr_1fr]">
-        <div className="rounded-md border border-[#e8ebef] bg-[#eef5f1] p-4">
-          <p className="text-sm font-semibold text-[#58606a]">
-            {profile.champions.length > 1 ? "Co-Champions" : "Champion"}
-          </p>
-          <p className="mt-2 text-3xl font-semibold text-[#17191f]">
-            {formatChampionNames(profile)}
-          </p>
-          <p className="mt-2 text-sm leading-5 text-[#66707a]">
-            {formatChampionshipDetail(profile)}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {profile.championshipMatchup && (
-              <BoxScoreLink year={profile.seasonYear} id={profile.championshipMatchup.matchupId} from="/">
-                Championship box score
-              </BoxScoreLink>
-            )}
-            <Link href={"/seasons/" + profile.seasonYear} className="vault-action">Season standings</Link>
-            <Link href={"/matchups?season=" + profile.seasonYear} className="vault-action">Weekly games</Link>
-          </div>
-        </div>
+      <div className="px-4 pt-4"><TrophyRoom profile={profile} /></div>
+      <div className="grid gap-4 p-4">
+        <ChampionshipBar profile={profile} home />
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] border-collapse text-left text-sm">
             <thead className="bg-[#f8f9fb] text-[#58606a]">
@@ -402,24 +385,6 @@ function getManagerIsActive(
 
 function getLatestStandingCellClass(isActive: boolean) {
   return `px-3 py-3 ${isActive ? "text-[#424a53]" : "text-[#8a939e]"}`;
-}
-
-function formatChampionNames(profile: SeasonProfile) {
-  return profile.champions.length > 0
-    ? profile.champions.map((champion) => champion.managerName).join(" + ")
-    : "No champion logged";
-}
-
-function formatChampionshipDetail(profile: SeasonProfile) {
-  if (!profile.championshipMatchup) {
-    return "No championship matchup found";
-  }
-
-  const { first, second } = profile.championshipMatchup;
-
-  return `${first.managerName} ${formatScoreValue(first.points)} - ${formatScoreValue(
-    second.points,
-  )} ${second.managerName}`;
 }
 
 function compareMatchupsByMarginDescending(

@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AppNavigation } from "@/components/AppNavigation";
+import { ClubhouseSymbols } from "@/components/ClubhouseArt";
+import { NavigationContext } from "@/components/NavigationContext";
+import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
+import { navigationIndex } from "@/lib/clubhouseNavigation";
 import "./globals.css";
+import "./clubhouse.css";
+
+const index = navigationIndex(historicalLeagueData);
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,8 +32,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <AppNavigation />
-        {children}
+        <ClubhouseSymbols />
+        <NavigationContext index={index}>
+          <AppNavigation index={index} />
+          {children}
+        </NavigationContext>
       </body>
     </html>
   );
