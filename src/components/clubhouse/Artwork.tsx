@@ -2,14 +2,7 @@ export function FeatureSymbols() {
   return (
     <svg width="0" height="0" className="absolute" aria-hidden="true">
       <defs>
-      <linearGradient id="lv-rival" x2="0.8" y2="1">
-    <stop stopColor="#e69385"/>
-      <stop offset=".3" stopColor="#b44136"/>
-      <stop offset=".7" stopColor="#792628"/>
-      <stop offset="1" stopColor="#421927"/>
-  </linearGradient>
-
-<linearGradient id="lv-road" x2="1" y2="1">
+      <linearGradient id="lv-road" x2="1" y2="1">
       <stop stopColor="#5d7790"/>
       <stop offset=".6" stopColor="#293e54"/>
       <stop offset="1" stopColor="#102532"/>

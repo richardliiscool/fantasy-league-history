@@ -23,15 +23,50 @@ export function trophyRoom(standings: SeasonFinalStandingRow[]) {
   });
 }
 
+export type PlayerStart = { id: string; name: string; position: string | null; starts: number };
+
 type Starts = {
-  players: { name: string; position: string | null; starts: number }[];
+  players: PlayerStart[];
   nflTeams: { name: string; team: string; starts: number }[];
+};
+
+// A player's signature franchise is a design choice, independent of the
+// team in any particular box score. Keys are the career archive's player IDs.
+const signatureTeams: Readonly<Record<string, string>> = {
+  "WR:keenanallen": "LAC",
+  "K:justintucker": "BAL",
+  "QB:jalenhurts": "PHI",
+  "WR:davanteadams": "GB",
+  "RB:joemixon": "CIN",
+  "RB:christianmccaffrey": "SF",
+  "K:harrisonbutker": "KC",
+  "WR:amaricooper": "DAL",
+  "WR:courtlandsutton": "DEN",
+  "TE:traviskelce": "KC",
+  "WR:juliojones": "ATL",
+  "QB:patrickmahomes": "KC",
+  "WR:goldentate": "DET",
+  "K:brandonmcmanus": "DEN",
+  "QB:dakprescott": "DAL",
+  "WR:demaryiusthomas": "DEN",
+  "RB:markingram": "NO",
+  "QB:jordanlove": "GB",
 };
 
 // The career leaderboards already resolve player identities and team relocations.
 function leaders<T extends { starts: number }>(rows: T[]) {
   const max = Math.max(0, ...rows.map(r => r.starts));
   return rows.filter(row => max > 0 && row.starts === max);
+}
+
+export function playerBanner(rows: Starts["players"] = []) {
+  const players = leaders(rows);
+  // Keep every tied leader on the card. The existing jersey prefers a
+  // player over a D/ST, then follows the career leaderboard's order.
+  const player = players.find(p => p.position !== "DEF") ?? players[0];
+  const signatureTeam = player?.position === "DEF" ? player.id.split(":")[1] :
+    player && signatureTeams[player.id];
+  return { players, player, signatureTeam };
 }
 
 export function clubhouse(profile: ManagerProfile, starts?: Starts) {
@@ -43,7 +78,7 @@ export function clubhouse(profile: ManagerProfile, starts?: Starts) {
   }));
   return {
     timeline, trophies,
-    players: leaders(starts?.players ?? []),
+    ...playerBanner(starts?.players),
     teams: leaders(starts?.nflTeams ?? []),
   };
 }

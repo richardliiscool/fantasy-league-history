@@ -54,12 +54,21 @@
  & .pitch .caps {color:#dfecdf}
  & .pitch .gilt {color:#ffdb85}
  & .athletic {font-family:Impact,"Arial Black","Segoe UI",sans-serif;font-weight:950;letter-spacing:-.055em;line-height:1.04}
- & .poster {background:linear-gradient(109deg,#092d26 1%,#166047 40%,#0c4238 49.7%,#debd75 49.79%,#debd75 50.2%,#5f2225 50.3%,#973733 62%,#46151c 99%);padding:23px 20px 20px;display:grid;justify-items:center;gap:9px}
+ & .poster {
+   --home-field:color-mix(in srgb,var(--team) 68%,var(--team-ink));
+   --away-field:color-mix(in srgb,var(--away) 68%,var(--away-ink));
+   background:linear-gradient(109deg,var(--team-ink) 1%,var(--home-field) 38%,var(--team-ink) 49.7%,
+     #debd75 49.79% 50.2%,var(--away-ink) 50.3%,var(--away-field) 62%,var(--away-ink) 99%);
+   padding:23px 20px 20px;display:grid;justify-items:center;gap:9px
+ }
  & .poster:before {background:repeating-linear-gradient(109deg,transparent 0 59px,#fff2 60px 62px,transparent 63px 73px),radial-gradient(#fff6 1px,transparent 1px) 0 0/5px 5px;mask-image:linear-gradient(90deg,black,transparent 48%,black);opacity:.38}
  & .marquee {font-size:11px;line-height:1.35;font-weight:820;letter-spacing:.16em;text-transform:uppercase;padding:5px 15px;color:#ffdf8f;background:#102b26;box-shadow:0 0 0 1px #f8d77e9c;transform:skewX(-8deg);text-align:center}
  & .fighters {width:100%;display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);align-items:center;gap:6px}
  & .fighter {display:flex;align-items:center;text-align:right;justify-content:flex-end;gap:1.5cqw}
- & .fighter:last-child {flex-direction:row-reverse;text-align:left}
+ & .fighter:last-child {
+   --team:var(--away);--team-trim:var(--away-trim);--team-ink:var(--away-ink);
+   flex-direction:row-reverse;text-align:left
+ }
  & .fighter h2 {font-size:clamp(18px,3.25cqw,40px);font-weight:920;line-height:1.02;letter-spacing:-.045em;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 2px 1px #091e2450}
  & .fighter h2 span {font-size:.58em;letter-spacing:.04em;display:block;font-weight:670;margin-bottom:4px}
  & .club-helmet {width:clamp(86px,18cqw,207px);filter:drop-shadow(0 9px 6px #0c171c7a)}
@@ -113,11 +122,15 @@
  & .owners {display:flex;gap:6px;flex-wrap:wrap}
  & .owners button {padding:8px 10px;font-size:13px;border:1px solid var(--line);background:var(--paper)}
  & .owners button[aria-pressed=true] {background:var(--wash);color:var(--green)}
- & .wrapped {display:grid;grid-template-columns:1.1fr 1fr;background:linear-gradient(130deg,#0a2f29 0%,#166648 64%,#144b3e);min-height:248px;align-items:center;padding:25px 4%;gap:14px}
+ & .wrapped {
+   display:grid;grid-template-columns:1.1fr 1fr;min-height:248px;align-items:center;padding:25px 4%;gap:14px;
+   background:linear-gradient(130deg,var(--team-ink),color-mix(in srgb,var(--team) 60%,var(--team-ink)) 64%,var(--team-ink));
+   box-shadow:inset 0 -4px var(--team-trim)
+ }
  & .wrapped:after {border:1px dashed #fff6ba94}
  & .wrapped .year {font-size:clamp(30px,6.6cqw,75px);letter-spacing:-.075em;margin:5px 0;line-height:1}
  & .wrapped h2 {font-size:clamp(20px,3.2cqw,32px);font-style:italic;letter-spacing:-.04em}
- & .wrapped .team {font-size:14px;font-weight:600;margin-top:6px;color:#cce8d8}
+ & .wrapped .team {font-size:14px;font-weight:600;margin-top:6px;color:#f0f6ff}
  & .wrapped h3 {font-size:clamp(18px,3cqw,26px)}
  & .wrapped .confetti {z-index:-1;position:absolute;inset:0;width:100%;height:100%}
  & .wrapped .prize {height:clamp(142px,22cqw,204px);position:relative;display:grid;place-items:center}
