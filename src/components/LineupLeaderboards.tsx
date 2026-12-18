@@ -52,7 +52,7 @@ export function BiggestBenchRegrets({
     <Leaderboard
       sectionId="regrets"
       title="Biggest Bench Regrets"
-      description={seasonYear === 2025
+      description={seasonYear !== undefined && seasonYear >= 2025
         ? "Best position-eligible swap per lineup. Sleeper groups bench and reserves together. Lineup-lock status is unavailable."
         : "Best position-eligible swap per lineup from recorded bench scores. Lineup-lock status is unavailable."}
       columns={["Matchup", ...(showManager ? ["Manager"] : []), "Slot", "Potential replacement", "Actual starter", "Point gain"]}

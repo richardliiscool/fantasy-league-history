@@ -17,7 +17,7 @@ describe("Clubhouse", () => {
       const standings = years.flatMap(season => season.finalStandings
         .filter(row => row.managerId === id)
         .map(row => ({ year: season.seasonYear, finish: row.finish })));
-      expect(timeline.map(({year, finish}) => ({ year, finish }))).toEqual(standings.sort((a, b) => a.year - b.year));
+      expect(timeline.filter(t => t.finish !== null).map(({year, finish}) => ({ year, finish }))).toEqual(standings.sort((a, b) => a.year - b.year));
       const tally = profile.trophyTally;
       expect(trophies.map(t => t.years.length)).toEqual([
         tally.gold, tally.silver, tally.bronze, standings.filter(row => row.finish === 12).length,
@@ -42,18 +42,19 @@ describe("Clubhouse", () => {
     expect(result.teams).toMatchObject([{ team: "LAC", starts: 135 }]);
     expect(clubhouse(richard)).toMatchObject({ players: [], teams: [] });
     const billy = getManagerProfile(league, "manager-billy-kim")!;
-    const tied = clubhouse(billy, stats.managers["manager-billy-kim"]);
-    expect(tied.players.map(p => p.name)).toEqual(["Broncos", "Christian McCaffrey"]);
-    expect(tied.player.name).toBe("Christian McCaffrey");
-    expect(tied).toMatchObject({ signatureTeam: "SF", jerseyNumber: 23, bannerTeam: "PHI" });
-    expect(tied.teams[0].team).toBe("PHI");
+    const brown = clubhouse(billy, stats.managers["manager-billy-kim"]);
+    expect(brown.players.map(p => p.name)).toEqual(["A.J. Brown"]);
+    expect(brown.player.name).toBe("A.J. Brown");
+    expect(brown).toMatchObject({ signatureTeam: "PHI", jerseyNumber: 11, bannerTeam: "PHI" });
+    expect(brown.teams[0].team).toBe("PHI");
   });
 
   it("uses the featured player for all managers, keeping player and NFL team leaders separate", () => {
     for (const { players, nflTeams } of Object.values(stats.managers)) {
       const banner = playerBanner(players);
       expect(banner.signatureTeam, banner.player.name).toBeTruthy();
-      expect(Number.isInteger(banner.jerseyNumber), banner.player.name).toBe(true);
+      if (banner.player.position === "DEF") expect(banner.jerseyNumber).toBeUndefined();
+      else expect(Number.isInteger(banner.jerseyNumber), banner.player.name).toBe(true);
       expect(teamColors(banner.signatureTeam)).not.toEqual(teamColors());
       const team = teamBanner(nflTeams);
       expect(team.teams[0].starts).toBe(Math.max(...nflTeams.map(t => t.starts)));

@@ -13,7 +13,7 @@ const ld = "manager-ld-lu";
 
 describe("Clubhouse features", () => {
   it("reconciles every personal season with the official schedule and points", () => {
-    expect(book.games).toHaveLength(946);
+    expect(book.games).toHaveLength(1030);
     expect(book.games.every(g => g.kind !== "consolation")).toBe(true);
     expect(book.managers).toHaveLength(17);
     const summaries = book.managers.flatMap(m => recaps(book, m.id));
@@ -31,8 +31,8 @@ describe("Clubhouse features", () => {
   });
 
   it("orients scores to the chosen manager and respects rivalry filters and the shared final", () => {
-    expect(series(book, richard, josh, "Official")).toMatchObject({ wins: 13, losses: 2, points: 319.02 });
-    expect(series(book, josh, richard, "Official")).toMatchObject({ wins: 2, losses: 13, points: -319.02 });
+    expect(series(book, richard, josh, "Official")).toMatchObject({ wins: 13, losses: 3, points: 295.66 });
+    expect(series(book, josh, richard, "Official")).toMatchObject({ wins: 3, losses: 13, points: -295.66 });
     expect(series(book, josh, richard, "Finals")).toMatchObject({ wins: 1, losses: 1 });
     expect(series(book, ld, josh, "Finals")).toMatchObject({ wins: 0, losses: 0, ties: 1 });
     for (const id of [ld, josh]) {
@@ -43,7 +43,7 @@ describe("Clubhouse features", () => {
 
   it("retains every winning one-player swap without modifying any game", () => {
     const swaps = book.managers.flatMap(m => m.swaps);
-    expect(swaps).toHaveLength(199);
+    expect(swaps).toHaveLength(206);
     for (const s of swaps) {
       expect(s.game.points).toBeLessThan(s.game.against);
       expect(s.revised).toBeGreaterThan(s.game.against);
@@ -77,7 +77,7 @@ describe("Clubhouse features", () => {
 
   it("awards the eight career badges from wins, finishes, margins and streaks", () => {
     const badges = achievements(book, richard);
-    expect(badges[0]).toMatchObject({ progress: "103 wins", earned: true });
+    expect(badges[0]).toMatchObject({ progress: "110 wins", earned: true });
     expect(badges.map(b => b.earned)).toEqual([true, false, true, true, true, true, true, true]);
     expect(achievements(book, ld)[1]).toMatchObject({ earned: true, progress: "2021 & 2022" });
     expect(achievements(book, "manager-brian-allen")[0].earned).toBe(false);

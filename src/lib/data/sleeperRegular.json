@@ -1,0 +1,2110 @@
+{
+  "leagueId": "1376230629863063552",
+  "season": {
+    "id": "season-2026",
+    "year": 2026,
+    "label": "2026 Season",
+    "playoffs": {
+      "qualifiers": [
+        "manager-nolan-feeny",
+        "manager-ld-lu",
+        "manager-albert-feeny",
+        "manager-richard-li",
+        "manager-nick-bello",
+        "manager-sai-vangala"
+      ],
+      "placements": [
+        {
+          "id": 5,
+          "place": 5,
+          "week": 16,
+          "first": {
+            "from": 1
+          },
+          "second": {
+            "from": 2
+          }
+        },
+        {
+          "id": 7,
+          "place": 3,
+          "week": 17,
+          "first": {
+            "from": 3
+          },
+          "second": {
+            "from": 4
+          }
+        }
+      ],
+      "games": [
+        {
+          "id": 1,
+          "round": 1,
+          "week": 15,
+          "first": {
+            "managerId": "manager-nolan-feeny"
+          },
+          "second": {
+            "managerId": "manager-ld-lu"
+          }
+        },
+        {
+          "id": 2,
+          "round": 1,
+          "week": 15,
+          "first": {
+            "managerId": "manager-richard-li"
+          },
+          "second": {
+            "managerId": "manager-nick-bello"
+          }
+        },
+        {
+          "id": 3,
+          "round": 2,
+          "week": 16,
+          "first": {
+            "managerId": "manager-albert-feeny"
+          },
+          "second": {
+            "from": 1
+          }
+        },
+        {
+          "id": 4,
+          "round": 2,
+          "week": 16,
+          "first": {
+            "managerId": "manager-sai-vangala"
+          },
+          "second": {
+            "from": 2
+          }
+        },
+        {
+          "id": 6,
+          "round": 3,
+          "week": 17,
+          "first": {
+            "from": 3
+          },
+          "second": {
+            "from": 4
+          }
+        }
+      ]
+    }
+  },
+  "teams": [
+    {
+      "id": "team-2026-sai-vangala",
+      "managerId": "manager-sai-vangala",
+      "seasonId": "season-2026",
+      "name": "YESSIR BELEE DAT"
+    },
+    {
+      "id": "team-2026-albert-feeny",
+      "managerId": "manager-albert-feeny",
+      "seasonId": "season-2026",
+      "name": "worthy of a little moore"
+    },
+    {
+      "id": "team-2026-richard-li",
+      "managerId": "manager-richard-li",
+      "seasonId": "season-2026",
+      "name": "Joe Exotic's Zoo"
+    },
+    {
+      "id": "team-2026-nick-bello",
+      "managerId": "manager-nick-bello",
+      "seasonId": "season-2026",
+      "name": "Olave Garden"
+    },
+    {
+      "id": "team-2026-tony-zheng",
+      "managerId": "manager-tony-zheng",
+      "seasonId": "season-2026",
+      "name": "tonyjzheng"
+    },
+    {
+      "id": "team-2026-thomas-du",
+      "managerId": "manager-thomas-du",
+      "seasonId": "season-2026",
+      "name": "tdu0"
+    },
+    {
+      "id": "team-2026-billy-kim",
+      "managerId": "manager-billy-kim",
+      "seasonId": "season-2026",
+      "name": "SAQUONDA 4EVER"
+    },
+    {
+      "id": "team-2026-chad-howard",
+      "managerId": "manager-chad-howard",
+      "seasonId": "season-2026",
+      "name": "teenage mtnt njigba trtl"
+    },
+    {
+      "id": "team-2026-josh-charest",
+      "managerId": "manager-josh-charest",
+      "seasonId": "season-2026",
+      "name": "Nacua Matata"
+    },
+    {
+      "id": "team-2026-mao-zhong",
+      "managerId": "manager-mao-zhong",
+      "seasonId": "season-2026",
+      "name": "🤬"
+    },
+    {
+      "id": "team-2026-ld-lu",
+      "managerId": "manager-ld-lu",
+      "seasonId": "season-2026",
+      "name": "sewermouse"
+    },
+    {
+      "id": "team-2026-nolan-feeny",
+      "managerId": "manager-nolan-feeny",
+      "seasonId": "season-2026",
+      "name": "Richard Li"
+    }
+  ],
+  "matchups": [
+    {
+      "id": "matchup-2026-w01-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-1",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 101
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 166.82
+        },
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 97.8
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w01-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-1",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 102
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 141.72
+        },
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 72.3
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w01-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-1",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 103
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 152.6
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 102.26
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w01-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-1",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 104
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 128.74
+        },
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 120.96
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w01-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-1",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 105
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 70.26
+        },
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 131.56
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w01-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-1",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 106
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 85.66
+        },
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 141.36
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w02-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-2",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 201
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 141.12
+        },
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 136.06
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w02-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-2",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 202
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 58.32
+        },
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 108.64
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w02-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-2",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 203
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 96.18
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 111.42
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w02-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-2",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 204
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 101.68
+        },
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 162.08
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w02-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-2",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 205
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 94.5
+        },
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 120.38
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w02-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-2",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 206
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 105.66
+        },
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 126.68
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w03-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-3",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 301
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 128.94
+        },
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 100.56
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w03-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-3",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 302
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 120.82
+        },
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 104.16
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w03-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-3",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 303
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 114.68
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 92.16
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w03-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-3",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 304
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 149.04
+        },
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 152.28
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w03-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-3",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 305
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 79.64
+        },
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 135.06
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w03-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-3",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 306
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 108.4
+        },
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 116.24
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w04-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-4",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 401
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 124.8
+        },
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 109.08
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w04-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-4",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 402
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 165.88
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 152.62
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w04-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-4",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 403
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 61.44
+        },
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 127.38
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w04-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-4",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 404
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 139.8
+        },
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 111.62
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w04-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-4",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 405
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 98.96
+        },
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 131.08
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w04-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-4",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 406
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 89.22
+        },
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 129.88
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w05-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-5",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 501
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 120.82
+        },
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 171.34
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w05-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-5",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 502
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 170.66
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 118.8
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w05-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-5",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 503
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 121.22
+        },
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 101.74
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w05-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-5",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 504
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 146.78
+        },
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 140.34
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w05-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-5",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 505
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 150.66
+        },
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 135.56
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w05-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-5",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 506
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 98.2
+        },
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 75.64
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w06-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-6",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 601
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 82.4
+        },
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 104.76
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w06-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-6",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 602
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 87.42
+        },
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 110.38
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w06-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-6",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 603
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 103.84
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 113.7
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w06-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-6",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 604
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 99.12
+        },
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 123.8
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w06-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-6",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 605
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 117.48
+        },
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 114.94
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w06-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-6",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 606
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 129.5
+        },
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 99.22
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w07-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-7",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 701
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 161.28
+        },
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 139.44
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w07-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-7",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 702
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 127.22
+        },
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 103.22
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w07-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-7",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 703
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 91.78
+        },
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 95.28
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w07-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-7",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 704
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 118.78
+        },
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 105.22
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w07-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-7",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 705
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 121.36
+        },
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 115
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w07-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-7",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 706
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 83.02
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 128.4
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w08-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-8",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 801
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 138.28
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 139.76
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w08-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-8",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 802
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 68.88
+        },
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 91.5
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w08-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-8",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 803
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 127.1
+        },
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 99.96
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w08-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-8",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 804
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 110.6
+        },
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 147.88
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w08-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-8",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 805
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 119.72
+        },
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 150.06
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w08-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-8",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 806
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 80.7
+        },
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 72.6
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w09-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-9",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 901
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 128.76
+        },
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 120.66
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w09-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-9",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 902
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 77.5
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 99.36
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w09-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-9",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 903
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 141.34
+        },
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 127.96
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w09-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-9",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 904
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 125.66
+        },
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 138.38
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w09-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-9",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 905
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 134.88
+        },
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 87.7
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w09-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-9",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 906
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 112.28
+        },
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 94.3
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w10-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-10",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1001
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 104.52
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 120.54
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w10-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-10",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1002
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 84.02
+        },
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 141.76
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w10-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-10",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1003
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 188.02
+        },
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 128.26
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w10-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-10",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1004
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 145.54
+        },
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 99.02
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w10-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-10",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1005
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 128.74
+        },
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 119.38
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w10-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-10",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1006
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 155.96
+        },
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 102.42
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w11-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-11",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1101
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 117.76
+        },
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 62.66
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w11-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-11",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1102
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 100.4
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 121.16
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w11-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-11",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1103
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 71.8
+        },
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 96.84
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w11-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-11",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1104
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 145.26
+        },
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 101.04
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w11-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-11",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1105
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 94.7
+        },
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 125.08
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w11-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-11",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1106
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 118.5
+        },
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 141.86
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w12-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-12",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1201
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 113.54
+        },
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 106.2
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w12-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-12",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1202
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 163.12
+        },
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 162.14
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w12-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-12",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1203
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 120.22
+        },
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 91.82
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w12-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-12",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1204
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 97.94
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 132.84
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w12-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-12",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1205
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 114
+        },
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 127.72
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w12-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-12",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1206
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 143.94
+        },
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 137.12
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w13-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-13",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1301
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 118.38
+        },
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 62.02
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w13-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-13",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1302
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 135.66
+        },
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 91.2
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w13-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-13",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1303
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 111.42
+        },
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 92.5
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w13-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-13",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1304
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 155.38
+        },
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 117.82
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w13-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-13",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1305
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 127.56
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 80.38
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w13-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-13",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1306
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 100.36
+        },
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 108.92
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w14-01",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-14",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1401
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-sai-vangala",
+          "points": 96.46
+        },
+        {
+          "teamId": "team-2026-billy-kim",
+          "points": 132.38
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w14-02",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-14",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1402
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-nick-bello",
+          "points": 129.48
+        },
+        {
+          "teamId": "team-2026-thomas-du",
+          "points": 109.56
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w14-03",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-14",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1403
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-albert-feeny",
+          "points": 140.32
+        },
+        {
+          "teamId": "team-2026-richard-li",
+          "points": 109.28
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w14-04",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-14",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1404
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-mao-zhong",
+          "points": 101.98
+        },
+        {
+          "teamId": "team-2026-nolan-feeny",
+          "points": 159.04
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w14-05",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-14",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1405
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-tony-zheng",
+          "points": 102.94
+        },
+        {
+          "teamId": "team-2026-chad-howard",
+          "points": 130.34
+        }
+      ]
+    },
+    {
+      "id": "matchup-2026-w14-06",
+      "seasonId": "season-2026",
+      "weekId": "week-2026-14",
+      "gameType": "regular",
+      "isFinalSeedingGame": false,
+      "source": {
+        "workbook": "regular-1376230629863063552.json",
+        "sheet": "matchups",
+        "rowNumber": 1406
+      },
+      "scores": [
+        {
+          "teamId": "team-2026-josh-charest",
+          "points": 104.26
+        },
+        {
+          "teamId": "team-2026-ld-lu",
+          "points": 106.76
+        }
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "id": "week-2026-1",
+      "seasonId": "season-2026",
+      "number": 1,
+      "label": "Week 1"
+    },
+    {
+      "id": "week-2026-2",
+      "seasonId": "season-2026",
+      "number": 2,
+      "label": "Week 2"
+    },
+    {
+      "id": "week-2026-3",
+      "seasonId": "season-2026",
+      "number": 3,
+      "label": "Week 3"
+    },
+    {
+      "id": "week-2026-4",
+      "seasonId": "season-2026",
+      "number": 4,
+      "label": "Week 4"
+    },
+    {
+      "id": "week-2026-5",
+      "seasonId": "season-2026",
+      "number": 5,
+      "label": "Week 5"
+    },
+    {
+      "id": "week-2026-6",
+      "seasonId": "season-2026",
+      "number": 6,
+      "label": "Week 6"
+    },
+    {
+      "id": "week-2026-7",
+      "seasonId": "season-2026",
+      "number": 7,
+      "label": "Week 7"
+    },
+    {
+      "id": "week-2026-8",
+      "seasonId": "season-2026",
+      "number": 8,
+      "label": "Week 8"
+    },
+    {
+      "id": "week-2026-9",
+      "seasonId": "season-2026",
+      "number": 9,
+      "label": "Week 9"
+    },
+    {
+      "id": "week-2026-10",
+      "seasonId": "season-2026",
+      "number": 10,
+      "label": "Week 10"
+    },
+    {
+      "id": "week-2026-11",
+      "seasonId": "season-2026",
+      "number": 11,
+      "label": "Week 11"
+    },
+    {
+      "id": "week-2026-12",
+      "seasonId": "season-2026",
+      "number": 12,
+      "label": "Week 12"
+    },
+    {
+      "id": "week-2026-13",
+      "seasonId": "season-2026",
+      "number": 13,
+      "label": "Week 13"
+    },
+    {
+      "id": "week-2026-14",
+      "seasonId": "season-2026",
+      "number": 14,
+      "label": "Week 14"
+    }
+  ],
+  "rawFile": "regular-1376230629863063552.json"
+}

@@ -351,8 +351,7 @@ function SeasonCoverageTable({ seasons }: { seasons: SeasonAuditRow[] }) {
                   {season.consolationMatchupCount}
                 </td>
                 <td className="px-4 py-3 text-[#424a53]">
-                  {season.finalPlacementCount}/
-                  {season.expectedFinalPlacementCount}
+                  {season.status === "pending" ? "Pending" : season.finalPlacementCount + "/" + season.expectedFinalPlacementCount}
                 </td>
                 <td className="px-4 py-3 text-[#424a53]">
                   {season.tieCount}
@@ -592,16 +591,16 @@ function DuplicateScoreLinesTable({
 function StatusBadge({
   status,
 }: {
-  status: "clean" | "review" | "warning" | "notice";
+  status: "clean" | "review" | "warning" | "notice" | "pending";
 }) {
-  const label =
+  const label = status === "pending" ? "Playoffs in Progress" :
     status === "clean"
       ? "Clean"
       : status === "warning"
         ? "Warning"
         : "Review";
   const className =
-    status === "clean"
+    status === "clean" || status === "pending"
       ? "bg-[#eef5f1] text-[#2f6f50]"
       : status === "warning"
         ? "bg-[#f8dadd] text-[#8a2635]"

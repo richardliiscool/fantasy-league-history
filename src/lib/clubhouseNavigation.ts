@@ -3,7 +3,8 @@ import { comparisonUrl } from "./navigation";
 
 export function navigationIndex(league: LeagueData) {
   const managers = [...league.managers].sort((a, b) => a.displayName.localeCompare(b.displayName));
-  const seasons = league.seasons.map(({ year, id }) => ({
+  const seasons = league.seasons.map(({ year, id, playoffs }) => ({
+    bracket: !!playoffs,
     year: String(year),
     weeks: league.weeks.filter(w => w.seasonId === id).map(w => String(w.number)),
     managers: league.teams.filter(t => t.seasonId === id).map(t => t.managerId),

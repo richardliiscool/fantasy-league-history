@@ -206,6 +206,6 @@ describe("season profile", () => {
   });
 
   it("returns null for seasons that are not imported yet", () => {
-    expect(getSeasonProfile(historicalLeagueData, 2026)).toBeNull();
+    expect(getSeasonProfile(historicalLeagueData, 2027)).toBeNull();
   });
 });

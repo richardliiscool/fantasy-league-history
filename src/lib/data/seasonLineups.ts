@@ -51,14 +51,14 @@ const readEspnLineups = cache(async (year: number) => {
 });
 
 export function readSeasonLineups(year: number) {
-  if (year === 2025) return readLineupFile<SeasonLineups>("lineups", "sleeper-2025.json");
+  if (Number.isInteger(year) && year >= 2025) return readLineupFile<SeasonLineups>("lineups", `sleeper-${year}.json`);
   return Number.isInteger(year) && year >= 2015 && year <= 2024
     ? readEspnLineups(year).then((data) => data?.lineups ?? null)
     : null;
 }
 
 export function readWeeklyNflTeams(year: number) {
-  if (year === 2025) return readLineupFile<WeeklyNflTeams>("lineups", "nfl-teams-2025.json");
+  if (Number.isInteger(year) && year >= 2025) return readLineupFile<WeeklyNflTeams>("lineups", `nfl-teams-${year}.json`);
   return Number.isInteger(year) && year >= 2015 && year <= 2024
     ? readEspnLineups(year).then((data) => data?.weeklyNflTeams ?? null)
     : null;

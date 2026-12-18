@@ -35,7 +35,7 @@ export type SeasonAuditRow = {
   tiedFinishLabels: string[];
   missingFinishLabels: string[];
   tieCount: number;
-  status: "clean" | "review" | "warning";
+  status: "clean" | "review" | "warning" | "pending";
 };
 
 export type TieAuditRow = {
@@ -264,19 +264,20 @@ const buildSeasonRows = (
       getFinalPlacements(matchup, indexes),
     );
     const tiedFinishLabels = getTiedFinishLabels(finalPlacements);
-    const missingFinishLabels = getMissingFinishLabels(
+    const pending = !!season.playoffs && !finalPlacements.length;
+    const missingFinishLabels = pending ? [] : getMissingFinishLabels(
       finalPlacements,
       teams.length,
     );
     const duplicateManagerIds = getDuplicateManagerIds(finalPlacements);
-    const status = getSeasonStatus({
+    const status = pending ? "pending" as const : getSeasonStatus({
       finalPlacementCount: finalPlacements.length,
       expectedFinalPlacementCount: teams.length,
       duplicateManagerIds,
       tiedFinishLabels,
     });
 
-    if (finalPlacements.length !== teams.length) {
+    if (!pending && finalPlacements.length !== teams.length) {
       issues.push({
         id: `season-${season.year}-placement-count`,
         severity: "warning",

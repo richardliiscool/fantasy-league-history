@@ -191,6 +191,9 @@ def completed_week_cutoff(league: dict[str, Any]) -> int | None:
     if status == "complete":
         return leg
 
+    if status == "post_season":
+        return int(settings.get("last_scored_leg") or 0)
+
     if status == "in_season":
         return max(0, leg - 1)
 

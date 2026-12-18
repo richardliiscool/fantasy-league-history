@@ -23,7 +23,7 @@ export function CareerFunStats({ managerId, managerName }: { managerId: string; 
           columns={["Player", "Pos", "Starts"]}
           rows={stats.players.map(p => ({id:p.id, cells:[p.name,p.position,p.starts]}))} empty="No recorded starts." />
       </div>
-      <p className="text-sm text-[#58606a]">Weekly bench records begin in 2018. In 2025, Sleeper groups bench and reserve players together.</p>
+      <p className="text-sm text-[#58606a]">Weekly bench records begin in 2018. Sleeper groups bench and reserve players together.</p>
       <BiggestBenchRegrets upgrades={stats.regrets} />
       <BenchSwapWins games={stats.flips} />
       <BenchSwapWins winnerName={managerName} games={getOpponentBenchSwaps(managerId)} />
@@ -90,9 +90,9 @@ export function LeagueStartStats({ season, sort, winSort }: { season: number | "
       </div>
       {season === "all" || season >= 2018 ? (
         <>
-          {(season === "all" || season === 2025) && <p className="text-sm text-[#58606a]">
-            {season === "all" && "Moves and bench-swap rankings cover 2018–2025. "}
-            {(season === "all" || season === 2025) && "Sleeper groups bench and reserve players together in 2025."}
+          {(season === "all" || season >= 2025) && <p className="text-sm text-[#58606a]">
+            {season === "all" && "Moves and bench-swap rankings begin in 2018. "}
+            {(season === "all" || season >= 2025) && "Sleeper groups bench and reserve players together."}
           </p>}
           <Leaderboard sectionId="moves" title="Most Traveled · League-wide"
             description="Ranks players by observed changes of fantasy manager within a season. Excludes kickers, team defenses, and offseason redrafts."

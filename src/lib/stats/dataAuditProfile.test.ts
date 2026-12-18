@@ -7,17 +7,18 @@ describe("data audit profile", () => {
     const profile = getDataAuditProfile(historicalLeagueData);
 
     expect(profile.summary).toMatchObject({
-      seasonCount: 11,
+      seasonCount: 12,
       managerCount: 17,
-      teamCount: 132,
-      matchupCount: 1079,
-      teamResultCount: 2158,
+      teamCount: 144,
+      matchupCount: 1163,
+      teamResultCount: 2326,
       warningCount: 0,
       noticeCount: 1,
       tieCount: 1,
       duplicateScoreLineCount: 0,
     });
-    expect(profile.seasons).toHaveLength(11);
+    expect(profile.seasons).toHaveLength(12);
+    expect(profile.seasons.find(s => s.seasonYear === 2026)).toMatchObject({ status: "pending", finalPlacementCount: 0, missingFinishLabels: [] });
     expect(profile.seasons.every((season) => season.teamCount === 12)).toBe(
       true,
     );

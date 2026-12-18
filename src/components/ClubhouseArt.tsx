@@ -118,7 +118,7 @@ export function Jersey({ name, jerseyNumber, defense = false, team, bench = fals
       <path d="M6 43L31 56M134 43L109 56M34 110Q68 115 106 110" stroke={team ? "#fff" : "#f2f5d8"} fill="none" strokeWidth="3"/>
       <path d="M35 53L39 23 45 117 33 116ZM105 53L101 23 95 117 107 116Z" fill={team ? edge : "#071f1d"} opacity=".29"/>
       <g fill={team ? "#fff" : "#fff8df"} fontFamily="Arial,sans-serif" fontWeight="900" textAnchor="middle">
-      <text x="70" y="37" fontSize={Math.min(12, 90 / surname.length)} letter-spacing="1">{surname}</text>
+      <text x="70" y="37" fontSize={Math.min(12, 90 / surname.length)} letterSpacing="1">{surname}</text>
       <text x="70" y={defense ? 74 : 81} fontFamily="Arial Black,Arial,sans-serif" fontSize={defense ? 21 : 45}
         letterSpacing="-1" stroke={team ? edge : "#092837"} strokeWidth="3" paintOrder="stroke">{marking}</text>
       {team && <text x="70" y="105" fontSize="10" letterSpacing="1.6">{team}</text>}</g>

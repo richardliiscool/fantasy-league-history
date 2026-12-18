@@ -21,6 +21,7 @@ export type SeasonsIndexRow = {
   seasonId: EntityId;
   seasonYear: number;
   label: string;
+  ongoing?: NonNullable<ReturnType<typeof getSeasonProfile>>;
   podiumRows: SeasonPodiumRow[];
 };
 
@@ -54,6 +55,7 @@ export const getSeasonsIndexProfile = (
       seasonId: profile.seasonId,
       seasonYear: profile.seasonYear,
       label: profile.label,
+      ongoing: profile.playoffs ? profile : undefined,
       podiumRows: profile.finalStandings.flatMap((standing) => {
         const badge = getFinishBadge(standing.finish);
 

@@ -11,7 +11,7 @@ import data from "@/lib/data/careerFunStats.json";
 import { formatPercentage } from "@/lib/formatters";
 
 function place(finish: number | null) {
-  if (!finish) return "Unranked";
+  if (!finish) return "Pending";
   return finish + (["", "st", "nd", "rd"][finish] || "th");
 }
 
@@ -82,7 +82,7 @@ export function ManagerClubhouse({ profile }: { profile: ManagerProfile }) {
         </div>
         <div className="club-years">
           {timeline.map(({ year, finish, award }) => (
-            <Link href={"/seasons/" + year + "#trophies"} data-award={award} key={year}
+            <Link href={"/seasons/" + year + (finish === null ? "#bracket" : "#trophies")} data-award={award} key={year}
               aria-label={year + " · " + place(finish) + (award === "Last" ? " (last)" : "") + " · View season"}>
               {award ? <Trophy award={award} /> : <strong>{place(finish)}</strong>}
               <span>{year}</span>

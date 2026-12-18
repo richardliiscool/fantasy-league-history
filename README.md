@@ -30,8 +30,7 @@ Next data milestones:
 
 1. Keep validating imported totals against known league records.
 2. Use the local ESPN and Sleeper snapshots to refine imported season details as needed.
-3. Keep 2026 Sleeper data in preview mode while the season is still in progress.
-4. Add a repeatable current-season refresh flow after the historical model is stable.
+3. Refresh the playoff bracket from Sleeper after each round. Verify final placements before archiving the full season.
 
 Financial tracking is intentionally out of scope for this app.
 
@@ -68,6 +67,15 @@ python3 scripts/generate_historical_data.py
 Private ESPN league credentials belong only in `.env.local`, based on `.env.example`. The preview script can save raw ESPN JSON under `reference/espn/raw`, which is ignored by Git. The generator reads those local snapshots and maps ESPN team IDs and historical team names through `scripts/espn_team_manager_map.json`. See `docs/espn-import-plan.md` for the workflow.
 
 ## Sleeper Import
+
+[2026 playoff bracket and standings](https://league-vault-fantasy-history.miniaturekelp17.chatgpt.site/seasons/2026) · 12 seasons · 1,163 matchups
+
+From the repository root, run the following with Node 22+ and the project dependencies installed. The first command validates a fresh snapshot. The second applies that exact snapshot and rebuilds career stats. See [Sleeper import and publishing](docs/sleeper-import-plan.md) for verification and the separate finalization step.
+
+```sh
+node scripts/import-sleeper.mjs --league-id 1376230629863063552
+node scripts/import-sleeper.mjs --league-id 1376230629863063552 --from-cache --apply
+```
 
 Sleeper's API is public and read-only. Add `SLEEPER_LEAGUE_ID` to `.env.local`, then preview linked league seasons:
 
@@ -127,7 +135,7 @@ npm run build
 - League standings and manager profile tables include interactive filters and sortable columns.
 - Manager game logs show the first 10 rows and can expand 10 more at a time.
 - Manager game logs can filter down to one opponent.
-- Season archive pages exist for each imported season from 2015 through 2025.
+- Season archive pages exist for each imported season from 2015 through 2026.
 - Seasons index page exists with a year-by-year podium and last-place table from newest to oldest.
 - Data sources page exists to explain import coverage, clone-safe generated data, and local-only raw archives.
 - Season archive pages use workbook finish-order data, including tied finishers when the historical result calls for it, and the final standings table can be sorted by finish, manager, team, records, PF, PA, Avg PF, and Avg PA.
@@ -140,4 +148,4 @@ npm run build
 - ESPN 2023 and 2024 are imported into the generated local app data from ignored raw JSON snapshots.
 - Historical ESPN team names are backfilled for 2015 through 2022 without replacing the workbook score data.
 - Sleeper 2025 is imported into the generated local app data from ignored raw JSON snapshots.
-- Sleeper 2026 raw data can be previewed locally, but it is skipped by the generator while the league is still in season.
+- The 2026 regular season adds 84 matchups and 168 lineups. The bracket shows qualification and byes while final finishes remain pending.

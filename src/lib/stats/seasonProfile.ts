@@ -83,6 +83,7 @@ export type SeasonFinalStandingRow = SeasonTeamSummary & {
 };
 
 export type SeasonProfile = {
+  playoffs?: Season["playoffs"];
   seasonId: EntityId;
   seasonYear: number;
   label: string;
@@ -446,6 +447,7 @@ export const getSeasonProfile = (
     seasonId: season.id,
     seasonYear: season.year,
     label: season.label,
+    playoffs: season.playoffs,
     teams,
     champions,
     championshipMatchup,

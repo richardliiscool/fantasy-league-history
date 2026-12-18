@@ -77,7 +77,7 @@ export default async function BoxScorePage({
             />
           ))}
         </div>
-        {seasonYear === "2025" && (
+        {Number(seasonYear) >= 2025 && (
           <p className="mt-4 text-sm text-[#58606a]">
             Sleeper groups bench, IR, and taxi players together in historical matchups.
           </p>

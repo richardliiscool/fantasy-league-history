@@ -104,7 +104,7 @@ export function BenchRegrets(props: ScreenProps) {
   const g = choice?.game;
   return (
     <>
-      <Heading label="Fun Stats · 2018–2025" title="Bench regrets">
+      <Heading label={"Fun Stats · 2018–" + book.seasons[0].year} title="Bench regrets">
         <ManagerPicker {...props} />
         {choice && <Picker label="Game" value={g.id} onChange={swap => update({ swap, simulate: undefined })}>
           {swaps.map(({ game }) => <option key={game.id} value={game.id}>{week(game)} vs {nameOf(book, game.opponent)}</option>)}
@@ -137,7 +137,7 @@ export function BenchRegrets(props: ScreenProps) {
             </div>
             <p className="note">
               Official result stays {points(g.points)} – {points(g.against)} · {swaps.length} {swaps.length === 1 ? "game" : "games"} with a winning swap, including consolation
-              {g.year === 2025 && <><br />Sleeper groups bench and reserve players together in 2025.</>}
+              {g.year >= 2025 && <><br />Sleeper groups bench and reserve players together.</>}
             </p>
           </section>
         </>}

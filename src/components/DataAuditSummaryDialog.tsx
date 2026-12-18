@@ -15,7 +15,7 @@ export function DataAuditSummaryDialog({
   const cleanSeasonCount = profile.seasons.filter(
     (season) => season.status === "clean",
   ).length;
-  const reviewSeasonCount = profile.seasons.length - cleanSeasonCount;
+  const reviewSeasonCount = profile.seasons.filter(s => s.status === "review" || s.status === "warning").length;
   const hasWarnings = profile.summary.warningCount > 0;
   const statusLabel = hasWarnings ? "Warnings found" : "No structural warnings";
 
@@ -57,11 +57,11 @@ export function DataAuditSummaryDialog({
         />
         <AuditStatCard
           label="Clean Seasons"
-          value={`${cleanSeasonCount}/${profile.summary.seasonCount}`}
+          value={`${cleanSeasonCount}/${cleanSeasonCount + reviewSeasonCount}`}
           detail={
             reviewSeasonCount > 0
               ? `${reviewSeasonCount} season needs review`
-              : "all seasons clean"
+              : "all completed seasons clean"
           }
         />
         <AuditStatCard

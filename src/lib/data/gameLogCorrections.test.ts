@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { applyGameLogCorrections } from "./gameLogCorrections";
 import { gameLogAudit } from "./gameLogAudit";
-import { gameLogCorrections, historicalLeagueData as league } from "./historicalLeagueData";
+import { gameLogCorrections, archivedLeagueData as league } from "./historicalLeagueData";
 import { getSeasonProfile } from "../stats/seasonProfile";
 import { getManagerProfile } from "../stats/managerProfile";
 import { buildGameResults, isRecordEligibleGame } from "../stats/leagueStats";
@@ -99,7 +99,7 @@ it("gives every manager one game per regular week and keeps the 2021 final place
   ]);
 });
 
-it("updates career records, rivalries and the saved bench-swap results", () => {
+it("updates 2015–2025 career records, rivalries and the saved bench-swap results", () => {
   const profile = (id: string) => getManagerProfile(league, "manager-" + id)!;
   expect(profile("chad-howard").career).toMatchObject({ wins: 70, losses: 83 });
   expect(profile("nick-bello").career).toMatchObject({ wins: 67, losses: 63 });

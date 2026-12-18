@@ -7,6 +7,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "import:sleeper": "node scripts/import-sleeper.mjs",
     "test": "vitest run --exclude \"work/**\""
   },
   "dependencies": {

@@ -16,7 +16,7 @@ describe("records profile", () => {
       historicalLeagueData.matchups.length,
     );
     expect(profile.seasons.map((season) => season.seasonYear)).toEqual([
-      2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
+      2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026,
     ]);
   });
 
@@ -98,10 +98,10 @@ describe("records profile", () => {
 
     expect(
       profile.gameRows.filter((row) => matchesRecordGameScope(row, "official")),
-    ).toHaveLength(1892);
+    ).toHaveLength(2060);
     expect(
       profile.gameRows.filter((row) => matchesRecordGameScope(row, "regular")),
-    ).toHaveLength(1776);
+    ).toHaveLength(1944);
     expect(
       profile.gameRows.filter((row) => matchesRecordGameScope(row, "playoff")),
     ).toHaveLength(116);
@@ -122,7 +122,7 @@ describe("records profile", () => {
       (row) => row.seasonYear === 2022 && row.managerName === "Tony Zheng",
     );
 
-    expect(regularRows).toHaveLength(132);
+    expect(regularRows).toHaveLength(144);
     expect(tony2022).toMatchObject({
       games: 14,
       wins: 10,

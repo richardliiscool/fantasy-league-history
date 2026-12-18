@@ -36,11 +36,11 @@ const sourceRows = [
       "Completed Sleeper season data was imported from local raw snapshots, including weekly matchups and playoff bracket placement.",
   },
   {
-    years: "2026",
-    source: "Sleeper preview",
-    status: "Preview only",
+    years: String(historicalLeagueData.seasons.at(-1)?.year),
+    source: "Sleeper regular season",
+    status: "Playoffs in Progress",
     detail:
-      "The in-season Sleeper league can be previewed locally, but it is intentionally excluded from official historical records until complete.",
+      "Regular-season games count toward records. The playoff bracket shows matchups and byes. Final placements are pending.",
   },
 ];
 
@@ -48,7 +48,7 @@ const coverageItems = [
   {
     label: "Seasons",
     value: historicalImportSummary.seasonCount,
-    detail: "completed seasons in the committed app data",
+    detail: "seasons with verified results",
   },
   {
     label: "Matchups",
@@ -143,7 +143,7 @@ export default function DataSourcesPage() {
           <InfoPanel
             title="What is committed"
             items={[
-              "Generated TypeScript data used by the app.",
+              "Normalized scores, lineups and weekly NFL teams used by the app.",
               "Manager/team/source mapping files needed to regenerate the app data.",
               "Stats logic, pages, tests, and documentation.",
             ]}
@@ -153,7 +153,7 @@ export default function DataSourcesPage() {
             items={[
               "Raw Excel workbooks and raw ESPN/Sleeper JSON archives.",
               "Private ESPN credentials in .env.local.",
-              "Preview-only current-season Sleeper data.",
+              "Raw Sleeper owner and player lookups.",
             ]}
           />
         </section>
@@ -166,7 +166,7 @@ export default function DataSourcesPage() {
             ESPN and Sleeper lineups
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[#66707a]">
-            ESPN supplies lineups for 2015–2024 and Sleeper for 2025. Weekly bench records begin in 2018.
+            ESPN supplies lineups for 2015–2024 and Sleeper from 2025 onward. Weekly bench records begin in 2018.
             League records include {gameLogCorrections.length} Game Log corrections from 2015 and 2021.
             The 2022 championship remains a tie under the league’s ruling.{" "}
             <Link href="/audit#ownership" className="font-semibold text-[#235f44] underline">Compare the Game Log with ESPN</Link>

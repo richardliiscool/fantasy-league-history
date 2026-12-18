@@ -31,18 +31,18 @@ describe("manager directory profile", () => {
       managerName: "Richard Li",
       isActive: true,
       firstSeasonYear: 2015,
-      lastSeasonYear: 2025,
-      seasonsPlayed: 11,
+      lastSeasonYear: 2026,
+      seasonsPlayed: 12,
       seasonYears: [
-        2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
+        2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026,
       ],
       career: {
-        games: 165,
-        wins: 103,
-        losses: 62,
+        games: 179,
+        wins: 110,
+        losses: 69,
         ties: 0,
-        winPercentage: 0.624,
-        pointsFor: 19870.88,
+        winPercentage: 0.615,
+        pointsFor: 21570.60,
       },
     });
     expect(kevin).toMatchObject({
