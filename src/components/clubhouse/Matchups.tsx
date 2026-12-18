@@ -3,6 +3,7 @@ import { Helmet, Jersey } from "../ClubhouseArt";
 import { comparisonUrl } from "@/lib/navigation";
 import { scopes, series } from "@/lib/stats/clubhouseGames";
 import { FeatureIcon, Versus } from "./Artwork";
+import { bannerStyle } from "./teamColors";
 import {
   GameStrip, Heading, ManagerPicker, Picker, Result, initials, kind, nameOf, points, week, type ScreenProps,
 } from "./Shared";
@@ -40,7 +41,7 @@ export function Rivalries(props: ScreenProps) {
         </Picker>
       </Heading>
       <div id="fv-content">
-        <div className="pitch poster">
+        <div className="pitch poster" style={bannerStyle(manager.signatureTeam, opponent.signatureTeam)}>
           <div className="marquee">
             {first ? first === last ? first : first + "–" + last : scope} &nbsp; ★ &nbsp;
             {games.length} {games.length === 1 ? "meeting" : "meetings"}{ties > 0 && " · " + ties + " tied"}

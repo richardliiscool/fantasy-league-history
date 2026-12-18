@@ -5,6 +5,7 @@ import { awardFor } from "@/lib/stats/clubhouse";
 import { achievements, badges } from "@/lib/stats/achievements";
 import { categories, hallOfShame, recaps } from "@/lib/stats/clubhouseGames";
 import { Confetti, Patch, ShameTrophy } from "./Artwork";
+import { bannerStyle } from "./teamColors";
 import {
   GameStrip, Heading, ManagerPicker, Picker, Result, initials, kind, nameOf, points, week, type ScreenProps,
 } from "./Shared";
@@ -85,7 +86,7 @@ export function Wrapped(props: ScreenProps) {
         </Picker>
       </Heading>
       <div id="fv-content">
-        <div className="pitch wrapped">
+        <div className="pitch wrapped" style={bannerStyle(manager.signatureTeam)}>
           <Confetti />
           <div>
             <span className="caps gilt">League Vault &nbsp; ★ &nbsp; {manager.displayName}</span>

@@ -1,6 +1,7 @@
 import type { LeagueData, MatchupGameType } from "../domain/types";
 import { buildGameResults, isRecordEligibleGame } from "./leagueStats";
 import { getSeasonProfile } from "./seasonProfile";
+import { playerBanner, type PlayerStart } from "./clubhouse";
 
 export type Game = {
   id: string;
@@ -56,7 +57,9 @@ export function winningSwap(game: Game, flip: Flip) {
 
 // Build once from normalized seasons. Keep the browser data independent of the
 // workbook, the raw weekly archives and the full bench leaderboards.
-export function buildClubhouse(league: LeagueData, career: Record<string, { flips: Flip[] }>) {
+type Career = { flips: Flip[]; players?: PlayerStart[] };
+
+export function buildClubhouse(league: LeagueData, career: Record<string, Career>) {
   const results = buildGameResults(league);
   const games: Game[] = [];
   const seasons = league.seasons.map(({ year }) => {
@@ -87,7 +90,7 @@ export function buildClubhouse(league: LeagueData, career: Record<string, { flip
       if (!g || (g.manager !== id && g.opponent !== id)) return [];
       return winningSwap(g.manager === id ? g : reverseGame(g), flip) ?? [];
     }).sort((a, b) => b.game.year - a.game.year || b.game.week - a.game.week);
-    return { id, displayName, swaps };
+    return { id, displayName, swaps, signatureTeam: playerBanner(career[id]?.players).signatureTeam };
   }).sort((a, b) => a.displayName.localeCompare(b.displayName));
   return { managers, seasons, games: games.filter(g => isRecordEligibleGame({ gameType: g.kind })) };
 }

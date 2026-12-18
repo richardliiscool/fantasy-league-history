@@ -1,3 +1,4 @@
+import { teamColors } from "./clubhouse/teamColors";
 import type { Award } from "@/lib/stats/clubhouse";
 
 // Share the gradients and award symbols across all the trophies on a page.
@@ -14,8 +15,9 @@ export function ClubhouseSymbols() {
         <linearGradient id="lv-cocoa" x1="0" x2=".34" y1="0" y2="1">
           <stop stopColor="#db9866"/><stop offset=".55" stopColor="#ae6139"/><stop offset="1" stopColor="#703720"/>
         </linearGradient>
-        <linearGradient id="lv-lid" x2="0.8" y2="1">
-          <stop stopColor="#66ac88"/><stop offset=".3" stopColor="#2a7453"/><stop offset=".7" stopColor="#0f493a"/><stop offset="1" stopColor="#041e1c"/>
+        <linearGradient id="lv-kit-light" x2=".8" y2="1">
+          <stop stopColor="#fff" stopOpacity=".42"/><stop offset=".36" stopColor="#fff" stopOpacity="0"/>
+          <stop offset=".62" stopColor="#001329" stopOpacity=".12"/><stop offset="1" stopColor="#000914" stopOpacity=".56"/>
         </linearGradient>
         <linearGradient id="lv-shirt" x2=".9" y2="1">
           <stop stopColor="#35936f"/><stop offset=".42" stopColor="#206849"/><stop offset="1" stopColor="#123d30"/>
@@ -75,59 +77,54 @@ export function Trophy({ award }: { award: Award }) {
 }
 
 export function Helmet({ initials, away = false }: { initials: string; away?: boolean }) {
+  const shell = "M11 87C-2 36 37 7 76 9Q126 10 142 67L118 69Q99 69 98 86L96 114 69 125Q21 120 11 87Z";
+  const trim = "var(--team-trim, #efbd5c)";
   return (
     <svg viewBox="0 0 166 148" className="club-helmet" aria-hidden="true">
       <ellipse cx="78" cy="134" rx="67" ry="6" fill="#001813" opacity=".3"/>
       <g transform={away ? "translate(166 0) scale(-1 1) rotate(-7 82 73)" : "rotate(-7 82 73)"}>
-      <path d="M10 87C-1 35 34 12 71 10Q125 9 141 66L121 96 108 133 65 122 40 111Z" fill="#08251e" stroke="#ad9b5e" strokeWidth="3"/>
-      <path d="M11 87C-2 36 37 7 76 9Q126 10 142 67L118 69Q99 69 98 86L96 114 69 125Q21 120 11 87Z" fill={away ? "url(#lv-rival)" : "url(#lv-lid)"} stroke="#ddedca" strokeWidth="2"/>
-      <path d="M61 10Q103 5 124 67L136 65Q112 5 70 10Z" fill="#efc060"/>
-      <path d="M51 12Q93 3 119 67" fill="none" stroke="#e9f2d6" strokeWidth="3"/>
+      <path d="M10 87C-1 35 34 12 71 10Q125 9 141 66L121 96 108 133 65 122 40 111Z" fill="var(--team-ink, #08251e)" stroke={trim} strokeWidth="3"/>
+      <path d={shell} fill="var(--team, #206849)" />
+      <path d={shell} fill="url(#lv-kit-light)" stroke="#fff" strokeWidth="2"/>
+      <path d="M61 10Q103 5 124 67L136 65Q112 5 70 10Z" fill={trim}/>
+      <path d="M51 12Q93 3 119 67" fill="none" stroke="#fff" strokeWidth="3"/>
       <path d="M19 53Q37 13 73 19Q46 22 19 53" fill="#f6fff2" opacity=".45"/>
-      <path d="M120 72L146 69L138 60L115 62Z" fill="#f8f0cf"/>
-      <g transform={away ? "rotate(3 57 69) translate(110 0) scale(-1 1)" : "rotate(3 57 69)"} fill="#fff9e1">
-      <path d="M27 48H90L84 52H27ZM26 89H82L78 93H26Z" fill="#e5be6c"/>
+      <path d="M120 72L146 69L138 60L115 62Z" fill="#fff"/>
+      <g transform={away ? "rotate(3 57 69) translate(110 0) scale(-1 1)" : "rotate(3 57 69)"} fill="#fff">
+      <path d="M27 48H90L84 52H27ZM26 89H82L78 93H26Z" fill={trim}/>
       <text x="55" y="84" textAnchor="middle" fontFamily="Arial Black,Arial,sans-serif" fontWeight="1000" fontStyle="italic" fontSize="39">{initials}</text></g>
-      <circle cx="83" cy="100" r="8" fill="#05211d" stroke="#78a187" strokeWidth="3"/>
-      <path d="M96 82L118 124L149 132L154 91L100 88M153 105L110 104L97 111M127 91L137 129" fill="none" stroke="#132920" strokeWidth="7" strokeLinejoin="round"/>
-      <path d="M96 81L118 123L149 131L154 90L100 87M153 104L110 103L97 110M127 90L137 128" fill="none" stroke="#efbd5c" strokeWidth="4" strokeLinejoin="round"/>
+      <circle cx="83" cy="100" r="8" fill="var(--team-ink, #05211d)" stroke="#fff" strokeOpacity=".6" strokeWidth="3"/>
+      <path d="M96 82L118 124L149 132L154 91L100 88M153 105L110 104L97 111M127 91L137 129" fill="none" stroke="#07101e" strokeWidth="7" strokeLinejoin="round"/>
+      <path d="M96 81L118 123L149 131L154 90L100 87M153 104L110 103L97 110M127 90L137 128" fill="none" stroke={trim} strokeWidth="4" strokeLinejoin="round"/>
       <circle cx="97" cy="84" r="5" fill="#ffffe9"/>
       <circle cx="97" cy="84" r="2" fill="#334739"/></g></svg>
   );
 }
 
-export function Jersey({ name, position, bench = false }: { name: string; position: string; bench?: boolean }) {
+export function Jersey({ name, position, team, bench = false }: {
+  name: string; position: string; team?: string; bench?: boolean;
+}) {
+  const shirt = "M52 7Q69 17 88 7L119 18 137 47 112 61 105 53 107 116Q68 121 33 116L35 53 28 61 3 47 21 18Z";
+  const [base, accent, edge] = teamColors(team);
   const surname = name.split(" ").at(-1)!.toUpperCase();
   return (
     <svg viewBox="0 0 140 125" className="club-banner-art" aria-hidden="true">
-      <path d="M52 7Q69 17 88 7L119 18 137 47 112 61 105 53 107 116Q68 121 33 116L35 53 28 61 3 47 21 18Z" fill={bench ? "url(#lv-road)" : "url(#lv-shirt)"} stroke="#133728" strokeWidth="2" strokeLinejoin="round"/>
-      <path d="M52 7Q69 17 88 7L119 18 137 47 112 61 105 53 107 116Q68 121 33 116L35 53 28 61 3 47 21 18Z" fill="url(#lv-weave)"/>
-      <path d="M49 7Q70 27 91 7M10 36L34 49M130 36L106 49" stroke="#f8d983" fill="none" strokeWidth="5"/>
-      <path d="M6 43L31 56M134 43L109 56M34 110Q68 115 106 110" stroke="#f2f5d8" fill="none" strokeWidth="3"/>
-      <path d="M35 53L39 23 45 117 33 116ZM105 53L101 23 95 117 107 116Z" fill="#071f1d" opacity=".29"/>
-      <g fill="#fff8df" fontFamily="Arial,sans-serif" fontWeight="900" textAnchor="middle">
+      <path d={shirt} fill={team ? base : bench ? "url(#lv-road)" : "url(#lv-shirt)"} stroke={team ? edge : "#133728"} strokeWidth="2" strokeLinejoin="round"/>
+      {team && <path d={shirt} fill="url(#lv-kit-light)" />}
+      <path d={shirt} fill="url(#lv-weave)"/>
+      <path d="M49 7Q70 27 91 7M10 36L34 49M130 36L106 49" stroke={team ? accent : "#f8d983"} fill="none" strokeWidth="5"/>
+      <path d="M6 43L31 56M134 43L109 56M34 110Q68 115 106 110" stroke={team ? "#fff" : "#f2f5d8"} fill="none" strokeWidth="3"/>
+      <path d="M35 53L39 23 45 117 33 116ZM105 53L101 23 95 117 107 116Z" fill={team ? edge : "#071f1d"} opacity=".29"/>
+      <g fill={team ? "#fff" : "#fff8df"} fontFamily="Arial,sans-serif" fontWeight="900" textAnchor="middle">
       <text x="70" y="37" fontSize={Math.min(12, 90 / surname.length)} letter-spacing="1">{surname}</text>
-      <text x="70" y="82" fontSize={position.length > 2 ? 26 : 33} letter-spacing="-1" stroke="#fff8df">{position}</text></g>
-      <path d="M49 93H91" stroke="#e5be6c" strokeWidth="2"/></svg>
+      <text x="70" y="82" fontSize={position.length > 2 ? 26 : 33} letter-spacing="-1" stroke={team ? edge : "#fff8df"} strokeWidth={team ? 2.5 : 1} paintOrder="stroke">{position}</text>
+      {team && <text x="70" y="105" fontSize="10" letterSpacing="1.6">{team}</text>}</g>
+      <path d="M49 93H91" stroke={team ? accent : "#e5be6c"} strokeWidth="2"/></svg>
   );
 }
 
-const teamColors: Record<string, [string, string]> = {
-  LAC: ["#007ebc", "#ffce36"],
-  LAR: ["#19489a", "#ffca25"],
-  MIN: ["#512b83", "#ffd14c"],
-  BAL: ["#3d2976", "#dfa53b"],
-  NE: ["#152c48", "#e44551"],
-  TB: ["#a5212a", "#ffa561"],
-  GB: ["#24483c", "#fdd253"],
-  DEN: ["#1d3455", "#ff6e31"],
-  PHI: ["#035962", "#b3cac8"],
-  DAL: ["#254670", "#b6ccdf"],
-  ARI: ["#8f223d", "#ffbd2a"],
-};
-
 export function Pennant({ code }: { code: string }) {
-  const [base, stripe] = teamColors[code] ?? ["#174431", "#eecc74"];
+  const [base, stripe] = teamColors(code);
   return (
     <svg viewBox="0 0 144 122" className="club-banner-art" aria-hidden="true">
       <path d="M15 10L141 46 22 107Z" fill={base} stroke={stripe} strokeWidth="3" strokeLinejoin="round"/>
