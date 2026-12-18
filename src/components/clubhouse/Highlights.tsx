@@ -87,7 +87,7 @@ export function Wrapped(props: ScreenProps) {
         </Picker>
       </Heading>
       <div id="fv-content">
-        <div className="pitch wrapped" style={bannerStyle(manager.signatureTeam)}>
+        <div className="pitch wrapped" style={bannerStyle(manager.bannerTeam)}>
           <Confetti />
           <div>
             <span className="caps gilt">League Vault &nbsp; ★ &nbsp; {manager.displayName}</span>

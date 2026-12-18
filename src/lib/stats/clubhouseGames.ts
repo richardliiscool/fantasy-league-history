@@ -1,7 +1,8 @@
 import type { LeagueData, MatchupGameType } from "../domain/types";
+import { matchupNumbers } from "../data/jerseyNumbers";
 import { buildGameResults, isRecordEligibleGame } from "./leagueStats";
 import { getSeasonProfile } from "./seasonProfile";
-import { playerBanner, type PlayerStart } from "./clubhouse";
+import { teamBanner, type NflTeamStart } from "./clubhouse";
 
 export type Game = {
   id: string;
@@ -51,13 +52,15 @@ export function winningSwap(game: Game, flip: Flip) {
   const gain = difference(replacementPoints, starterPoints);
   const revised = difference(game.points, -gain);
   if (revised !== flip.revisedScore || revised <= game.against) return null;
+  const numbers = matchupNumbers[game.id];
   return { game, starter, starterPoints, replacement, replacementPoints, slot, gain, revised,
+    starterNumber: numbers?.[starter], replacementNumber: numbers?.[replacement],
     loss: difference(game.against, game.points), win: difference(revised, game.against) };
 }
 
 // Build once from normalized seasons. Keep the browser data independent of the
 // workbook, the raw weekly archives and the full bench leaderboards.
-type Career = { flips: Flip[]; players?: PlayerStart[] };
+type Career = { flips: Flip[]; nflTeams?: NflTeamStart[] };
 
 export function buildClubhouse(league: LeagueData, career: Record<string, Career>) {
   const results = buildGameResults(league);
@@ -90,7 +93,7 @@ export function buildClubhouse(league: LeagueData, career: Record<string, Career
       if (!g || (g.manager !== id && g.opponent !== id)) return [];
       return winningSwap(g.manager === id ? g : reverseGame(g), flip) ?? [];
     }).sort((a, b) => b.game.year - a.game.year || b.game.week - a.game.week);
-    return { id, displayName, swaps, signatureTeam: playerBanner(career[id]?.players).signatureTeam };
+    return { id, displayName, swaps, bannerTeam: teamBanner(career[id]?.nflTeams).bannerTeam };
   }).sort((a, b) => a.displayName.localeCompare(b.displayName));
   return { managers, seasons, games: games.filter(g => isRecordEligibleGame({ gameType: g.kind })) };
 }
