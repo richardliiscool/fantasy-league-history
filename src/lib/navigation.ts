@@ -2,6 +2,11 @@ import type { GameScope } from "./stats/gameFilters";
 
 export type Query = Record<string, string | string[] | undefined>;
 
+export const featureViews = [
+  ["rivalries", "Rivalries"], ["bench", "Bench regrets"], ["badges", "Badges"],
+  ["wrapped", "Season Wrapped"], ["shame", "Hall of Shame"],
+] as const;
+
 export function comparisonUrl(manager: string, opponent?: string, scope?: GameScope) {
   const params = new URLSearchParams({ manager });
   if (opponent) params.set("opponent", opponent);
@@ -22,7 +27,7 @@ export function boxScoreReturn(from: Query["from"], year: number) {
   const pages = new Map([
     ["/", "home"], ["/matchups", from.includes("view=championships") ? "championships" : "matchups"],
     ["/head-to-head", "head-to-head"], ["/fun-stats", "Fun Stats"],
-    ["/records", "records"], ["/audit", "audit"],
+    ["/records", "records"], ["/audit", "audit"], ["/clubhouse", "Clubhouse"],
   ]);
   if (/^\/managers\/manager-[a-z0-9-]+$/.test(path)) return { href: from, label: "manager profile" };
   pages.set(`/seasons/${year}`, `${year} season`);

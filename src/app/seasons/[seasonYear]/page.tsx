@@ -132,6 +132,7 @@ export default async function SeasonPage({ params, searchParams }: SeasonPagePro
             <SectionTabs label="Season views" active="Trophy room" items={[
               ["All seasons", "/seasons"], ["Trophy room", "#trophies"], ["Standings", "#standings"], ["Game log", "#matchups"],
               ["Records", "#season-records"], ["Championships", "/matchups?view=championships"],
+              ["Season Wrapped", "/clubhouse?view=wrapped&season=" + profile.seasonYear + "&manager=" + profile.champions[0]?.managerId],
             ]} />
           </div>
         </header>

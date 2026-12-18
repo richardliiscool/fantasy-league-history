@@ -218,6 +218,10 @@ export function HeadToHeadDashboard({
                   ].toLowerCase()} games`
                 : "No games found"}
             </p>
+            <Link className="vault-action mt-2" href={"/clubhouse?view=rivalries&manager=" + firstManagerId +
+              "&opponent=" + secondManagerId + (gameScope === "consolation" ? "" : "&scope=" + GAME_SCOPE_LABELS[gameScope])}>
+              Rivalry poster
+            </Link>
           </div>
           <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end">
             <SelectControl

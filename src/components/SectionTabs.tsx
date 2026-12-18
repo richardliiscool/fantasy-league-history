@@ -21,6 +21,7 @@ export function SectionTabs({ label, items, active }: {
     "/matchups": links.weekly,
     "/head-to-head": links.comparison,
     "/fun-stats": links.stats,
+    "/clubhouse": links.clubhouse,
   };
   const current = items.find(([, href]) => href === hash)?.[0] ?? active;
   return (

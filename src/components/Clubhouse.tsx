@@ -73,7 +73,11 @@ export function ManagerClubhouse({ profile }: { profile: ManagerProfile }) {
       <section className="club-timeline" aria-label="Career timeline">
         <div className="club-row">
           <h2>Season finishes</h2>
-          <a href="#splits">Season details</a>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link className="vault-action" href={"/clubhouse?view=badges&manager=" + managerId}>Badges</Link>
+            <Link className="vault-action" href={"/clubhouse?view=wrapped&manager=" + managerId}>Season Wrapped</Link>
+            <a href="#splits">Season details</a>
+          </div>
         </div>
         <div className="club-years">
           {timeline.map(({ year, finish, award }) => (
