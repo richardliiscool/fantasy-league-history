@@ -1,5 +1,7 @@
 "use client";
 
+import { BoxScoreLink, BoxScoreOrigin } from "./BoxScoreLink";
+import { batchSize, comparisonUrl, option, type Query } from "@/lib/navigation";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { formatPercentage } from "@/lib/formatters";
@@ -26,6 +28,7 @@ import { SortableHeader, type SortDirection } from "./SortableHeader";
 
 type HeadToHeadDashboardProps = {
   profile: HeadToHeadProfile;
+  query: Query;
   initialFirstManagerId?: string | null;
   initialSecondManagerId?: string | null;
   initialGameScope?: GameScope | null;
@@ -56,6 +59,7 @@ const gameScopeOptions: SegmentOption<GameScope>[] = [
 
 export function HeadToHeadDashboard({
   profile,
+  query,
   initialFirstManagerId,
   initialSecondManagerId,
   initialGameScope,
@@ -78,11 +82,11 @@ export function HeadToHeadDashboard({
   const [gameScope, setGameScope] = useState<GameScope>(
     initialGameScope ?? "official",
   );
-  const [gameSortKey, setGameSortKey] = useState<GameLogSortKey>("game");
+  const [gameSortKey, setGameSortKey] = useState<GameLogSortKey>(option<GameLogSortKey>(query.sort, ["game","gameType","winner","firstPoints","secondPoints","margin"], "game"));
   const [gameSortDirection, setGameSortDirection] =
-    useState<SortDirection>("desc");
+    useState<SortDirection>(query.direction === "asc" ? "asc" : "desc");
   const [visibleGameCount, setVisibleGameCount] =
-    useState(GAME_LOG_BATCH_SIZE);
+    useState(batchSize(query.count, GAME_LOG_BATCH_SIZE, 1000));
   const managerOptions = useMemo<SelectOption<string>[]>(
     () =>
       profile.managers.map((manager) => ({
@@ -195,6 +199,8 @@ export function HeadToHeadDashboard({
   }
 
   return (
+    <BoxScoreOrigin sync href={comparisonUrl(firstManagerId, secondManagerId, gameScope) +
+      "&count=" + visibleGameCount + "&sort=" + gameSortKey + "&direction=" + gameSortDirection + "#rivalry-log"}>
     <div className="flex flex-col gap-8">
       <section className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
         <div className="flex flex-col gap-4 px-4 py-4 xl:flex-row xl:items-end xl:justify-between">
@@ -279,7 +285,7 @@ export function HeadToHeadDashboard({
             />
           </section>
 
-          <section className="grid gap-4 xl:grid-cols-[0.72fr_1.28fr]">
+          <section id="rivalry-log" className="grid gap-4">
             <ComparisonTable
               rivalry={selectedRivalry}
               summary={selectedSummary}
@@ -303,6 +309,7 @@ export function HeadToHeadDashboard({
         </>
       )}
     </div>
+    </BoxScoreOrigin>
   );
 }
 
@@ -537,7 +544,9 @@ function GameLogTable({
             {rows.map((game) => (
               <tr key={game.matchupId} className="border-t border-[#e8ebef]">
                 <td className="px-4 py-3 font-semibold text-[#17191f]">
-                  {game.seasonYear} W{game.weekNumber}
+                  <BoxScoreLink year={game.seasonYear} id={game.matchupId}>
+                    {game.seasonYear} W{game.weekNumber} · Box score
+                  </BoxScoreLink>
                 </td>
                 <td className="px-4 py-3 text-[#424a53]">
                   {formatGameType(game.gameType)}

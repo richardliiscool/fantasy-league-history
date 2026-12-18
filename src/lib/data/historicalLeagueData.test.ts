@@ -261,6 +261,7 @@ describe("historical workbook data", () => {
     expect(summary.gameCount).toBe(1892);
     expect(summary.records.highestScore).toMatchObject({
       managerName: "Josh Charest",
+      matchupId: historicalLeagueData.matchups.find(m => m.weekId === "week-2015-3" && m.scores.some(s => s.points === 201.98))?.id,
       points: 201.98,
       seasonYear: 2015,
       weekNumber: 3,

@@ -1,3 +1,6 @@
+import { BoxScoreLink } from "@/components/BoxScoreLink";
+import { recoveredLineups } from "@/lib/data/recoveredLineups";
+import { SectionTabs } from "@/components/SectionTabs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ManagerLink } from "@/components/ManagerLink";
@@ -91,26 +94,30 @@ export default function AuditPage() {
   return (
     <main className="min-h-screen bg-[#f4f5f7] text-[#17191f]">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
-        <header className="border-b border-[#d9dee4] pb-6">
-          <Link
-            href="/"
-            className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
-          >
-            Back to League Vault
-          </Link>
-          <div className="mt-5">
-            <p className="text-sm font-semibold uppercase text-[#58606a]">
-              Data Audit
-            </p>
-            <h1 className="mt-2 max-w-3xl text-4xl font-semibold leading-tight text-[#111614] sm:text-5xl">
-              Workbook QA
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-[#66707a]">
-              Structural checks and review queues for the imported historical
-              matchup data.
+        <header className="vault-heading">
+          <h1>League data</h1>
+          <SectionTabs label="Data views" active="Audit" items={[
+            ["Sources", "/data-sources"], ["Audit", "/audit"],
+          ]} />
+        </header>
+
+        <section id="ownership" className="vault-panel">
+          <div className="p-4">
+            <h2 className="text-xl font-semibold">2021 · Recovered ESPN lineups</h2>
+            <p className="mt-1 text-sm text-[#52635d]">
+              Each roster matches the opponent and both scores. Ownership differs between sources.
+              Official results are unchanged and these rosters are excluded from Fun Stats.
             </p>
           </div>
-        </header>
+          {recoveredLineups.map(r => (
+            <div key={r.matchupId} className="flex flex-wrap items-center gap-3 border-t border-[#d9dee4] p-4 text-sm">
+              <strong>Week {r.week} · {r.points.toFixed(2)}</strong>
+              <span>Game log · {r.officialManager}</span>
+              <span>ESPN · {r.espnManager} ({r.espnTeam})</span>
+              <div className="ml-auto"><BoxScoreLink year={2021} id={r.matchupId} from="/audit#ownership" /></div>
+            </div>
+          ))}
+        </section>
 
         <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {summaryCards.map((card) => (

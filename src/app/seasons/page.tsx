@@ -1,3 +1,4 @@
+import { SectionTabs } from "@/components/SectionTabs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ManagerLink } from "@/components/ManagerLink";
@@ -22,25 +23,12 @@ export default function SeasonsPage() {
   return (
     <main className="min-h-screen bg-[#f4f5f7] text-[#17191f]">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
-        <header className="border-b border-[#d9dee4] pb-6">
-          <Link
-            href="/"
-            className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
-          >
-            Back to League Vault
-          </Link>
-          <div className="mt-5">
-            <p className="text-sm font-semibold uppercase text-[#58606a]">
-              Season Archive
-            </p>
-            <h1 className="mt-2 max-w-3xl text-4xl font-semibold leading-tight text-[#111614] sm:text-5xl">
-              Seasons
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-[#66707a]">
-              Podium and last-place finishes by year, ordered from the latest
-              completed season back to the original archive.
-            </p>
-          </div>
+        <header className="vault-heading">
+          <h1>Seasons</h1>
+          <SectionTabs label="Season views" active="All seasons" items={[
+            ["All seasons", "/seasons"], ["Standings", "/seasons/" + profile.seasons[0].seasonYear],
+            ["Game log", "/matchups"], ["Championships", "/matchups?view=championships"],
+          ]} />
         </header>
 
         <section className="grid gap-4">
@@ -58,12 +46,15 @@ export default function SeasonsPage() {
                     {season.seasonYear} podium + last place
                   </h2>
                 </div>
+                <div className="flex flex-wrap gap-2">
+                <Link className="vault-action" href={"/matchups?season=" + season.seasonYear}>Weekly games</Link>
                 <Link
                   href={`/seasons/${season.seasonYear}`}
                   className="w-fit rounded-md border border-[#b8c0c9] bg-white px-3 py-2 text-sm font-semibold text-[#17191f] underline-offset-4 hover:border-[#2f6f50] hover:text-[#2f6f50] hover:underline"
                 >
                   View season
                 </Link>
+                </div>
               </div>
 
               <div className="overflow-x-auto">

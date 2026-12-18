@@ -1,5 +1,6 @@
 "use client";
 
+import { comparisonUrl } from "@/lib/navigation";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { formatPercentage } from "@/lib/formatters";
@@ -307,14 +308,7 @@ function MatrixCellLink({
 
   return (
     <Link
-      href={{
-        pathname: "/head-to-head",
-        query: {
-          manager: cell.rowManagerId,
-          opponent: cell.columnManagerId,
-          scope,
-        },
-      }}
+      href={comparisonUrl(cell.rowManagerId, cell.columnManagerId, scope)}
       aria-label={`Open head-to-head against ${columnManager.managerName} in ${GAME_SCOPE_LABELS[scope]}`}
       className={getCellLinkClass(record, columnManager)}
     >

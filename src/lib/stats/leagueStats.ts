@@ -56,6 +56,7 @@ export type ManagerStanding = {
 };
 
 export type ScoreRecord = {
+  matchupId: EntityId;
   managerName: string;
   teamName: string;
   seasonYear: number;
@@ -304,6 +305,7 @@ const minBy = <T>(items: T[], score: (item: T) => number) =>
   );
 
 const toScoreRecord = (game: GameResult): ScoreRecord => ({
+  matchupId: game.matchupId,
   managerName: game.managerName,
   teamName: game.teamName,
   seasonYear: game.seasonYear,

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import type {
   ManagerRecordSummary,
@@ -153,7 +154,7 @@ export function ManagerSeasonBreakdownTable({
                 <td className="px-4 py-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold text-[#17191f]">
-                      {season.seasonYear}
+                      <Link href={"/seasons/" + season.seasonYear} className="font-semibold text-[#235f44] hover:underline">{season.seasonYear}</Link>
                     </span>
                     {season.madePlayoffs ? (
                       <span className="rounded-md bg-[#dceee5] px-2 py-1 text-xs font-semibold text-[#2f6f50]">

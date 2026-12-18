@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { BoxScoreLink, BoxScoreOrigin } from "./BoxScoreLink";
+import { option, type Query } from "@/lib/navigation";
 import { useMemo, useState } from "react";
 import { ManagerLink } from "@/components/ManagerLink";
 import { GAME_SCOPE_LABELS } from "@/lib/stats/gameFilters";
@@ -23,6 +25,7 @@ import {
 import { SortableHeader, type SortDirection } from "./SortableHeader";
 
 type RecordsDashboardProps = {
+  query: Query;
   profile: RecordsProfile;
   managerActivities: ManagerActivity[];
 };
@@ -47,11 +50,12 @@ const gameScopeOptions: SegmentOption<RecordGameScope>[] = [
 ];
 
 export function RecordsDashboard({
+  query,
   profile,
   managerActivities,
 }: RecordsDashboardProps) {
-  const [gameScope, setGameScope] = useState<RecordGameScope>("official");
-  const [seasonFilter, setSeasonFilter] = useState<SeasonFilter>("all");
+  const [gameScope, setGameScope] = useState<RecordGameScope>(option(query.scope, gameScopeOptions.map(o => o.value), "official"));
+  const [seasonFilter, setSeasonFilter] = useState<SeasonFilter>(option(query.season, profile.seasons.map(s => String(s.seasonYear)), "all"));
   const activityByManagerId = useMemo(
     () =>
       new Map(
@@ -119,24 +123,28 @@ export function RecordsDashboard({
   const recordCards = [
     {
       label: "Highest Score",
+      game: topScores[0],
       value: formatScore(topScores[0]?.pointsFor),
       detail: formatGameRecordDetail(topScores[0]),
       scoreLine: formatGameRecordScoreLine(topScores[0]),
     },
     {
       label: "Lowest Score",
+      game: lowestScores[0],
       value: formatScore(lowestScores[0]?.pointsFor),
       detail: formatGameRecordDetail(lowestScores[0]),
       scoreLine: formatGameRecordScoreLine(lowestScores[0]),
     },
     {
       label: "Dominated",
+      game: biggestMargins[0],
       value: formatMargin(biggestMargins[0]?.margin),
       detail: formatMatchupRecordDetail(biggestMargins[0]),
       scoreLine: formatMatchupRecordScoreLine(biggestMargins[0]),
     },
     {
       label: "Closest Game",
+      game: closestGames[0],
       value: formatMargin(closestGames[0]?.margin),
       detail: formatMatchupRecordDetail(closestGames[0]),
       scoreLine: formatMatchupRecordScoreLine(closestGames[0]),
@@ -144,12 +152,8 @@ export function RecordsDashboard({
   ];
 
   return (
-    <div className="flex flex-col gap-8">
-      <TrophyTallyTable
-        rows={profile.trophyTallies}
-        activityByManagerId={activityByManagerId}
-      />
-
+    <BoxScoreOrigin sync href={"/records?scope=" + gameScope + "&season=" + seasonFilter}>
+    <div className="flex min-w-0 flex-col gap-6">
       <section className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
         <div className="flex flex-col gap-4 px-4 py-4 xl:flex-row xl:items-end xl:justify-between">
           <div>
@@ -199,11 +203,12 @@ export function RecordsDashboard({
             <p className="mt-2 text-sm font-semibold leading-5 text-[#17191f]">
               {record.scoreLine}
             </p>
+            {record.game && <BoxScoreLink year={record.game.seasonYear} id={record.game.matchupId} />}
           </article>
         ))}
       </section>
 
-      <section className="grid gap-4 xl:grid-cols-2">
+      <section id="scores" className="grid gap-4 xl:grid-cols-2">
         <GameRecordTable
           title="Top Scores"
           rows={topScores}
@@ -216,7 +221,7 @@ export function RecordsDashboard({
         />
       </section>
 
-      <section className="grid gap-4 xl:grid-cols-2">
+      <section id="margins" className="grid gap-4 xl:grid-cols-2">
         <MatchupRecordTable
           title="Dominated"
           rows={biggestMargins}
@@ -228,7 +233,11 @@ export function RecordsDashboard({
           activityByManagerId={activityByManagerId}
         />
       </section>
+      <div id="titles">
+        <TrophyTallyTable rows={profile.trophyTallies} activityByManagerId={activityByManagerId} />
+      </div>
     </div>
+    </BoxScoreOrigin>
   );
 }
 
@@ -491,6 +500,7 @@ function GameRecordTable({
                     >
                       {row.seasonYear} Week {row.weekNumber}
                     </Link>
+                    <BoxScoreLink year={row.seasonYear} id={row.matchupId} />
                     <span className="text-[#7a828c]">
                       {" "}
                       / {formatGameType(row.gameType)}
@@ -529,7 +539,7 @@ function MatchupRecordTable({
   activityByManagerId: Map<string, ManagerActivity>;
 }) {
   return (
-    <section className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
+    <section id={title === "Closest Games" ? "closest" : undefined} className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
       <div className="border-b border-[#e8ebef] px-4 py-4">
         <p className="text-sm font-semibold text-[#58606a]">
           Matchup Records
@@ -577,6 +587,7 @@ function MatchupRecordTable({
                     >
                       {row.seasonYear} Week {row.weekNumber}
                     </Link>
+                    <BoxScoreLink year={row.seasonYear} id={row.matchupId} />
                     <span className="text-[#7a828c]">
                       {" "}
                       / {formatGameType(row.gameType)}

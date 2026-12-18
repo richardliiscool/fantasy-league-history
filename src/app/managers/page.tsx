@@ -1,5 +1,5 @@
+import { SectionTabs } from "@/components/SectionTabs";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ManagerDirectoryDashboard } from "@/components/ManagerDirectoryDashboard";
 import { historicalLeagueData } from "@/lib/data/historicalLeagueData";
 import { getManagerDirectoryProfile } from "@/lib/stats/managerDirectoryProfile";
@@ -40,36 +40,14 @@ export default function ManagersPage() {
   return (
     <main className="min-h-screen bg-[#f4f5f7] text-[#17191f]">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
-        <header className="grid gap-5 border-b border-[#d9dee4] pb-6 lg:grid-cols-[1fr_0.9fr] lg:items-end">
-          <div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/"
-                className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
-              >
-                Back to League Vault
-              </Link>
-              <Link
-                href="/head-to-head/matrix"
-                className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
-              >
-                Head-to-Head Matrix
-              </Link>
-            </div>
-            <div className="mt-5">
-              <p className="text-sm font-semibold uppercase text-[#58606a]">
-                Managers
-              </p>
-              <h1 className="mt-2 max-w-3xl text-4xl font-semibold leading-tight text-[#111614] sm:text-5xl">
-                Manager Directory
-              </h1>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#66707a]">
-                One place to browse every manager, compare career records, and
-                jump into profiles or rivalry views.
-              </p>
-            </div>
+        <header className="grid gap-5">
+          <div className="vault-heading">
+            <h1>Managers</h1>
+            <SectionTabs label="Manager views" active="Directory" items={[
+              ["Directory", "/managers"], ["Matchup history", "/matchups?view=manager"],
+              ["Compare", "/head-to-head"], ["Matrix", "/head-to-head/matrix"],
+            ]} />
           </div>
-
           <div className="grid grid-cols-2 gap-2 rounded-lg border border-[#d9dee4] bg-white p-2 shadow-sm sm:grid-cols-4">
             {statCards.map((card) => (
               <div

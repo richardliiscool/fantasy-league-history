@@ -1,5 +1,7 @@
 "use client";
 
+import { BoxScoreLink, BoxScoreOrigin } from "./BoxScoreLink";
+import { option, batchSize, comparisonUrl, type Query } from "@/lib/navigation";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
@@ -39,6 +41,8 @@ type GameLogSortKey =
   | "margin";
 
 type ManagerProfileTablesProps = {
+  managerId: string;
+  query: Query;
   headToHead?: ManagerHeadToHeadSummary[];
   games: ManagerGameSummary[];
 };
@@ -67,17 +71,19 @@ const opponentStatusOptions: SegmentOption<OpponentStatusFilter>[] = [
 ];
 
 export function ManagerProfileTables({
+  managerId,
+  query,
   headToHead = noOpponentRecords,
   games,
 }: ManagerProfileTablesProps) {
   const [opponentStatus, setOpponentStatus] =
-    useState<OpponentStatusFilter>("all");
-  const [gameScope, setGameScope] = useState<GameScope>("official");
+    useState<OpponentStatusFilter>(option(query.rivals, opponentStatusOptions.map(o => o.value), "all"));
+  const [gameScope, setGameScope] = useState<GameScope>(option(query.scope, gameScopeOptions.map(o => o.value), "official"));
   const [gameOpponentStatus, setGameOpponentStatus] =
-    useState<OpponentStatusFilter>("all");
+    useState<OpponentStatusFilter>(option(query.status, opponentStatusOptions.map(o => o.value), "all"));
   const [gameOpponentId, setGameOpponentId] =
-    useState<GameOpponentFilter>("all");
-  const [gameSeason, setGameSeason] = useState("all");
+    useState<GameOpponentFilter>(option(query.opponent, games.map(g => g.opponentManagerId), "all"));
+  const [gameSeason, setGameSeason] = useState(option(query.year, games.map(g => String(g.seasonYear)), "all"));
   const gameSeasonOptions = [
     { value: "all", label: "All seasons" },
     ...Array.from(new Set(games.map((game) => game.seasonYear)))
@@ -88,11 +94,11 @@ export function ManagerProfileTables({
     useState<HeadToHeadSortKey>("games");
   const [headToHeadSortDirection, setHeadToHeadSortDirection] =
     useState<SortDirection>("desc");
-  const [gameSortKey, setGameSortKey] = useState<GameLogSortKey>("game");
+  const [gameSortKey, setGameSortKey] = useState<GameLogSortKey>(option<GameLogSortKey>(query.sort, ["game","gameType","opponentManagerName","pointsFor","pointsAgainst","margin"], "game"));
   const [gameSortDirection, setGameSortDirection] =
-    useState<SortDirection>("desc");
+    useState<SortDirection>(query.direction === "asc" ? "asc" : "desc");
   const [visibleGameCount, setVisibleGameCount] =
-    useState(GAME_LOG_BATCH_SIZE);
+    useState(batchSize(query.count, GAME_LOG_BATCH_SIZE, games.length));
   const filteredHeadToHead = useMemo(
     () => {
       const filteredRows = headToHead.filter((row) =>
@@ -196,10 +202,16 @@ export function ManagerProfileTables({
     setVisibleGameCount(GAME_LOG_BATCH_SIZE);
   };
 
+  const filters = new URLSearchParams({
+    scope: gameScope, year: gameSeason, opponent: gameOpponentId, status: gameOpponentStatus,
+    rivals: opponentStatus, sort: gameSortKey, direction: gameSortDirection, count: String(visibleGameCount),
+  });
+  const base = headToHead.length ? "/managers/" + managerId + "?" : "/matchups?manager=" + managerId + "&";
   return (
-    <section className={headToHead.length ? "grid gap-4 lg:grid-cols-[0.9fr_1.1fr]" : undefined}>
+    <BoxScoreOrigin href={base + filters + "#matchup-history"} sync>
+    <section className="grid min-w-0 gap-5">
       {headToHead.length > 0 && (
-      <div className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
+      <div id="opponents" className="overflow-hidden rounded-lg border border-[#d9dee4] bg-white shadow-sm">
         <div className="flex flex-col gap-4 border-b border-[#e8ebef] px-4 py-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm font-semibold text-[#58606a]">
@@ -293,6 +305,7 @@ export function ManagerProfileTables({
                       >
                         {row.opponentManagerName}
                       </Link>
+                      <Link className="vault-action" href={comparisonUrl(managerId, row.opponentManagerId)}>Compare</Link>
                       {!row.opponentIsActive && (
                         <span className="rounded-md bg-[#eceff3] px-2 py-1 text-xs font-semibold text-[#7a828c]">
                           Inactive
@@ -428,13 +441,9 @@ export function ManagerProfileTables({
               {visibleGames.map((game) => (
                 <tr key={game.matchupId} className="border-t border-[#e8ebef]">
                   <td className="px-4 py-3 font-semibold text-[#17191f]">
-                    <Link
-                      href={`/seasons/${game.seasonYear}/matchups/${game.matchupId}`}
-                      aria-label={`Box score for ${game.seasonYear} week ${game.weekNumber} against ${game.opponentManagerName}`}
-                      className="whitespace-nowrap text-[#2f6f50] underline underline-offset-4"
-                    >
-                      {game.seasonYear} W{game.weekNumber}
-                    </Link>
+                    <BoxScoreLink year={game.seasonYear} id={game.matchupId}>
+                      {game.seasonYear} W{game.weekNumber} · Box score
+                    </BoxScoreLink>
                   </td>
                   <td className="px-4 py-3 text-[#424a53]">
                     {formatGameType(game.gameType)}
@@ -487,6 +496,7 @@ export function ManagerProfileTables({
         )}
       </div>
     </section>
+    </BoxScoreOrigin>
   );
 }
 

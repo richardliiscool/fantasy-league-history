@@ -1,5 +1,7 @@
+import { BoxScoreLink } from "@/components/BoxScoreLink";
+import { SectionTabs } from "@/components/SectionTabs";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { comparisonUrl, type Query } from "@/lib/navigation";
 import { notFound } from "next/navigation";
 import { ManagerProfileTables } from "@/components/ManagerProfileTables";
 import { ManagerSeasonBreakdownTable } from "@/components/ManagerSeasonBreakdownTable";
@@ -13,6 +15,7 @@ import {
 import type { TrophyTallyRow } from "@/lib/stats/recordsProfile";
 
 type ManagerPageProps = {
+  searchParams: Promise<Query>;
   params: Promise<{
     managerId: string;
   }>;
@@ -37,7 +40,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ManagerPage({ params }: ManagerPageProps) {
+export default async function ManagerPage({ params, searchParams }: ManagerPageProps) {
   const { managerId } = await params;
   const profile = getManagerProfile(historicalLeagueData, managerId);
 
@@ -92,6 +95,7 @@ export default async function ManagerPage({ params }: ManagerPageProps) {
     },
     {
       label: "Highest Score",
+      game: profile.records.highestScore,
       value: formatOptionalScore(profile.records.highestScore?.points),
       detail: profile.records.highestScore
         ? `${profile.records.highestScore.seasonYear} Week ${profile.records.highestScore.weekNumber} vs ${profile.records.highestScore.opponentManagerName}`
@@ -99,6 +103,7 @@ export default async function ManagerPage({ params }: ManagerPageProps) {
     },
     {
       label: "Lowest Score",
+      game: profile.records.lowestScore,
       value: formatOptionalScore(profile.records.lowestScore?.points),
       detail: profile.records.lowestScore
         ? `${profile.records.lowestScore.seasonYear} Week ${profile.records.lowestScore.weekNumber} vs ${profile.records.lowestScore.opponentManagerName}`
@@ -139,13 +144,12 @@ export default async function ManagerPage({ params }: ManagerPageProps) {
   return (
     <main className="min-h-screen bg-[#f4f5f7] text-[#17191f]">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
-        <header className="border-b border-[#d9dee4] pb-6">
-          <Link
-            href="/"
-            className="text-sm font-semibold text-[#2f6f50] underline-offset-4 hover:underline"
-          >
-            Back to League Vault
-          </Link>
+        <header id="profile" className="border-b border-[#d9dee4] pb-6">
+          <SectionTabs label="Manager views" active="Profile" items={[
+            ["Directory", "/managers"], ["Profile", "#profile"], ["Seasons", "#splits"],
+            ["Opponent records", "#opponents"], ["Matchup history", "#matchup-history"],
+            ["Compare", comparisonUrl(managerId)], ["Fun Stats", "/fun-stats?season=all&manager=" + managerId],
+          ]} />
           <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_0.95fr] lg:items-end">
             <div>
               <p className="text-sm font-semibold uppercase text-[#58606a]">
@@ -165,10 +169,6 @@ export default async function ManagerPage({ params }: ManagerPageProps) {
                 {profile.seasonsPlayed} seasons played:{" "}
                 {profile.seasonYears.join(", ")}
               </p>
-              <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-[#2f6f50]">
-                <Link href="#matchup-history" className="underline underline-offset-4">Matchup history</Link>
-                <Link href={`/fun-stats?manager=${managerId}`} className="underline underline-offset-4">Fun stats</Link>
-              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2 rounded-lg border border-[#d9dee4] bg-white p-2 shadow-sm sm:grid-cols-4">
@@ -240,13 +240,16 @@ export default async function ManagerPage({ params }: ManagerPageProps) {
               <p className="mt-2 min-h-10 text-sm leading-5 text-[#66707a]">
                 {card.detail}
               </p>
+              {card.game && <BoxScoreLink year={card.game.seasonYear} id={card.game.matchupId} from={"/managers/" + managerId} />}
             </article>
           ))}
         </section>
 
-        <ManagerSeasonBreakdownTable seasons={profile.seasonSplits} />
+        <div id="splits"><ManagerSeasonBreakdownTable seasons={profile.seasonSplits} /></div>
 
         <ManagerProfileTables
+          managerId={managerId}
+          query={await searchParams}
           headToHead={profile.headToHead}
           games={profile.games}
         />
