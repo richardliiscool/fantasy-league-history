@@ -22,6 +22,7 @@ export default async function RecordsPage({ searchParams }: { searchParams: Prom
           <SectionTabs label="Record views" active="High scores" items={[
             ["High scores", "#scores"], ["Biggest margins", "#margins"],
             ["Closest games", "#closest"], ["Titles", "#titles"],
+            ["Hall of Shame", "/clubhouse?view=shame"],
           ]} />
         </header>
 

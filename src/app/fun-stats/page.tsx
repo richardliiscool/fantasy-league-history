@@ -57,6 +57,7 @@ export default async function FunStatsPage({
 
   const selectedYear = allSeasons ? "all" : String(season.year);
   const selectedManager = allManagers ? "all" : manager.id;
+  const featureManager = allManagers ? "" : "&manager=" + selectedManager;
   const origin = "/fun-stats?" + new URLSearchParams({season: selectedYear, manager: selectedManager, sort, winSort});
   const hasRanks = allSeasons || season.year >= 2018;
   const shortcuts: [string, string][] = [["Starts", "#starts"]];
@@ -75,6 +76,8 @@ export default async function FunStatsPage({
           <SectionTabs label="Fun Stats views" active={allManagers ? "League leaders" : "By manager"} items={[
             ["League leaders", "/fun-stats?manager=all&season=" + selectedYear],
             ["By manager", "/fun-stats?manager=" + manager.id + "&season=" + selectedYear, allManagers ? "managerStats" : undefined],
+            ["Try a bench swap", "/clubhouse?view=bench&season=" + selectedYear + featureManager],
+            ["Badges", "/clubhouse?view=badges" + featureManager],
           ]} />
         </header>
         <div className="flex flex-wrap items-end justify-between gap-3">

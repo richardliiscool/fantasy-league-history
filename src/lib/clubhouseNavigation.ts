@@ -19,7 +19,7 @@ export function rememberSelection(index: NavigationIndex, previous: Selection, u
   const query = url.searchParams;
   const validManager = (value: unknown) => index.managers.find(m => m.id === value)?.id;
   const manager = validManager(section === "managers" ? slug : query.get("manager")) ?? validManager(previous.manager);
-  const rival = validManager(section === "head-to-head" ? query.get("opponent") : null) ?? validManager(previous.opponent);
+  const rival = validManager(section === "head-to-head" || section === "clubhouse" ? query.get("opponent") : null) ?? validManager(previous.opponent);
   const year = section === "seasons" ? slug : query.get("season") ?? query.get("year");
   const season = index.seasons.find(s => s.year === year) ?? index.seasons.find(s => s.year === previous.season);
   const week = boxWeek ?? query.get("week");
@@ -42,9 +42,14 @@ export function navigationLinks(index: NavigationIndex, selection: Selection, pa
   const inProfile = path.startsWith("/managers/");
   const funYear = inProfile || (manager && !selectedSeason?.managers.includes(manager)) ? "all" : season ?? "all";
   const statsYear = selection.statsSeason ?? "all";
+  const filters = new URLSearchParams();
+  if (manager) filters.set("manager", manager);
+  if (opponent) filters.set("opponent", opponent);
+  if (season) filters.set("season", season);
   const canResume = manager && (statsYear === "all" || index.seasons.some(s => s.year === statsYear && s.managers.includes(manager)));
   return {
     weekly, managerGames,
+    clubhouse: filters.size ? "/clubhouse?" + filters : "/clubhouse",
     matchups: inProfile ? managerGames : weekly,
     comparison: manager ? comparisonUrl(manager, opponent) : "/head-to-head",
     stats: manager || season ? "/fun-stats?season=" + funYear + "&manager=" + (manager ?? "all") : "/fun-stats",

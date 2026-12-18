@@ -20,14 +20,15 @@ declare global {
 }
 
 declare namespace VinextRouteTypes {
-  type PageRoute = "/" | "/audit" | "/data-sources" | "/fun-stats" | "/head-to-head" | "/head-to-head/matrix" | "/managers" | "/managers/[managerId]" | "/matchups" | "/records" | "/seasons" | "/seasons/[seasonYear]" | "/seasons/[seasonYear]/matchups/[matchupId]";
+  type PageRoute = "/" | "/audit" | "/clubhouse" | "/data-sources" | "/fun-stats" | "/head-to-head" | "/head-to-head/matrix" | "/managers" | "/managers/[managerId]" | "/matchups" | "/records" | "/seasons" | "/seasons/[seasonYear]" | "/seasons/[seasonYear]/matchups/[matchupId]";
   type LayoutRoute = "/";
   type RouteHandlerRoute = never;
-  type AppRoute = "/" | "/audit" | "/data-sources" | "/fun-stats" | "/head-to-head" | "/head-to-head/matrix" | "/managers" | "/managers/[managerId]" | "/matchups" | "/records" | "/seasons" | "/seasons/[seasonYear]" | "/seasons/[seasonYear]/matchups/[matchupId]";
+  type AppRoute = "/" | "/audit" | "/clubhouse" | "/data-sources" | "/fun-stats" | "/head-to-head" | "/head-to-head/matrix" | "/managers" | "/managers/[managerId]" | "/matchups" | "/records" | "/seasons" | "/seasons/[seasonYear]" | "/seasons/[seasonYear]/matchups/[matchupId]";
 
   interface ParamMap {
     "/": {};
     "/audit": {};
+    "/clubhouse": {};
     "/data-sources": {};
     "/fun-stats": {};
     "/head-to-head": {};

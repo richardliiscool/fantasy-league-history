@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { NavigationIndex } from "@/lib/clubhouseNavigation";
+import { featureViews } from "@/lib/navigation";
 import { JumpButton } from "./JumpButton";
 import { useLeagueLinks } from "./NavigationContext";
 
@@ -26,6 +27,7 @@ export function AppNavigation({ index }: { index: NavigationIndex }) {
     { name: "Home", href: "/" }, { name: "Managers", href: "/managers" },
     { name: "Seasons", href: "/seasons" }, { name: "Matchups", href: links.matchups },
     { name: "Head-to-Head", href: links.comparison }, { name: "Records", href: "/records" },
+    { name: "Clubhouse", href: links.clubhouse },
     { name: "Fun Stats", href: links.stats }, { name: "Data", href: "/data-sources" },
   ];
   function active(href: string) {
@@ -101,6 +103,10 @@ function JumpMenu({ index, pages, closeMenu }: { index: NavigationIndex; pages: 
   const groups: [string, Destination[]][] = [
     ["Continue", term ? [] : resume],
     ["Weeks", weeks], ["Managers", managers], ["Seasons", seasons],
+    ["Clubhouse", featureViews.map(([key, label]) => ({
+      name: key === "badges" ? "Achievement badges" : key === "rivalries" ? "Rivalry poster" : label,
+      hints: label, href: links.clubhouse + (links.clubhouse.includes("?") ? "&" : "?") + "view=" + key,
+    }))],
     ["Pages", [...pages,
       { name: "By week", href: links.weekly },
       { name: "Manager matchups", href: links.managerGames },
@@ -109,7 +115,7 @@ function JumpMenu({ index, pages, closeMenu }: { index: NavigationIndex; pages: 
       { name: "League leaders", href: "/fun-stats?manager=all&season=all" },
       { name: "All-time standings", href: "/#all-time" },
       { name: "Trophy tallies", href: "/records#titles" },
-      { name: "Bench regrets", href: "/fun-stats?season=all&manager=all#regrets" },
+      { name: "Bench regrets leaderboard", href: "/fun-stats?season=all&manager=all#regrets" },
       { name: "Data audit", href: "/audit" },
     ]],
   ];

@@ -2,7 +2,7 @@
 html { scroll-padding-top: 5rem; }
 .vault-nav { position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 12px #14352408; }
 .vault-bar { min-height: 64px; }
-#league-links a { padding-inline: .65rem; }
+#league-links a { padding-inline: .5rem; }
 .club-dock { display: none; }
 #vault-jump {
   position: fixed; width: min(620px, calc(100% - 24px)); margin: 6dvh auto auto;

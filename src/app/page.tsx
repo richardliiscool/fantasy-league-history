@@ -160,6 +160,7 @@ export default function Home() {
           <SectionTabs label="League overview" active="Latest season" items={[
             ["Latest season", "#latest"], ["All-time standings", "#all-time"],
             ["Season archive", "#archive"], ["Highlights", "#highlights"],
+            ["Clubhouse", "/clubhouse"],
           ]} />
         </header>
 

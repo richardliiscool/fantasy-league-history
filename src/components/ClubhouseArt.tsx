@@ -74,18 +74,18 @@ export function Trophy({ award }: { award: Award }) {
   );
 }
 
-export function Helmet({ initials }: { initials: string }) {
+export function Helmet({ initials, away = false }: { initials: string; away?: boolean }) {
   return (
     <svg viewBox="0 0 166 148" className="club-helmet" aria-hidden="true">
       <ellipse cx="78" cy="134" rx="67" ry="6" fill="#001813" opacity=".3"/>
-      <g transform="rotate(-7 82 73)">
+      <g transform={away ? "translate(166 0) scale(-1 1) rotate(-7 82 73)" : "rotate(-7 82 73)"}>
       <path d="M10 87C-1 35 34 12 71 10Q125 9 141 66L121 96 108 133 65 122 40 111Z" fill="#08251e" stroke="#ad9b5e" strokeWidth="3"/>
-      <path d="M11 87C-2 36 37 7 76 9Q126 10 142 67L118 69Q99 69 98 86L96 114 69 125Q21 120 11 87Z" fill="url(#lv-lid)" stroke="#ddedca" strokeWidth="2"/>
+      <path d="M11 87C-2 36 37 7 76 9Q126 10 142 67L118 69Q99 69 98 86L96 114 69 125Q21 120 11 87Z" fill={away ? "url(#lv-rival)" : "url(#lv-lid)"} stroke="#ddedca" strokeWidth="2"/>
       <path d="M61 10Q103 5 124 67L136 65Q112 5 70 10Z" fill="#efc060"/>
       <path d="M51 12Q93 3 119 67" fill="none" stroke="#e9f2d6" strokeWidth="3"/>
       <path d="M19 53Q37 13 73 19Q46 22 19 53" fill="#f6fff2" opacity=".45"/>
       <path d="M120 72L146 69L138 60L115 62Z" fill="#f8f0cf"/>
-      <g transform="rotate(3 57 69)" fill="#fff9e1">
+      <g transform={away ? "rotate(3 57 69) translate(110 0) scale(-1 1)" : "rotate(3 57 69)"} fill="#fff9e1">
       <path d="M27 48H90L84 52H27ZM26 89H82L78 93H26Z" fill="#e5be6c"/>
       <text x="55" y="84" textAnchor="middle" fontFamily="Arial Black,Arial,sans-serif" fontWeight="1000" fontStyle="italic" fontSize="39">{initials}</text></g>
       <circle cx="83" cy="100" r="8" fill="#05211d" stroke="#78a187" strokeWidth="3"/>
@@ -96,11 +96,11 @@ export function Helmet({ initials }: { initials: string }) {
   );
 }
 
-export function Jersey({ name, position }: { name: string; position: string }) {
+export function Jersey({ name, position, bench = false }: { name: string; position: string; bench?: boolean }) {
   const surname = name.split(" ").at(-1)!.toUpperCase();
   return (
     <svg viewBox="0 0 140 125" className="club-banner-art" aria-hidden="true">
-      <path d="M52 7Q69 17 88 7L119 18 137 47 112 61 105 53 107 116Q68 121 33 116L35 53 28 61 3 47 21 18Z" fill="url(#lv-shirt)" stroke="#133728" strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M52 7Q69 17 88 7L119 18 137 47 112 61 105 53 107 116Q68 121 33 116L35 53 28 61 3 47 21 18Z" fill={bench ? "url(#lv-road)" : "url(#lv-shirt)"} stroke="#133728" strokeWidth="2" strokeLinejoin="round"/>
       <path d="M52 7Q69 17 88 7L119 18 137 47 112 61 105 53 107 116Q68 121 33 116L35 53 28 61 3 47 21 18Z" fill="url(#lv-weave)"/>
       <path d="M49 7Q70 27 91 7M10 36L34 49M130 36L106 49" stroke="#f8d983" fill="none" strokeWidth="5"/>
       <path d="M6 43L31 56M134 43L109 56M34 110Q68 115 106 110" stroke="#f2f5d8" fill="none" strokeWidth="3"/>
